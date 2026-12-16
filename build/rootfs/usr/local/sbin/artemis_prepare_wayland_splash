@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if [ "$#" -ne 1 ]; then
+  printf 'Usage: artemis_prepare_wayland_splash USER\n' >&2
+  exit 2
+fi
+
+image_user="$1"
+case "$image_user" in
+  ''|*[!a-zA-Z0-9_-]*)
+    printf 'Invalid image user: %s\n' "$image_user" >&2
+    exit 2
+    ;;
+esac
+
+runtime_dir="${ARTEMIS_SPLASH_RUNTIME_DIR:-/run/artemis-boot-splash}"
+/usr/bin/install -d -m 0750 -o "$image_user" -g "$image_user" "$runtime_dir"
+/bin/rm -f \
+  "$runtime_dir/handoff-pending" \
+  "$runtime_dir/wayland-background.pid" \
+  "$runtime_dir/wayland-background-ready"
+
+# This mirrors the display-manager side of Plymouth's documented transition:
+# stop drawing and release DRM ownership, but retain the last splash frame
+# until Labwc and swaybg have taken over the output.
+if [ -x /usr/bin/plymouth ] && /usr/bin/plymouth --ping; then
+  : > "$runtime_dir/handoff-pending"
+  /usr/bin/plymouth deactivate || true
+fi

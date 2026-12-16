@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Artemis OS
+Description=Static Artemis OS boot splash
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/artemis
+ScriptFile=/usr/share/plymouth/themes/artemis/artemis.script

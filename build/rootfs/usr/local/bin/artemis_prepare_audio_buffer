@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Freeze the user's preference once per boot. Never source user-writable data
+# or apply a pending preference on a JACK/kiosk service restart.
+boot_env="${ARTEMIS_JACK_BOOT_ENV_FILE:-/run/artemis-audio/buffer.env}"
+[ ! -f "$boot_env" ] || exit 0
+frames="${JACK_FRAMES_PER_PERIOD:-32}"
+periods="${JACK_PERIODS:-2}"
+preference="${ARTEMIS_JACK_BUFFER_FILE:-/data/artemis/config/jack-buffer-size}"
+selected=''
+if [ -f "$preference" ]; then
+  IFS= read -r selected < "$preference" || true
+  selected="${selected%$'\r'}"
+fi
+case "$selected" in
+  32|64) frames="$selected"; periods=2 ;;
+esac
+case "$frames/$periods" in
+  32/2|64/2|128/2|128/3|256/2) ;;
+  *) printf 'Invalid boot audio profile\n' >&2; exit 1 ;;
+esac
+install -d -m 0755 "$(dirname "$boot_env")"
+temporary="$(mktemp "${boot_env}.XXXXXX")"
+trap 'rm -f "$temporary"' EXIT
+printf 'JACK_FRAMES_PER_PERIOD=%s\nJACK_PERIODS=%s\n' "$frames" "$periods" > "$temporary"
+chmod 0644 "$temporary"
+mv "$temporary" "$boot_env"

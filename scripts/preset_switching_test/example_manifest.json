@@ -1,0 +1,21 @@
+{
+  "active_song_name": "Offline example",
+  "midi": {
+    "channel": 1,
+    "mode": "thru"
+  },
+  "presets": [
+    {
+      "slot": 1,
+      "name": "Dry",
+      "kind": "analog",
+      "path": "/data/artemis/houston/data/presets/dry/preset.json"
+    },
+    {
+      "slot": 2,
+      "name": "Virtual",
+      "kind": "virtual",
+      "path": "/data/artemis/houston/data/presets/virtual/preset.json"
+    }
+  ]
+}

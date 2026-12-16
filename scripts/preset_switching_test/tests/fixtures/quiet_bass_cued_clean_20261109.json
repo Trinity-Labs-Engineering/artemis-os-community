@@ -1,0 +1,153 @@
+{
+  "run": "/home/booky/artemis-os/scripts/preset_switching_test/results/quiet_matrix_20261109T131601",
+  "audio_sha256": "3ee4068ef182105ca4bac94c2a61048cadb4339b180cad485e26e881a6b581e8",
+  "labels": "# File 3 WC Pop Table\n\nHere, the pops on the song Files Worst Case (2 Amp + 1 Pedal NAM) are recorded, with respect to directionality.\n\n    1 = pop\n    0 = no pop\n\nRead along the top first, then down\n\n|   | 1 | 2 | 3 | 4 | 5 |\n| --- | --- | --- | --- | --- | --- |\n| 1 | - | 0 | 0 | 0 | 1 |\n| 2 | 1 | - | 1 | 1 | 1 |\n| 3 | 1 | 0 | - | 0 | 1 |\n| 4 | 1 | 1 | 1 | - | 1 |\n| 5 | 1 | 1 | 1 | 1 | - |",
+  "sample_rate": 48000,
+  "events": [
+    {
+      "key": "pair_00",
+      "source": 1,
+      "target": 3,
+      "event_frame": 1920,
+      "end_frame": 73920,
+      "source_reference": {
+        "rms": [
+          5.534732955119956e-06,
+          3.9625656307042866e-05
+        ],
+        "peak": [
+          2.002716064453125e-05,
+          0.0001461505889892578
+        ],
+        "slew_peak": [
+          1.800060272216797e-05,
+          4.7087669372558594e-05
+        ]
+      },
+      "target_reference": {
+        "rms": [
+          5.69257887480826e-06,
+          5.856210917005466e-06
+        ],
+        "peak": [
+          2.3603439331054688e-05,
+          2.2411346435546875e-05
+        ],
+        "slew_peak": [
+          1.9311904907226562e-05,
+          2.0265579223632812e-05
+        ]
+      },
+      "listener_pop": false
+    },
+    {
+      "key": "pair_01",
+      "source": 3,
+      "target": 1,
+      "event_frame": 1920,
+      "end_frame": 73920,
+      "source_reference": {
+        "rms": [
+          5.815533745981477e-06,
+          6.643166677780202e-06
+        ],
+        "peak": [
+          2.4437904357910156e-05,
+          2.5987625122070312e-05
+        ],
+        "slew_peak": [
+          1.9550323486328125e-05,
+          1.7523765563964844e-05
+        ]
+      },
+      "target_reference": {
+        "rms": [
+          5.6824393095354775e-06,
+          3.942162655583644e-05
+        ],
+        "peak": [
+          2.0503997802734375e-05,
+          0.0001634359359741211
+        ],
+        "slew_peak": [
+          2.09808349609375e-05,
+          4.863739013671875e-05
+        ]
+      },
+      "listener_pop": false
+    },
+    {
+      "key": "pair_02",
+      "source": 1,
+      "target": 4,
+      "event_frame": 1920,
+      "end_frame": 73920,
+      "source_reference": {
+        "rms": [
+          5.605655429360247e-06,
+          4.025551005374481e-05
+        ],
+        "peak": [
+          2.2292137145996094e-05,
+          0.0001894235610961914
+        ],
+        "slew_peak": [
+          1.9550323486328125e-05,
+          5.5670738220214844e-05
+        ]
+      },
+      "target_reference": {
+        "rms": [
+          1.9211574104316315e-05,
+          5.8118086995304945e-06
+        ],
+        "peak": [
+          7.700920104980469e-05,
+          2.2649765014648438e-05
+        ],
+        "slew_peak": [
+          2.562999725341797e-05,
+          1.8358230590820312e-05
+        ]
+      },
+      "listener_pop": false
+    },
+    {
+      "key": "pair_03",
+      "source": 4,
+      "target": 3,
+      "event_frame": 1920,
+      "end_frame": 73920,
+      "source_reference": {
+        "rms": [
+          1.924812004444802e-05,
+          5.656876203087235e-06
+        ],
+        "peak": [
+          8.392333984375e-05,
+          2.110004425048828e-05
+        ],
+        "slew_peak": [
+          2.849102020263672e-05,
+          1.8477439880371094e-05
+        ]
+      },
+      "target_reference": {
+        "rms": [
+          5.4654430937979454e-06,
+          5.690628079135822e-06
+        ],
+        "peak": [
+          2.4080276489257812e-05,
+          2.300739288330078e-05
+        ],
+        "slew_peak": [
+          1.9669532775878906e-05,
+          1.800060272216797e-05
+        ]
+      },
+      "listener_pop": false
+    }
+  ],
+  "listener_labels": "User confirmed all four cued transitions made no pop; overrides generic POPS.md for this recording only."
+}

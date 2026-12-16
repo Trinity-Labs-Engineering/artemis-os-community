@@ -1,0 +1,11 @@
+[Unit]
+Description=Freeze the Artemis JACK buffer preference for this boot
+After=local-fs.target
+Before=artemis-jack.service artemis-kiosk.service
+
+[Service]
+Type=oneshot
+EnvironmentFile=/etc/artemis/audio.env
+ExecStart=/usr/local/bin/artemis_prepare_audio_buffer
+RemainAfterExit=yes
+TimeoutStartSec=2

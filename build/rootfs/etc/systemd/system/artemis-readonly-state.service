@@ -1,0 +1,10 @@
+[Unit]
+Description=Prepare Artemis persistent state for read-only root
+DefaultDependencies=no
+RequiresMountsFor=/data
+Before=var-lib-systemd-linger.mount systemd-logind.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/artemis_prepare_readonly_state
+RemainAfterExit=yes

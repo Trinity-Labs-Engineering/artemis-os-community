@@ -1,0 +1,227 @@
+#!/usr/bin/env python3
+"""Open Houston Home on a short press; hold the Pi power key to shut down."""
+
+from __future__ import annotations
+
+import argparse
+import errno
+import fcntl
+import logging
+import os
+from pathlib import Path
+import selectors
+import socket
+import struct
+import subprocess
+import time
+from typing import Callable
+
+
+EV_KEY = 0x01
+KEY_POWER = 116
+KEY_RELEASED = 0
+KEY_PRESSED = 1
+KEY_REPEAT = 2
+INPUT_EVENT = struct.Struct("@llHHi")
+EVIOCSCLOCKID = 0x400445A0
+DEFAULT_HOLD_SECONDS = 3.0
+DEVICE_RETRY_SECONDS = 2.0
+HOME_BUTTON_ADDRESS = "\0artemis-houston-home"
+
+
+class HoldTracker:
+    """Track one uninterrupted power-key press against a monotonic clock."""
+
+    def __init__(self, hold_seconds: float) -> None:
+        if hold_seconds <= 0:
+            raise ValueError("hold_seconds must be positive")
+        self.hold_seconds = hold_seconds
+        self.pressed_at: float | None = None
+        self.triggered = False
+        self.short_pressed = False
+
+    def update(self, value: int, event_time: float) -> bool:
+        """Apply an evdev key value and return True when the hold completes."""
+        self.short_pressed = False
+        if value == KEY_PRESSED:
+            if self.pressed_at is None:
+                self.pressed_at = event_time
+                self.triggered = False
+            return False
+
+        if value == KEY_REPEAT:
+            return self.due(event_time)
+
+        if value == KEY_RELEASED:
+            short_pressed = (
+                self.pressed_at is not None
+                and not self.triggered
+                and 0 <= event_time - self.pressed_at < self.hold_seconds
+            )
+            completed = self.due(event_time)
+            self.reset()
+            self.short_pressed = short_pressed
+            return completed
+
+        return False
+
+    def due(self, now: float) -> bool:
+        if self.pressed_at is None or self.triggered:
+            return False
+        if now < self.pressed_at + self.hold_seconds:
+            return False
+        self.triggered = True
+        return True
+
+    def timeout(self, now: float) -> float | None:
+        if self.pressed_at is None or self.triggered:
+            return None
+        return max(0.0, self.pressed_at + self.hold_seconds - now)
+
+    def reset(self) -> None:
+        self.pressed_at = None
+        self.triggered = False
+        self.short_pressed = False
+
+
+def find_power_button(
+    sysfs_root: Path = Path("/sys/class/input"),
+    device_root: Path = Path("/dev/input"),
+) -> Path | None:
+    """Find the dedicated Pi 5/CM5 power-key event device by kernel label."""
+    for event_class in sorted(sysfs_root.glob("event*")):
+        try:
+            name = (event_class / "device/name").read_text(encoding="utf-8").strip()
+        except OSError:
+            continue
+        if name == "pwr_button":
+            return device_root / event_class.name
+    return None
+
+
+def request_poweroff() -> None:
+    logging.info("power button hold threshold reached; requesting shutdown")
+    completed = subprocess.run(
+        ["/usr/bin/systemctl", "--no-block", "poweroff"],
+        check=False,
+        timeout=10,
+    )
+    if completed.returncode != 0:
+        logging.error("systemctl poweroff failed with status %d", completed.returncode)
+
+
+def request_home() -> None:
+    """Notify Houston if it is running, without blocking the hold monitor.
+
+    Linux abstract sockets work across the service's PrivateTmp boundary and
+    need no writable filesystem paths or network access.
+    """
+    try:
+        with socket.socket(socket.AF_UNIX, socket.SOCK_DGRAM) as client:
+            client.setblocking(False)
+            client.sendto(b"home", HOME_BUTTON_ADDRESS)
+    except OSError:
+        # No Houston listener (for example in Launchpad) is normal.
+        pass
+
+
+def _use_monotonic_event_timestamps(fd: int) -> bool:
+    try:
+        fcntl.ioctl(fd, EVIOCSCLOCKID, struct.pack("i", time.CLOCK_MONOTONIC))
+    except OSError as exc:
+        logging.warning("could not select monotonic input timestamps: %s", exc)
+        return False
+    return True
+
+
+def monitor_device(
+    device: Path,
+    hold_seconds: float,
+    on_poweroff: Callable[[], None],
+    on_short_press: Callable[[], None] = request_home,
+) -> None:
+    fd = os.open(device, os.O_RDONLY | os.O_NONBLOCK | os.O_CLOEXEC)
+    tracker = HoldTracker(hold_seconds)
+    monotonic_timestamps = _use_monotonic_event_timestamps(fd)
+    pending = bytearray()
+
+    try:
+        with selectors.DefaultSelector() as selector:
+            selector.register(fd, selectors.EVENT_READ)
+            logging.info("monitoring Raspberry Pi power button at %s", device)
+
+            while True:
+                ready = selector.select(tracker.timeout(time.monotonic()))
+                if not ready:
+                    if tracker.due(time.monotonic()):
+                        on_poweroff()
+                    continue
+
+                try:
+                    chunk = os.read(fd, INPUT_EVENT.size * 64)
+                except BlockingIOError:
+                    continue
+                if not chunk:
+                    raise OSError(errno.ENODEV, "input device disconnected")
+                pending.extend(chunk)
+
+                while len(pending) >= INPUT_EVENT.size:
+                    raw_event = pending[: INPUT_EVENT.size]
+                    del pending[: INPUT_EVENT.size]
+                    seconds, microseconds, event_type, code, value = INPUT_EVENT.unpack(raw_event)
+                    if event_type != EV_KEY or code != KEY_POWER:
+                        continue
+
+                    if monotonic_timestamps:
+                        event_time = seconds + microseconds / 1_000_000
+                    else:
+                        event_time = time.monotonic()
+                    if tracker.update(value, event_time):
+                        on_poweroff()
+                    elif tracker.short_pressed:
+                        on_short_press()
+    finally:
+        os.close(fd)
+
+
+def run(hold_seconds: float) -> None:
+    missing_reported = False
+    while True:
+        device = find_power_button()
+        if device is None:
+            if not missing_reported:
+                logging.warning("Raspberry Pi pwr_button input device is not available; retrying")
+                missing_reported = True
+            time.sleep(DEVICE_RETRY_SECONDS)
+            continue
+
+        missing_reported = False
+        try:
+            monitor_device(device, hold_seconds, request_poweroff)
+        except OSError as exc:
+            logging.warning("power button device unavailable (%s); retrying", exc)
+            time.sleep(DEVICE_RETRY_SECONDS)
+
+
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--hold-seconds",
+        type=float,
+        default=DEFAULT_HOLD_SECONDS,
+        help=f"continuous hold required before shutdown (default: {DEFAULT_HOLD_SECONDS:g})",
+    )
+    args = parser.parse_args()
+    if args.hold_seconds <= 0:
+        parser.error("--hold-seconds must be positive")
+    return args
+
+
+def main() -> None:
+    logging.basicConfig(level=logging.INFO, format="artemis-power-button: %(levelname)s: %(message)s")
+    args = parse_args()
+    run(args.hold_seconds)
+
+
+if __name__ == "__main__":
+    main()

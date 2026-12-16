@@ -1,0 +1,25 @@
+[Unit]
+Description=Audit Artemis PREEMPT_RT audio IRQ topology
+Requires=artemis-audio-codec-init.service
+After=sound.target artemis-audio-codec-init.service
+Before=artemis-jack.service
+
+[Service]
+Type=oneshot
+User=root
+Group=root
+EnvironmentFile=/etc/artemis/audio.env
+ExecStart=/usr/local/bin/artemis_audit_audio_irq
+CPUSchedulingPolicy=other
+LimitRTPRIO=0
+RestrictRealtime=yes
+CapabilityBoundingSet=
+NoNewPrivileges=yes
+ProtectControlGroups=yes
+ProtectKernelModules=yes
+ProtectKernelTunables=yes
+ProtectSystem=strict
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

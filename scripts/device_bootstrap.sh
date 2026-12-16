@@ -1,0 +1,91 @@
+#!/usr/bin/env bash
+if [[ -d /etc/artemis || -f /etc/rauc/system.conf ]]; then
+  /usr/local/sbin/artemis-source-policy || exit 1
+fi
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
+# shellcheck source=scripts/lib/device-assets.sh
+source "$SCRIPT_DIR/lib/device-assets.sh"
+# shellcheck source=scripts/lib/device-git.sh
+source "$SCRIPT_DIR/lib/device-git.sh"
+
+SOURCE_ONLY=0
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --source-only) SOURCE_ONLY=1 ;;
+    -h|--help)
+      printf 'Usage: %s [--source-only]\n\nInitialise pinned runtime sources with shallow, blob-filtered clones.\n--source-only skips firmware Python environment installation. No system build is run.\n' "$0"
+      exit 0 ;;
+    *) printf 'Unknown option: %s\n' "$1" >&2; exit 2 ;;
+  esac
+  shift
+done
+
+JOBS="${ARTEMIS_BOOTSTRAP_JOBS:-2}"
+[[ "$JOBS" =~ ^[1-9][0-9]*$ ]] || { printf 'ARTEMIS_BOOTSTRAP_JOBS must be a positive integer\n' >&2; exit 2; }
+
+ROOT="$(git rev-parse --show-toplevel)"
+cd "$ROOT"
+
+excluded_modules=(
+  guitarix
+  surge-xt
+  juce
+  cpp-httplib
+)
+
+is_excluded() {
+  local path="$1"
+  local module
+
+  for module in "${excluded_modules[@]}"; do
+    if [[ "$path" == "$module" || "${path##*/}" == "$module" ]]; then
+      return 0
+    fi
+  done
+  return 1
+}
+
+echo "Initialising device source tree (excluding build-heavy submodules)..."
+
+update_submodules() {
+  local repo="$1"
+  local key path
+
+  [[ -f "$repo/.gitmodules" ]] || return 0
+
+  git -C "$repo" submodule sync
+
+  # Update one level at a time.  This is deliberately explicit instead of
+  # using --recursive: nested repositories can use different submodule names
+  # (for example third_party/surge-xt), which cannot be excluded reliably by
+  # options prepared only from the root .gitmodules file.
+  while read -r key path; do
+    if is_excluded "$path"; then
+      echo "Skipping $repo/$path"
+      continue
+    fi
+
+    # The device needs the pinned tree, not every historical binary/artwork
+    # revision. Prevent a caller's recursive setting from bypassing exclusions.
+    artemis_submodule_git -c submodule.recurse=false -c fetch.recurseSubmodules=false \
+      -C "$repo" submodule update --init --depth=1 --filter=blob:none \
+      --jobs "$JOBS" -- "$path"
+    configure_device_git "$repo/$path"
+    if [[ "$path" == ui/src/assets/artemis-ui-assets ]]; then
+      configure_device_assets "$repo/$path"
+    fi
+    update_submodules "$repo/$path"
+  done < <(git -C "$repo" config --file .gitmodules --get-regexp '^submodule\..*\.path$' || true)
+}
+
+update_submodules "$ROOT"
+
+firmware_init="$ROOT/src/artemis-fw/tools/init.sh"
+if [[ "$SOURCE_ONLY" = 0 && -f "$firmware_init" ]]; then
+  echo "Initialising Artemis firmware runtime dependencies..."
+  ARTEMIS_SKIP_PIP_UPGRADE=1 bash "$firmware_init"
+fi
+
+echo "Done. Excluded: ${excluded_modules[*]}"

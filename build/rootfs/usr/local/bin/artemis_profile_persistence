@@ -1,0 +1,325 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+usage() {
+  cat <<'USAGE'
+Usage: artemis_profile_persistence [minutes] [options]
+
+Options:
+  --all, --raw       Print every recent write path after the summary
+  --limit N          Number of example paths in compact mode, default: 80
+  -h, --help         Show this help
+USAGE
+}
+
+is_uint() {
+  case "$1" in
+    ''|*[!0-9]*)
+      return 1
+      ;;
+    *)
+      return 0
+      ;;
+  esac
+}
+
+MINUTES=30
+LIMIT=80
+SHOW_ALL=0
+MINUTES_SET=0
+
+while [ "$#" -gt 0 ]; do
+  case "$1" in
+    -h|--help)
+      usage
+      exit 0
+      ;;
+    --all|--raw)
+      SHOW_ALL=1
+      shift
+      ;;
+    --limit)
+      if [ -z "${2:-}" ]; then
+        usage >&2
+        exit 2
+      fi
+      LIMIT="${2:-}"
+      shift 2
+      ;;
+    --limit=*)
+      LIMIT="${1#*=}"
+      shift
+      ;;
+    *)
+      if [ "$MINUTES_SET" = "1" ] || ! is_uint "$1"; then
+        usage >&2
+        exit 2
+      fi
+      MINUTES="$1"
+      MINUTES_SET=1
+      shift
+      ;;
+  esac
+done
+
+if ! is_uint "$MINUTES" || ! is_uint "$LIMIT"; then
+  usage >&2
+  exit 2
+fi
+
+TMP_WRITES="$(mktemp /tmp/artemis-persistence.XXXXXX)"
+TMP_CANDIDATES="$(mktemp /tmp/artemis-persistence-candidates.XXXXXX)"
+cleanup() {
+  rm -f "$TMP_WRITES" "$TMP_CANDIDATES"
+}
+trap cleanup EXIT
+
+collect_recent_writes() {
+  local root
+
+  for root in /home /etc /var; do
+    [ -d "$root" ] || continue
+    find "$root" -xdev \
+      \( -path /var/tmp -o -path /var/log/journal \) -prune -o \
+      -type f -mmin "-$MINUTES" -print 2>/dev/null || true
+  done | sort > "$TMP_WRITES"
+}
+
+filter_candidate_writes() {
+  grep -Ev \
+    -e '^/etc/NetworkManager/system-connections(/|$)' \
+    -e '^/home/[^/]+/artemis-os/src/artemis-fw/venv/' \
+    -e '^/home/[^/]+/artemis-os/src/[^/]+/ui/node_modules/' \
+    -e '^/home/[^/]+/artemis-os/src/[^/]+/ui/dist/' \
+    -e '^/home/[^/]+/\.cache/pip/' \
+    -e '^/home/[^/]+/\.config/labwc/(autostart|rc\.xml)$' \
+    -e '^/home/[^/]+/\.npm/' \
+    -e '^/etc/(artemis/(kiosk|labwc)\.env|group-?|gshadow-?|hosts|passwd|shadow|subgid|subuid)$' \
+    -e '^/etc/ssh/ssh_host_' \
+    -e '^/etc/security/limits\.d/artemis-audio\.conf$' \
+    -e '^/etc/ssh/sshd_config\.d/10-artemis-phase1\.conf$' \
+    -e '^/etc/systemd/system/artemis-kiosk\.service(\.d/override\.conf)?$' \
+    -e '^/var/backups(/|$)' \
+    -e '^/var/lib/(NetworkManager|alsa|bluetooth|cloud)(/|$)' \
+    -e '^/var/lib/systemd/(backlight|rfkill|timers|timesync)(/|$)' \
+    -e '^/var/lib/systemd/random-seed$' \
+    -e '^/var/log(/|$)' \
+    "$TMP_WRITES" > "$TMP_CANDIDATES" || true
+}
+
+print_top_buckets() {
+  local input="$1"
+
+  awk '
+    function bucket(path, parts, count) {
+      count = split(path, parts, "/")
+      if (path ~ "^/home/") {
+        if (count >= 6 && parts[4] == "artemis-os") {
+          return "/home/" parts[3] "/artemis-os/" parts[5]
+        }
+        if (count >= 5) {
+          return "/home/" parts[3] "/" parts[4] "/" parts[5]
+        }
+        if (count >= 4) {
+          return "/home/" parts[3] "/" parts[4]
+        }
+        return "/home"
+      }
+      if (path ~ "^/var/lib/") {
+        if (count >= 5) {
+          return "/var/lib/" parts[4]
+        }
+        return "/var/lib"
+      }
+      if (path ~ "^/var/log/") {
+        if (count >= 4) {
+          return "/var/log/" parts[4]
+        }
+        return "/var/log"
+      }
+      if (path == "/var/swap") {
+        return "/var/swap"
+      }
+      if (path ~ "^/etc/") {
+        if (count >= 4) {
+          return "/etc/" parts[3]
+        }
+        return "/etc"
+      }
+      if (count >= 3) {
+        return "/" parts[2] "/" parts[3]
+      }
+      return path
+    }
+    { buckets[bucket($0)]++ }
+    END {
+      for (item in buckets) {
+        printf "%d\t%s\n", buckets[item], item
+      }
+    }
+  ' "$input" | sort -nr | awk -F '\t' 'NR <= 20 { printf "  %5d  %s\n", $1, $2 }'
+}
+
+count_pattern() {
+  local input="$1"
+  local pattern="$2"
+  local count
+
+  count="$(grep -Ec "$pattern" "$input" 2>/dev/null || true)"
+  [ -n "$count" ] || count=0
+  printf '%s\n' "$count"
+}
+
+count_raw_pattern() {
+  local pattern="$1"
+  local count
+
+  count="$(grep -Ec "$pattern" "$TMP_WRITES" 2>/dev/null || true)"
+  [ -n "$count" ] || count=0
+  printf '%s\n' "$count"
+}
+
+print_candidate() {
+  local label="$1"
+  local pattern="$2"
+  local note="$3"
+  local input="$4"
+  local count
+
+  count="$(count_pattern "$input" "$pattern")"
+  if [ "$count" -gt 0 ]; then
+    printf '  %5d  %s - %s\n' "$count" "$label" "$note"
+  fi
+}
+
+print_candidates() {
+  local input="$1"
+
+  print_candidate "app/user state" '^/home/[^/]+/(\.cache|\.config/chromium|\.local/state|artemis-os/src/houston/data)' "check kiosk env and app data redirects" "$input"
+  print_candidate "user data/NSS" '^/home/[^/]+/\.local/share/' "XDG_DATA_HOME should route this to /data/artemis/share" "$input"
+  print_candidate "system logs" '^/var/log/' "make volatile or bind /var/log to /data/system/log" "$input"
+  print_candidate "cloud-init" '^/var/lib/cloud/' "persist under /data/system/cloud or disable for production" "$input"
+  print_candidate "random seed" '^/var/lib/systemd/random-seed$' "persist deliberately before read-only root" "$input"
+  print_candidate "systemd timers" '^/var/lib/systemd/timers/' "persist, disable, or make volatile" "$input"
+  print_candidate "backlight" '^/var/lib/systemd/backlight/' "persist only if brightness should survive updates" "$input"
+  print_candidate "swapfile" '^/var/swap$' "disable or replace with zram before read-only root" "$input"
+  print_candidate "resolver/time/id" '^/etc/(resolv\.conf|adjtime|machine-id|ssh/ssh_host_)' "choose data-backed or regenerated identity policy" "$input"
+}
+
+print_ignored_counts() {
+  local count
+
+  count="$(count_raw_pattern '^/home/[^/]+/artemis-os/src/(artemis-fw/venv|[^/]+/ui/(node_modules|dist))/')"
+  [ "$count" -gt 0 ] && printf '  %5d  app init build outputs\n' "$count"
+
+  count="$(count_raw_pattern '^/home/[^/]+/(\.npm|\.cache/pip)/')"
+  [ "$count" -gt 0 ] && printf '  %5d  app init package caches\n' "$count"
+
+  count="$(count_raw_pattern '^(/etc/(artemis/(kiosk|labwc)\.env|group-?|gshadow-?|hosts|passwd|shadow|subgid|subuid|security/limits\.d/artemis-audio\.conf|ssh/sshd_config\.d/10-artemis-phase1\.conf)|/etc/systemd/system/artemis-kiosk\.service(\.d/override\.conf)?|/home/[^/]+/\.config/labwc/(autostart|rc\.xml))$')"
+  [ "$count" -gt 0 ] && printf '  %5d  image provisioning files\n' "$count"
+
+  count="$(count_raw_pattern '^(/etc/NetworkManager/system-connections(/|$)|/etc/ssh/ssh_host_|/var/backups(/|$)|/var/lib/(NetworkManager|alsa|bluetooth|cloud)(/|$)|/var/lib/systemd/(backlight|rfkill|timers|timesync)(/|$)|/var/lib/systemd/random-seed$|/var/log(/|$))')"
+  [ "$count" -gt 0 ] && printf '  %5d  data-backed bind mounts\n' "$count"
+}
+
+print_examples() {
+  local input="$1"
+  local printed=0
+  local path
+  local remaining
+
+  while IFS= read -r path; do
+    [ "$printed" -lt "$LIMIT" ] || break
+    printf '  %s\n' "$path"
+    printed=$((printed + 1))
+  done < "$input"
+
+  remaining=$((CANDIDATE_WRITES - printed))
+  if [ "$remaining" -gt 0 ]; then
+    printf '  ... %d more; rerun with --all to print every path\n' "$remaining"
+  fi
+}
+
+collect_recent_writes
+filter_candidate_writes
+
+echo "== Mounted persistence paths =="
+findmnt /data || true
+findmnt /etc/NetworkManager/system-connections || true
+findmnt /var/lib/NetworkManager || true
+findmnt /var/lib/bluetooth || true
+findmnt /var/lib/systemd/rfkill || true
+findmnt /var/lib/systemd/timesync || true
+findmnt /var/lib/alsa || true
+findmnt /var/lib/cloud || true
+findmnt /var/log || true
+findmnt /var/lib/systemd/backlight || true
+findmnt /var/lib/systemd/timers || true
+findmnt /var/lib/systemd/random-seed || true
+findmnt /var/backups || true
+findmnt /etc/ssh/ssh_host_ed25519_key || true
+findmnt /etc/ssh/ssh_host_ecdsa_key || true
+findmnt /etc/ssh/ssh_host_rsa_key || true
+
+echo
+echo "== Recent rootfs writes, excluding /data, /run, /tmp, and data-backed binds =="
+TOTAL_WRITES="$(wc -l < "$TMP_WRITES")"
+TOTAL_WRITES="${TOTAL_WRITES//[[:space:]]/}"
+CANDIDATE_WRITES="$(wc -l < "$TMP_CANDIDATES")"
+CANDIDATE_WRITES="${CANDIDATE_WRITES//[[:space:]]/}"
+IGNORED_WRITES=$((TOTAL_WRITES - CANDIDATE_WRITES))
+printf 'Files changed in the last %d minutes: %d raw, %d candidate runtime writes\n' "$MINUTES" "$TOTAL_WRITES" "$CANDIDATE_WRITES"
+
+if [ "$TOTAL_WRITES" -gt 0 ]; then
+  if [ "$IGNORED_WRITES" -gt 0 ]; then
+    echo
+    echo "Known image/app-init mtimes ignored in compact report:"
+    print_ignored_counts
+  fi
+
+  if [ "$CANDIDATE_WRITES" -gt 0 ]; then
+    echo
+    echo "Top candidate write buckets:"
+    print_top_buckets "$TMP_CANDIDATES"
+
+    echo
+    echo "Candidate migration buckets:"
+    print_candidates "$TMP_CANDIDATES"
+
+    echo
+    if [ "$SHOW_ALL" = "1" ]; then
+      echo "All recent write paths:"
+      sed 's/^/  /' "$TMP_WRITES"
+    else
+      printf 'Candidate example paths, first %d sorted:\n' "$LIMIT"
+      print_examples "$TMP_CANDIDATES"
+    fi
+  elif [ "$SHOW_ALL" = "1" ]; then
+    echo
+    echo "All recent write paths:"
+    sed 's/^/  /' "$TMP_WRITES"
+  else
+    echo
+    echo "No candidate runtime writes after filtering known image/app-init mtimes."
+  fi
+fi
+
+echo
+echo "== Expected persistent system state =="
+printf '%s\n' \
+  "/etc/NetworkManager/system-connections -> /data/system/NetworkManager/system-connections" \
+  "/var/lib/NetworkManager -> /data/system/NetworkManager/lib" \
+  "/var/lib/bluetooth -> /data/system/bluetooth" \
+  "/var/lib/systemd/rfkill -> /data/system/systemd-rfkill" \
+  "/var/lib/systemd/timesync -> /data/system/systemd-timesync" \
+  "/var/lib/alsa -> /data/system/alsa" \
+  "/var/lib/cloud -> /data/system/cloud" \
+  "/var/log -> /data/system/log" \
+  "/var/lib/systemd/backlight -> /data/system/systemd-backlight" \
+  "/var/lib/systemd/timers -> /data/system/systemd-timers" \
+  "/var/lib/systemd/random-seed -> /data/system/systemd-random-seed" \
+  "/var/backups -> /data/system/backups" \
+  "/etc/ssh/ssh_host_* -> /data/system/ssh/ssh_host_*" \
+  "/home/<user>/.bash_history -> /data/artemis/state/shell/<user>/bash_history" \
+  "/home/<user>/.lesshst -> /data/artemis/state/shell/<user>/lesshst" \
+  "/home/<user>/.sudo_as_admin_successful -> /data/artemis/state/shell/<user>/sudo_as_admin_successful"

@@ -1,0 +1,3 @@
+# CS4282P bring-up
+# Requires the artemis-cs4282p overlay to be installed.
+dtoverlay=artemis-cs4282p

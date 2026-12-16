@@ -1,0 +1,62 @@
+/dts-v1/;
+/plugin/;
+
+/ {
+	compatible = "brcm,bcm2712";
+
+	fragment@0 {
+		target = <&i2s_clk_consumer>;
+		__overlay__ {
+			status = "okay";
+		};
+	};
+
+	fragment@1 {
+		target = <&i2c_arm>;
+		__overlay__ {
+			#address-cells = <1>;
+			#size-cells = <0>;
+
+			cs4282p: codec@30 {
+				compatible = "cirrus,cs4282";
+				reg = <0x30>;
+				#sound-dai-cells = <1>;
+				reset-gpios = <&gpio 16 1>; /* GPIO_ACTIVE_LOW */
+				vdd-a-supply = <&cs4282p_vdda>;
+				vdd-io-supply = <&cs4282p_vddio>;
+				status = "okay";
+			};
+		};
+	};
+
+	fragment@2 {
+		target-path = "/";
+		__overlay__ {
+			cs4282p_vdda: cs4282p-vdda {
+				compatible = "regulator-fixed";
+				regulator-name = "cs4282p-vdda";
+				regulator-min-microvolt = <3300000>;
+				regulator-max-microvolt = <3300000>;
+				regulator-always-on;
+			};
+
+			cs4282p_vddio: cs4282p-vddio {
+				compatible = "regulator-fixed";
+				regulator-name = "cs4282p-vddio";
+				regulator-min-microvolt = <3300000>;
+				regulator-max-microvolt = <3300000>;
+				regulator-always-on;
+			};
+
+			artemis_cs4282p: artemis-cs4282p {
+				compatible = "trinitylabs,artemis-cs4282p";
+				model = "CS4282P";
+				i2s-controller = <&i2s_clk_consumer>;
+				audio-codec = <&cs4282p>;
+				mclk-frequency = <24576000>;
+				sample-rate = <48000>;
+				status = "okay";
+			};
+		};
+	};
+};

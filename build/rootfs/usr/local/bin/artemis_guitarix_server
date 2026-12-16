@@ -1,0 +1,52 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+fail() {
+  printf '[artemis-guitarix] %s\n' "$*" >&2
+  exit 2
+}
+
+[ "${ARTEMIS_GUITARIX_SERVICE_MANAGED:-}" = "1" ] ||
+  fail 'ARTEMIS_GUITARIX_SERVICE_MANAGED must be 1'
+[ "${JACK_NO_START_SERVER:-}" = "1" ] ||
+  fail 'JACK_NO_START_SERVER must be 1'
+
+port_a="${HOUSTON_GUITARIX_PORT_A:-7000}"
+port_b="${HOUSTON_GUITARIX_PORT_B:-7001}"
+name_a="${HOUSTON_GUITARIX_JACK_NAME_A:-houston_vl1}"
+name_b="${HOUSTON_GUITARIX_JACK_NAME_B:-houston_vl2}"
+[ "$port_a" != "$port_b" ] || fail 'VL1 and VL2 must use different RPC ports'
+[ "$name_a" != "$name_b" ] || fail 'VL1 and VL2 must use different JACK client names'
+
+case "${1:-}" in
+  vl1)
+    port="$port_a"
+    jack_name="$name_a"
+    ;;
+  vl2)
+    port="$port_b"
+    jack_name="$name_b"
+    ;;
+  *) fail 'instance must be vl1 or vl2' ;;
+esac
+
+case "$port" in
+  ''|*[!0-9]*) fail 'Guitarix RPC port must be an unsigned integer' ;;
+esac
+[ "$port" -ge 1 ] && [ "$port" -le 65535 ] || fail 'Guitarix RPC port is out of range'
+[ -n "$jack_name" ] || fail 'Guitarix JACK client name must not be empty'
+
+launcher="${ARTEMIS_GUITARIX_EXECUTABLE:-/usr/bin/guitarix}"
+[ -x "$launcher" ] || fail "Guitarix launcher is not executable: $launcher"
+client_mode="${GUITARIX_JACK_CLIENT_MODE:-multi-client}"
+case "$client_mode" in
+  multi-client|single-client) ;;
+  *) fail 'GUITARIX_JACK_CLIENT_MODE must be multi-client or single-client' ;;
+esac
+
+printf '[artemis-guitarix] starting %s port=%s jack_name=%s client_mode=%s scheduler=OTHER\n' \
+  "$1" "$port" "$jack_name" "$client_mode"
+if [ "$client_mode" = "single-client" ]; then
+  exec "$launcher" -N -K -D -p "$port" -n "$jack_name"
+fi
+exec "$launcher" -N -K -p "$port" -n "$jack_name"

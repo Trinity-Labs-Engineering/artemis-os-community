@@ -1,0 +1,17 @@
+Window.SetBackgroundTopColor(0, 0, 0);
+Window.SetBackgroundBottomColor(0, 0, 0);
+
+image = Image("splash_screen.png");
+scale_x = Window.GetWidth() / image.GetWidth();
+scale_y = Window.GetHeight() / image.GetHeight();
+
+if (scale_x < scale_y)
+  scale = scale_x;
+else
+  scale = scale_y;
+
+image = image.Scale(image.GetWidth() * scale, image.GetHeight() * scale);
+sprite = Sprite(image);
+sprite.SetX((Window.GetWidth() - image.GetWidth()) / 2);
+sprite.SetY((Window.GetHeight() - image.GetHeight()) / 2);
+sprite.SetZ(10000);

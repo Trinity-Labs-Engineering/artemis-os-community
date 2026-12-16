@@ -1,0 +1,33 @@
+# BEGIN ARTEMIS OS PHASE1
+[cm4]
+# Enable host mode on the 2711 built-in XHCI USB controller.
+# Remove this if the legacy DWC2 controller is required, for example for USB device mode.
+otg_mode=1
+
+[cm5]
+# Enable the CM5 USB 2.0 controller as a device for on-demand mass storage.
+dtoverlay=dwc2,dr_mode=peripheral
+
+# Waveshare 6.25 inch DSI (type B) display on DSI0
+dtoverlay=vc4-kms-dsi-waveshare-panel,6_25_inchB,dsi0
+
+[all]
+# Touch/display support
+gpio=23=ip,pu
+
+# Enable UART/I2C/I2S used by Artemis hardware
+dtparam=uart0=on
+dtparam=i2c_arm=on
+dtparam=i2s=on
+
+# Suppress the firmware rainbow; Plymouth supplies the Artemis image when KMS
+# becomes available.
+disable_splash=1
+# Keep the firmware's second-stage diagnostics off the display/UART during a
+# normal product boot. Runtime UART remains enabled below for Artemis control.
+uart_2ndstage=0
+
+# UART for STM32 / Artemis control
+enable_uart=1
+dtoverlay=uart0-pi5
+# END ARTEMIS OS PHASE1

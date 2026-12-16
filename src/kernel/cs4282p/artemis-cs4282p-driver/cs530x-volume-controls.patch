@@ -1,0 +1,43 @@
+diff --git a/cs530x.c b/cs530x.c
+index 20d6f22c861a..066e43c60645 100644
+--- a/cs530x.c
++++ b/cs530x.c
+@@ -130,6 +130,7 @@ static int cs530x_put_volsw_vu(struct snd_kcontrol *kcontrol,
+ 			       struct snd_ctl_elem_value *ucontrol)
+ {
+ 	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
++	const struct soc_mixer_control *mc = (void *)kcontrol->private_value;
+ 	struct snd_soc_dapm_context *dapm = snd_soc_component_to_dapm(component);
+ 	struct cs530x_priv *cs530x = snd_soc_component_get_drvdata(component);
+ 	struct regmap *regmap = cs530x->regmap;
+@@ -139,19 +140,27 @@ static int cs530x_put_volsw_vu(struct snd_kcontrol *kcontrol,
+ 	snd_soc_dapm_mutex_lock(dapm);
+ 
+ 	ret = snd_soc_put_volsw(kcontrol, ucontrol);
+-	if (ret)
++	if (ret <= 0)
+ 		goto volsw_err;
+ 
+ 	/* Write INOUT_VU bit for the volume change to take effect */
+-	regmap_write(regmap, CS530X_IN_VOL_CTRL5, CS530X_INOUT_VU);
++	if (mc->reg >= CS530X_OUT_VOL_CTRL1_0 &&
++	    mc->reg <= CS530X_OUT_VOL_CTRL4_1)
++		ret = regmap_write(regmap, CS530X_OUT_VOL_CTRL5,
++				   CS530X_INOUT_VU);
++	else
++		ret = regmap_write(regmap, CS530X_IN_VOL_CTRL5,
++				   CS530X_INOUT_VU);
++	if (!ret)
++		ret = 1;
+ 
+ volsw_err:
+ 	snd_soc_dapm_mutex_unlock(dapm);
+ 
+ 	return ret;
+ }
+ 
+-static const DECLARE_TLV_DB_SCALE(in_vol_tlv, -1270, 50, 0);
++static const DECLARE_TLV_DB_SCALE(in_vol_tlv, -12750, 50, 0);
+ 
+ static const char * const cs530x_inout_filter_text[] = {
+ 	"Min Phase Slow Roll-off",

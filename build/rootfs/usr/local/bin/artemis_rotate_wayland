@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+TRANSFORM="${ARTEMIS_WAYLAND_TRANSFORM:-270}"
+OUTPUT="${ARTEMIS_WAYLAND_OUTPUT:-}"
+
+if ! command -v wlr-randr >/dev/null 2>&1; then
+  exit 0
+fi
+
+if [ -z "$OUTPUT" ]; then
+  OUTPUT="$(wlr-randr | awk '/^[^[:space:]]/ { print $1; exit }')"
+fi
+
+if [ -n "$OUTPUT" ]; then
+  wlr-randr --output "$OUTPUT" --transform "$TRANSFORM"
+fi

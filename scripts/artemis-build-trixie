@@ -1,0 +1,96 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+root="${ARTEMIS_TRIXIE_ROOT:-/opt/artemis-trixie}"
+repo="${ARTEMIS_REPO_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)}"
+signing_dir=/home/ubuntu/.config/artemis/signing
+
+if [[ ${1:-} == --help || ${1:-} == -h ]]; then
+  cat <<'EOF'
+Usage: artemis-build-trixie [--sd-production] [--use-prebuilt-plugins]
+       artemis-build-trixie COMMAND [ARG...]
+
+Build Artemis in the installed Trixie environment. --sd-production selects
+read-only SD production storage while retaining USB mass-storage transfer.
+With no arguments, build the standard profile. COMMAND runs a custom command.
+
+Both profiles default to the development signing key in ~/.config/artemis/signing, the
+development release channel and a password-locked login. Override ARTEMIS_RAUC_KEYRING,
+ARTEMIS_RAUC_CERT, ARTEMIS_RAUC_KEY, ARTEMIS_IMAGE_PASSWORD and
+ARTEMIS_RELEASE_CHANNEL when needed. File paths must be accessible inside
+the Trixie environment (the repository is bind-mounted).
+EOF
+  exit 0
+fi
+
+# Interpret build shortcuts before entering the privileged namespace. Custom
+# commands retain the original wrapper's argument-forwarding behavior.
+if [[ ${1:-} == --sd-production || ${1:-} == --use-prebuilt-plugins ]]; then
+  for option in "$@"; do
+    case "$option" in
+      --sd-production|--use-prebuilt-plugins) ;;
+      *) printf 'Unknown build option: %s\n' "$option" >&2; exit 2 ;;
+    esac
+  done
+  set -- ./scripts/build.sh "$@"
+fi
+
+# Validate both sides of the bind before sudo and again in the namespace.
+# The builder is an installed, trusted root owned by the operator.
+invalid() { printf 'Invalid Artemis build path or account: %s\n' "$1" >&2; exit 2; }
+[[ "$root" == /opt/* && "$root" == "$(realpath -m -- "$root")" ]] || invalid builder
+[[ "$repo" == /home/ubuntu/* && "$repo" != /home/ubuntu/.* &&
+   "$repo" == "$(realpath -e -- "$repo")" && -x "$repo/scripts/build.sh" &&
+   -f "$repo/build/config/source-lock.env" && -e "$repo/.git" ]] || invalid checkout
+for target in "$repo" "$signing_dir" /home/ubuntu/.ssh /home/ubuntu/.gitconfig; do
+  [[ "$(realpath -m -- "$root$target")" == "$root$target" ]] || invalid destination
+done
+[[ "$signing_dir" == "$(realpath -m -- "$signing_dir")" ]] || invalid signing
+export ARTEMIS_REPO_ROOT="$repo"
+
+if [[ ${1:-} != --inside ]]; then
+  exec sudo --preserve-env=ARTEMIS_USB_GROWTH_PERCENT,ARTEMIS_USB_TRANSFER_RESERVE_BYTES,ARTEMIS_BUILD_PROFILE,ARTEMIS_BUILD_MODE,ARTEMIS_SMOKE_BUNDLE_OUTPUT,ARTEMIS_RAUC_KEYRING,ARTEMIS_RAUC_CERT,ARTEMIS_RAUC_KEY,ARTEMIS_IMAGE_PASSWORD,ARTEMIS_RELEASE_CHANNEL,ARTEMIS_BUNDLE_NAME,ARTEMIS_TRIXIE_ROOT,ARTEMIS_REPO_ROOT,ARTEMIS_GIT_TRANSPORT,TONE3000_PUBLISHABLE_KEY \
+    unshare --mount --propagation private "$0" --inside "$@"
+fi
+shift
+[[ $(id -u) == 0 ]] || exit 1
+[[ -x $root/usr/bin/cmake ]] || { echo 'Trixie build environment is not installed.' >&2; exit 1; }
+
+[[ $(stat -c %u "$root") == 0 && -f "$root/etc/resolv.conf" &&
+   ! -L "$root/etc/resolv.conf" ]] || invalid builder
+[[ $(id -u ubuntu) == "$(chroot "$root" id -u ubuntu)" &&
+   $(id -g ubuntu) == "$(chroot "$root" id -g ubuntu)" ]] || invalid ubuntu
+mkdir -p -- "$root$repo"
+[[ "$(realpath -e -- "$root$repo")" == "$root$repo" ]] || invalid destination
+
+# Mounts live only in this process's private namespace.
+mount --rbind /dev "$root/dev"
+mount --make-rslave "$root/dev"
+mount -t proc proc "$root/proc"
+mount --rbind /sys "$root/sys"
+mount --make-rslave "$root/sys"
+mount --bind "$repo" "$root$repo"
+if [[ ${ARTEMIS_GIT_TRANSPORT:-https} == ssh ]]; then
+  mkdir -p "$root/home/ubuntu/.ssh"
+  mount --bind /home/ubuntu/.ssh "$root/home/ubuntu/.ssh"
+  mount -o remount,bind,ro "$root/home/ubuntu/.ssh"
+  if [[ -f /home/ubuntu/.gitconfig ]]; then
+    mount --bind /home/ubuntu/.gitconfig "$root/home/ubuntu/.gitconfig"
+    mount -o remount,bind,ro "$root/home/ubuntu/.gitconfig"
+  fi
+fi
+if [[ -d "$signing_dir" ]]; then
+  mkdir -p "$root$signing_dir"
+  mount --bind "$signing_dir" "$root$signing_dir"
+  mount -o remount,bind,ro "$root$signing_dir"
+fi
+mount --bind /etc/resolv.conf "$root/etc/resolv.conf"
+mount -o remount,bind,ro "$root/etc/resolv.conf"
+
+if [[ $# == 0 ]]; then
+  set -- ./main.sh auto -b
+fi
+exec chroot "$root" /usr/sbin/runuser -u ubuntu -- \
+  env HOME=/home/ubuntu USER=ubuntu LOGNAME=ubuntu \
+  PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
+  /bin/bash -c 'cd "$1"; shift; exec "$@"' bash "$repo" "$@"

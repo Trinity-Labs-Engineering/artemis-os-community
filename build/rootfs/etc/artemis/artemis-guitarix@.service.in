@@ -1,0 +1,41 @@
+[Unit]
+Description=Artemis Guitarix audio engine %i
+BindsTo=artemis-jack.service
+After=artemis-jack.service
+PartOf=artemis-jack.service
+# Audio and the recovery UI start independently; neither gates the other.
+
+[Service]
+Type=simple
+User=@ARTEMIS_USER@
+Group=@ARTEMIS_USER@
+SupplementaryGroups=audio
+WorkingDirectory=@ARTEMIS_HOME@
+Environment=HOME=@ARTEMIS_HOME@
+Environment=ARTEMIS_GUITARIX_RUNTIME_ROOT=/run
+Environment=XDG_CONFIG_HOME=/run/artemis-guitarix-%i/config
+Environment=XDG_CACHE_HOME=/run/artemis-guitarix-%i/cache
+Environment=XDG_STATE_HOME=/run/artemis-guitarix-%i/state
+EnvironmentFile=/etc/artemis/audio.env
+EnvironmentFile=/run/artemis-audio/buffer.env
+RuntimeDirectory=artemis-guitarix-%i
+RuntimeDirectoryMode=0700
+ExecCondition=/bin/sh -c 'test "$$ARTEMIS_GUITARIX_SERVICE_MANAGED" = 1'
+ExecStartPre=/usr/local/bin/artemis_prepare_guitarix_state %i
+ExecStart=/usr/local/bin/artemis_guitarix_server %i
+ExecStartPost=/usr/local/bin/artemis_guitarix_healthcheck $MAINPID
+Restart=on-failure
+RestartSec=1
+TimeoutStartSec=15
+TimeoutStopSec=5
+KillMode=control-group
+CPUSchedulingPolicy=other
+Nice=0
+LimitRTPRIO=79
+LimitMEMLOCK=infinity
+LimitNICE=0
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

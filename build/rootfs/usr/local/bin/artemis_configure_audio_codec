@@ -1,0 +1,161 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+codec="${ARTEMIS_AUDIO_CODEC:-cs4282p}"
+asound_root="${ARTEMIS_ASOUND_ROOT:-/proc/asound}"
+
+pcm3060_card_index() {
+  awk '
+    /PCM3060/ {
+      value = $1
+      gsub(/[^0-9]/, "", value)
+      if (value != "") {
+        print value
+        exit
+      }
+    }
+  ' "$asound_root/cards" 2>/dev/null
+}
+
+pcm3060_devices_visible() {
+  local card_index prefix
+  card_index="$(pcm3060_card_index)"
+  [ -n "$card_index" ] || return 1
+  printf -v prefix '%02d-' "$card_index"
+  grep -Eq "^${prefix}.*playback" "$asound_root/pcm" 2>/dev/null &&
+    grep -Eq "^${prefix}.*capture" "$asound_root/pcm" 2>/dev/null
+}
+
+pcm3060_streams_ready() {
+  if [ "${ARTEMIS_PCM3060_STREAM_PROBE:-1}" != "1" ] ||
+     ! command -v arecord >/dev/null 2>&1 ||
+     ! command -v aplay >/dev/null 2>&1; then
+    pcm3060_devices_visible
+    return
+  fi
+
+  local card_index sample_rate sample_format capture_pid playback_pid ready
+  card_index="$(pcm3060_card_index)"
+  [ -n "$card_index" ] || return 1
+  sample_rate="${JACK_SAMPLE_RATE:-48000}"
+  sample_format="${ARTEMIS_PCM3060_PROBE_FORMAT:-S24_LE}"
+  capture_pid=""
+  playback_pid=""
+  ready=0
+
+  arecord -q -D "hw:${card_index},1" -f "$sample_format" -r "$sample_rate" -c 2 /dev/null \
+    >/dev/null 2>&1 &
+  capture_pid=$!
+  sleep 0.35
+  if kill -0 "$capture_pid" 2>/dev/null; then
+    aplay -q -D "hw:${card_index},0" -f "$sample_format" -r "$sample_rate" -c 2 /dev/zero \
+      >/dev/null 2>&1 &
+    playback_pid=$!
+    sleep 0.35
+    if kill -0 "$capture_pid" 2>/dev/null && kill -0 "$playback_pid" 2>/dev/null; then
+      ready=1
+    fi
+  fi
+
+  [ -z "$capture_pid" ] || kill "$capture_pid" 2>/dev/null || true
+  [ -z "$playback_pid" ] || kill "$playback_pid" 2>/dev/null || true
+  [ -z "$capture_pid" ] || wait "$capture_pid" 2>/dev/null || true
+  [ -z "$playback_pid" ] || wait "$playback_pid" 2>/dev/null || true
+  [ "$ready" -eq 1 ]
+}
+
+wait_for_pcm3060() {
+  local attempts="$1" attempt
+  attempt=1
+  while [ "$attempt" -le "$attempts" ]; do
+    if pcm3060_devices_visible && pcm3060_streams_ready; then
+      return 0
+    fi
+    sleep 0.25
+    attempt=$((attempt + 1))
+  done
+  return 1
+}
+
+configure_pcm3060() {
+  local initial_attempts recovery_attempts module
+  initial_attempts="${ARTEMIS_PCM3060_READY_ATTEMPTS:-24}"
+  recovery_attempts="${ARTEMIS_PCM3060_RECOVERY_ATTEMPTS:-32}"
+  module="${ARTEMIS_PCM3060_DRIVER_MODULE:-snd_soc_artemis_pcm3060}"
+
+  if wait_for_pcm3060 "$initial_attempts"; then
+    printf '[artemis-audio] PCM3060 playback and capture streams are ready\n'
+    return 0
+  fi
+  if [ "${ARTEMIS_PCM3060_DRIVER_RECOVERY:-1}" != "1" ]; then
+    printf '[artemis-audio] PCM3060 streams are not ready and driver recovery is disabled\n' >&2
+    return 1
+  fi
+  command -v modprobe >/dev/null 2>&1 || {
+    printf '[artemis-audio] modprobe is required for PCM3060 recovery\n' >&2
+    return 1
+  }
+
+  printf '[artemis-audio] reloading %s after PCM3060 stream readiness failure\n' "$module"
+  modprobe -r "$module" || return 1
+  sleep 0.75
+  modprobe "$module" || return 1
+  sleep 0.75
+  if wait_for_pcm3060 "$recovery_attempts"; then
+    printf '[artemis-audio] PCM3060 streams recovered\n'
+    return 0
+  fi
+  printf '[artemis-audio] PCM3060 streams remain unavailable after driver recovery\n' >&2
+  return 1
+}
+
+case "$codec" in
+  pcm3060)
+    configure_pcm3060
+    exit $?
+    ;;
+  cs4282p) ;;
+  *) exit 0 ;;
+esac
+
+card="${ARTEMIS_CS4282P_CARD:-CS4282P}"
+full_scale="100%"
+attempts="${ARTEMIS_CS4282P_MIXER_ATTEMPTS:-40}"
+retry_delay="${ARTEMIS_CS4282P_MIXER_RETRY_DELAY:-0.25}"
+
+if ! command -v amixer >/dev/null 2>&1; then
+  printf '[artemis-audio] amixer is required for CS4282P mixer setup\n' >&2
+  exit 1
+fi
+
+case "$attempts" in
+  ''|*[!0-9]*|0)
+    printf '[artemis-audio] invalid mixer attempt count: %s\n' "$attempts" >&2
+    exit 1
+    ;;
+esac
+
+configure_cs4282p() {
+  # Remove ADC DC offsets before they reach the virtual loops and input meters.
+  amixer -q -c "$card" cset name='ADC12 Enable Switch' on &&
+    amixer -q -c "$card" cset name='IN HPF Switch' on &&
+    amixer -q -c "$card" cset name='DAC12 Enable Switch' on &&
+    amixer -q -c "$card" cset name='OUT1 Volume' "$full_scale" &&
+    amixer -q -c "$card" cset name='OUT2 Volume' "$full_scale" &&
+    amixer -q -c "$card" cset name='IN1 Volume' "$full_scale" &&
+    amixer -q -c "$card" cset name='IN2 Volume' "$full_scale"
+}
+
+attempt=1
+while [ "$attempt" -le "$attempts" ]; do
+  if configure_cs4282p; then
+    printf '[artemis-audio] configured CS4282P full_scale=%s adc12=on dac12=on input_hpf=on\n' "$full_scale"
+    exit 0
+  fi
+  sleep "$retry_delay"
+  attempt=$((attempt + 1))
+done
+
+printf '[artemis-audio] failed to configure CS4282P card %s after %s attempts\n' \
+  "$card" "$attempts" >&2
+exit 1

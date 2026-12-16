@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+tests/__pycache__/
+results/
+relay_control.json
+relay_control.csv
+*.partial.json

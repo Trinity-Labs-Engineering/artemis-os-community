@@ -1,0 +1,33 @@
+[Unit]
+Description=Artemis JACK audio server
+Requires=artemis-audio-codec-init.service artemis-audio-irq-audit.service artemis-audio-buffer.service
+Wants=artemis-guitarix@vl1.service artemis-guitarix@vl2.service
+After=sound.target artemis-audio-codec-init.service artemis-audio-irq-audit.service artemis-audio-buffer.service
+# Audio and the recovery UI start independently; neither gates the other.
+
+[Service]
+Type=simple
+User=@ARTEMIS_USER@
+Group=@ARTEMIS_USER@
+SupplementaryGroups=audio
+Environment=HOME=@ARTEMIS_HOME@
+EnvironmentFile=/etc/artemis/audio.env
+EnvironmentFile=/run/artemis-audio/buffer.env
+RuntimeDirectory=artemis
+RuntimeDirectoryMode=0755
+ExecCondition=/bin/sh -c 'test "$$ARTEMIS_JACK_SERVICE_MANAGED" = 1'
+ExecStartPre=+/usr/local/bin/artemis_set_performance_governor
+ExecStart=/usr/local/bin/artemis_jack_server
+ExecStartPost=/usr/local/bin/artemis_jack_healthcheck $MAINPID
+Restart=on-failure
+RestartSec=1
+TimeoutStartSec=15
+TimeoutStopSec=5
+LimitRTPRIO=80
+LimitMEMLOCK=infinity
+LimitNICE=0
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

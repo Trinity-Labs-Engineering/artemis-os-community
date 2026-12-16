@@ -1,0 +1,23 @@
+[Unit]
+Description=Artemis power button Home shortcut and three-second shutdown hold
+Documentation=https://www.raspberrypi.com/documentation/computers/raspberry-pi.html#power-button
+After=systemd-logind.service
+Wants=systemd-logind.service
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/artemis_power_button --hold-seconds 3
+Restart=on-failure
+RestartSec=1s
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictRealtime=yes
+RestrictAddressFamilies=AF_UNIX
+
+[Install]
+WantedBy=multi-user.target

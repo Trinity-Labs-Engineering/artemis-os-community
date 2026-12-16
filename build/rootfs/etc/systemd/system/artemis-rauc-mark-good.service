@@ -1,0 +1,17 @@
+[Unit]
+Description=Accept Artemis RAUC boot after Launchpad renders successfully
+After=artemis-storage.service artemis-kiosk.service artemis-bootfs.mount-active.service
+# A failed kiosk must still run the health deadline and rollback handler.
+Wants=artemis-kiosk.service
+ConditionKernelCommandLine=rauc.slot
+ConditionPathExists=/etc/artemis/boot-ab.conf
+
+[Service]
+Type=oneshot
+EnvironmentFile=-/etc/artemis/kiosk.env
+ExecStart=/usr/local/sbin/artemis_rauc_boot_health
+TimeoutStartSec=240
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

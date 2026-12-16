@@ -1,0 +1,227 @@
+#!/usr/bin/python3 -I
+"""Privileged SSH control and persistent application-account password verifier."""
+import ctypes
+import ctypes.util
+import fcntl
+import hmac
+import os
+import pathlib
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+
+ROOT = pathlib.Path('/data/system/ssh-access')
+DISABLED = ROOT / 'disabled'
+CONFIG = ROOT / 'sshd.conf'
+ACCOUNT_FILE = pathlib.Path('/etc/artemis/ssh-account')
+POLICY = ('PasswordAuthentication yes\n'
+          'KbdInteractiveAuthentication no\nPubkeyAuthentication no\n'
+          'AuthenticationMethods password\nUsePAM yes\nPermitRootLogin no\n')
+
+
+def account_name():
+    name = ACCOUNT_FILE.read_text().strip()
+    if not re.fullmatch(r'[a-zA-Z0-9_-]+', name) or name in {'root', 'artemis-mod'}:
+        raise ValueError('Invalid SSH account configuration.')
+    return name
+
+
+def credential_path():
+    return ROOT / (account_name() + '.password.hash')
+
+
+def policy():
+    return ('AllowUsers ' + account_name() + '\n' + POLICY).encode()
+
+
+def local_password():
+    # Separate until the owner explicitly sets up SSH. Older slots must not
+    # interpret initial local setup as permission to accept remote passwords.
+    return ROOT / (account_name() + '.local.hash')
+
+
+def has_system_password():
+    user = account_name()
+    for line in pathlib.Path('/etc/shadow').read_text().splitlines():
+        name, hashed, *_ = line.split(':')
+        if name == user:
+            return bool(hashed and not hashed.startswith(('!', '*')))
+    return False
+
+
+def ssh_password_configured():
+    # Missing/corrupt credentials after setup must never restore the old password.
+    return credential_path().exists() or credential_path().with_suffix('.configured').exists()
+
+
+def account_password_configured():
+    return ssh_password_configured() or local_password().exists()
+
+
+def managed_password():
+    return CONFIG.exists() or DISABLED.exists() or ssh_password_configured()
+
+
+def prepare():
+    if managed_password():
+        atomic(CONFIG, policy())
+        if not credential_path().is_file():
+            # Older artemis-mod credentials do not grant access to the dev account.
+            atomic(DISABLED, b'')
+
+
+def password_hash(password, salt=None):
+    library = ctypes.util.find_library('crypt')
+    if not library:
+        raise RuntimeError('Password hashing is unavailable.')
+    crypt = ctypes.CDLL(library)
+    crypt.crypt_gensalt.argtypes = [ctypes.c_char_p, ctypes.c_ulong, ctypes.c_char_p, ctypes.c_int]
+    crypt.crypt_gensalt.restype = ctypes.c_char_p
+    crypt.crypt.argtypes = [ctypes.c_char_p, ctypes.c_char_p]
+    crypt.crypt.restype = ctypes.c_char_p
+    salt = salt or crypt.crypt_gensalt(b'$y$', 0, None, 0)
+    if not salt or not salt.startswith(b'$y$'):
+        raise RuntimeError('Secure password hashing is unavailable.')
+    result = crypt.crypt(password, salt)
+    if not result or not result.startswith(b'$y$'):
+        raise RuntimeError('Password hashing failed.')
+    return result
+
+
+MIN_PASSWORD_LENGTH = 6
+
+
+def validate_password(password):
+    try:
+        text = password.decode('utf-8')
+    except UnicodeDecodeError:
+        raise ValueError('Password must be valid text.')
+    if len(text) < MIN_PASSWORD_LENGTH or len(password) > 128:
+        raise ValueError(f'Use a password of at least {MIN_PASSWORD_LENGTH} characters and at most 128 UTF-8 bytes.')
+    if any(ord(c) < 32 or ord(c) == 127 for c in text):
+        raise ValueError('Password cannot contain control characters.')
+
+
+def run(*args, check=True):
+    return subprocess.run(args, check=check, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+
+def unit_active(unit):
+    result = run('systemctl', 'is-active', '--quiet', unit, check=False)
+    if result.returncode not in (0, 3, 4):
+        raise RuntimeError('Unable to determine SSH service state.')
+    return result.returncode == 0
+
+
+def atomic(path, content, mode=0o644):
+    fd, name = tempfile.mkstemp(dir=ROOT)
+    try:
+        os.fchmod(fd, mode)
+        with os.fdopen(fd, 'wb') as stream:
+            stream.write(content)
+            stream.flush()
+            os.fsync(stream.fileno())
+        os.replace(name, path)
+    finally:
+        if os.path.exists(name):
+            os.unlink(name)
+
+
+def authenticate():
+    # Shared PAM auth makes the configured password work for SSH, sudo and su.
+    if os.environ.get('PAM_USER') != account_name() or os.environ.get('PAM_TYPE') != 'auth':
+        return False
+    password = sys.stdin.buffer.read(513)
+    if not password or len(password) > 128 or b'\0' in password:
+        return False
+    try:
+        path = credential_path()
+        if not ssh_password_configured():
+            if os.environ.get('PAM_SERVICE') == 'sshd':
+                return False
+            path = local_password()
+        stored = path.read_bytes().strip()
+        return bool(stored) and hmac.compare_digest(password_hash(password, stored), stored)
+    except (OSError, RuntimeError, ValueError):
+        return False
+
+
+def main():
+    if len(sys.argv) != 2 or sys.argv[1] not in ('status', 'disable', 'enable', 'prepare', 'reset', 'setup-password'):
+        raise ValueError('Invalid SSH action.')
+    ROOT.mkdir(mode=0o755, parents=True, exist_ok=True)
+    with open(ROOT / 'lock', 'a') as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        action = sys.argv[1]
+        if action == 'prepare':
+            prepare()
+            return
+        if action == 'reset':
+            # Clear legacy private pairing and receiver state only on explicit reset.
+            for directory in ('/data/system/bluetooth', '/data/artemis/btmidi'):
+                root = pathlib.Path(directory)
+                if root.is_dir() and root.resolve() == root and not root.is_mount():
+                    for entry in root.iterdir():
+                        if entry.is_dir() and not entry.is_symlink():
+                            shutil.rmtree(entry)
+                        else:
+                            entry.unlink()
+            # Stop access before removing the owner's credential and policy.
+            run('systemctl', 'stop', 'ssh.socket', check=False)
+            run('systemctl', 'stop', 'ssh.service')
+            for path in ROOT.iterdir():
+                if path.name != 'lock' and path.is_file():
+                    path.unlink()
+            run('systemctl', 'start', 'ssh.service')
+        elif action == 'disable':
+            atomic(CONFIG, policy())
+            atomic(DISABLED, b'')
+            run('systemctl', 'stop', 'ssh.socket', check=False)
+            run('systemctl', 'stop', 'ssh.service')
+            if unit_active('ssh.socket') or unit_active('ssh.service'):
+                raise RuntimeError('SSH could not be stopped.')
+        elif action == 'setup-password':
+            # First assignment only, under the same lock as reset and SSH setup.
+            if account_password_configured() or has_system_password():
+                raise ValueError('A device password is already set.')
+            password = sys.stdin.buffer.read(129)
+            validate_password(password)
+            atomic(local_password(), password_hash(password) + b'\n', 0o600)
+        elif action == 'enable':
+            password = sys.stdin.buffer.read(129)
+            validate_password(password)
+            hashed = password_hash(password)
+            atomic(CONFIG, policy())
+            run('/usr/sbin/sshd', '-t')
+            atomic(credential_path().with_suffix('.configured'), b'', 0o600)
+            atomic(credential_path(), hashed + b'\n', 0o600)
+            local_password().unlink(missing_ok=True)
+            DISABLED.unlink(missing_ok=True)
+            try:
+                run('systemctl', 'restart', 'ssh.service')
+                run('systemctl', 'is-active', '--quiet', 'ssh.service')
+            except subprocess.CalledProcessError:
+                atomic(DISABLED, b'')
+                run('systemctl', 'stop', 'ssh.service', check=False)
+                raise
+        active = unit_active('ssh.service') or unit_active('ssh.socket')
+        print('enabled=' + ('1' if active else '0'))
+        print('disabled_on_boot=' + ('1' if DISABLED.exists() else '0'))
+        print('mode=' + ('secure' if managed_password() else 'development'))
+        print('username=' + account_name())
+        print('password_configured=' + ('1' if account_password_configured() or has_system_password() else '0'))
+        print(f'minimum_password_length={MIN_PASSWORD_LENGTH}')
+
+
+if __name__ == '__main__':
+    try:
+        if len(sys.argv) == 2 and sys.argv[1] == 'authenticate':
+            sys.exit(0 if authenticate() else 1)
+        if len(sys.argv) == 2 and sys.argv[1] == 'password-configured':
+            sys.exit(0 if account_password_configured() else 1)
+        main()
+    except (OSError, KeyError, ValueError, RuntimeError, subprocess.SubprocessError) as exc:
+        print('SSH access change failed: ' + str(exc), file=sys.stderr)
+        sys.exit(1)

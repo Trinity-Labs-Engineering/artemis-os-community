@@ -1,0 +1,13 @@
+[Unit]
+Description=Configure Artemis hardware audio codec
+After=sound.target
+Before=artemis-audio-irq-audit.service artemis-jack.service
+
+[Service]
+Type=oneshot
+EnvironmentFile=/etc/artemis/audio.env
+ExecStart=/usr/local/bin/artemis_configure_audio_codec
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

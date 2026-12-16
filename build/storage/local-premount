@@ -1,0 +1,44 @@
+#!/bin/sh
+[ "${1:-}" != prereqs ] || exit 0
+. /scripts/functions
+
+# Opt-in field diagnostics only. Use a separate removable, single-partition
+# USB stick. Never write to the boot slots or the filesystem being checked.
+save_trace() (
+    grep -Eq '(^|[[:space:]])artemis[.]storage_log=usb([[:space:]]|$)' /proc/cmdline || exit 0
+    node=$(blkid -c /dev/null -t LABEL=ARTEMISLOG -o device) || exit 1
+    case "$node" in /dev/sd[a-z]1) ;; *) exit 1 ;; esac
+    disk=${node%1}
+    [ ! -b "${disk}2" ] && [ ! -b "${disk}5" ] && [ ! -b "${disk}6" ] || exit 1
+    sys="/sys/class/block/${disk##*/}"
+    [ "$(cat "$sys/removable")" = 1 ] || exit 1
+    case "$(readlink -f "$sys")" in */usb[0-9]*/*) ;; *) exit 1 ;; esac
+    [ "$(blkid -p -s TYPE -o value "$node")" = vfat ] || exit 1
+    dir=$(mktemp -d /run/storage-log.XXXXXX) || exit 1
+    mount -t vfat -o nosuid,nodev,noexec,sync "$node" "$dir" || exit 1
+    trap 'umount "$dir"' EXIT
+    file=$(mktemp "$dir/boot-XXXXXX") || exit 1
+    cat /run/artemis-storage.trace >"$file"
+)
+
+# local-premount runs after initramfs-tools has resolved ROOT and before checkfs.
+umask 077
+if ! /usr/bin/python3 -BS /usr/local/lib/artemis/storage.py >/run/artemis-storage.log 2>&1; then
+    if grep -Fq "Please run 'e2fsck -f " /run/artemis-storage.log; then
+        echo 'resize2fs requested a forced check' >>/run/artemis-storage.trace
+    fi
+    plymouth quit 2>/dev/null || :
+    chvt 1 2>/dev/null || :
+    {
+        echo 'Artemis Storage Setup Failed'
+        tail -n 19 /run/artemis-storage.trace
+        echo 'Photograph this screen before switching off.'
+    } >/run/artemis-storage.message
+    cat /run/artemis-storage.message >/dev/tty1 || :
+    cat /run/artemis-storage.message >/dev/console || :
+    save_trace || echo 'Could not save USB storage diagnostics'
+    panic "Artemis storage verification failed. See /run/artemis-storage.log"
+    exit 1
+fi
+save_trace || echo 'Could not save USB storage diagnostics'
+cat /run/artemis-storage.trace

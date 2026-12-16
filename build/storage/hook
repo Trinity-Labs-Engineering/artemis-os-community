@@ -1,0 +1,30 @@
+#!/bin/sh
+set -eu
+[ "${1:-}" != prereqs ] || exit 0
+. /usr/share/initramfs-tools/hook-functions
+
+manual_add_modules ext4
+for binary in python3 blkid e2fsck resize2fs udevadm; do
+    copy_exec "$(command -v "$binary")"
+done
+copy_file config /etc/artemis/storage.json
+copy_file config /etc/artemis/storage-epoch
+copy_file script /usr/local/lib/artemis/storage.py
+# Collect modules using the target Python, including any dynamic libraries.
+mkdir -p "$DESTDIR/usr/lib/$(basename "$(readlink -f /usr/bin/python3)")/lib-dynload"
+cd /usr/local/lib/artemis
+modules="$(python3 -BS -c '
+import storage, sys, encodings.ascii, encodings.utf_8
+for mod in list(sys.modules.values()):
+    path = getattr(mod, "__file__", "")
+    if path and path.startswith("/usr/lib/python"):
+        print(path)
+' | sort -u)"
+for path in $modules; do
+    case "$path" in
+        *.so) copy_exec "$path" ;;
+        *) copy_file python "$path" ;;
+    esac
+done
+# Catch missing interpreter dependencies before publishing an initrd.
+chroot "$DESTDIR" /usr/bin/python3 -BS -c 'import sys; sys.path.insert(0, "/usr/local/lib/artemis"); import storage'

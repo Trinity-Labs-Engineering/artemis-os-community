@@ -1,0 +1,257 @@
+#!/usr/bin/python3
+"""Commit a trial boot only after the local Launchpad UI has rendered."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+from pathlib import Path
+import subprocess
+import time
+from urllib.request import ProxyHandler, build_opener
+from urllib.parse import urlparse
+
+
+KIOSK = "artemis-kiosk.service"
+BACKEND = "/usr/lib/rauc/artemis-rpi-firmware-boot"
+SLOTS = {"rootfs.0", "rootfs.1"}
+
+
+def log(message: str) -> None:
+    print(f"[artemis-boot-health] {message}", flush=True)
+
+
+def command(*args: str, timeout: float = 5) -> str:
+    result = subprocess.run(args, capture_output=True, text=True, timeout=timeout)
+    if result.returncode:
+        raise RuntimeError(f"{' '.join(args)}: {result.stderr.strip() or result.returncode}")
+    return result.stdout.strip()
+
+
+def booted_slot() -> str:
+    slots = [part.split("=", 1)[1] for part in Path("/proc/cmdline").read_text().split()
+             if part.startswith("rauc.slot=")]
+    if len(slots) != 1 or slots[0] not in SLOTS:
+        raise RuntimeError("Cannot identify the booted RAUC slot")
+    return slots[0]
+
+
+def process_group(pid: int) -> str:
+    groups = Path(f"/proc/{pid}/cgroup").read_text().splitlines()
+    membership = [line.split(":", 2)[2] for line in groups
+                  if line.startswith("0::") or ":name=systemd:" in line]
+    if len(membership) != 1 or not membership[0].startswith("/") or membership[0] == "/":
+        raise RuntimeError("Process has no usable service or session cgroup")
+    return membership[0]
+
+
+def process_identity(pid: int, group: str) -> str:
+    """Reject a response from another service, even if it uses the same port."""
+    membership = process_group(pid)
+    if membership != group and not membership.startswith(group + "/"):
+        raise RuntimeError("Launchpad process is outside the active kiosk service")
+    # comm can contain spaces and parentheses; fields after its final ')' start
+    # at field 3. Field 22 identifies this PID incarnation, including PID reuse.
+    fields = Path(f"/proc/{pid}/stat").read_text().rsplit(")", 1)[1].split()
+    if fields[0] == "Z":
+        raise RuntimeError("Launchpad process has exited")
+    return fields[19]
+
+
+class System:
+    def __init__(self) -> None:
+        self.boot_id = Path("/proc/sys/kernel/random/boot_id").read_text().strip()
+        self.url = os.getenv("ARTEMIS_LAUNCHPAD_READY_URL", "http://127.0.0.1:8764/api/ui-ready")
+        parsed = urlparse(self.url)
+        if (parsed.scheme != "http" or parsed.hostname not in {"127.0.0.1", "::1"}
+                or parsed.path != "/api/ui-ready" or parsed.username or parsed.password):
+            raise RuntimeError("Launchpad readiness URL must use the local loopback endpoint")
+        self.http = build_opener(ProxyHandler({}))
+
+    def readiness(self) -> tuple[str, int, str, str, int, str, str]:
+        status = dict(line.split("=", 1) for line in command(
+            "/usr/bin/systemctl", "show", KIOSK,
+            "--property=ActiveState,MainPID,InvocationID").splitlines() if "=" in line)
+        if status.get("ActiveState") != "active":
+            raise RuntimeError("Kiosk service is not active")
+        main_pid, invocation = int(status.get("MainPID", "0")), status.get("InvocationID", "")
+        if main_pid <= 1 or not invocation:
+            raise RuntimeError("Kiosk service has no current process identity")
+        # PAMName=login can move the compositor and all its children into a
+        # session scope. systemd's ControlGroup then differs from their real
+        # cgroup; anchor to the live MainPID instead of rejecting valid boots.
+        group = process_group(main_pid)
+        main_started = process_identity(main_pid, group)
+        with self.http.open(self.url, timeout=2) as response:
+            if response.geturl() != self.url:
+                raise RuntimeError("Launchpad readiness endpoint redirected")
+            payload = json.loads(response.read(16385))
+        if not isinstance(payload, dict) or payload.get("ok") is not True or payload.get("ready") is not True:
+            raise RuntimeError("Launchpad has not reported a rendered UI")
+        if payload.get("bootId") != self.boot_id:
+            raise RuntimeError("Launchpad readiness is not from this boot")
+        instance, pid = payload.get("instanceId"), payload.get("pid")
+        if not isinstance(instance, str) or not instance or type(pid) is not int or pid <= 1:
+            raise RuntimeError("Launchpad readiness lacks a process identity")
+        started = process_identity(pid, group)
+        return instance, pid, started, invocation, main_pid, main_started, group
+
+    def primary(self) -> str:
+        primary = command(BACKEND, "get-primary", timeout=10)
+        if primary not in SLOTS:
+            raise RuntimeError("Boot selector returned an unknown primary slot")
+        return primary
+
+    def state(self, slot: str) -> str:
+        return command(BACKEND, "get-state", slot)
+
+    def check_storage(self, slot):
+        entries = dict(line.split("=", 1) for line in Path("/etc/artemis/boot-ab.conf").read_text().splitlines()
+                       if "=" in line and not line.startswith("#"))
+        profile = Path("/etc/artemis/build-profile").read_text().strip()
+        if profile not in ("standard", "sd-production"):
+            raise RuntimeError("Unknown build profile")
+        for mount, key in (("/", "ROOTFS"), ("/boot/firmware", "BOOTFS")):
+            device = entries.get(f"{key}_{slot[-1]}_DEVICE", "")
+            if not device or os.stat(mount).st_dev != os.stat(device).st_rdev:
+                raise RuntimeError(f"Incorrect slot mounted on {mount}")
+            if profile == "sd-production" and not os.statvfs(mount).f_flag & os.ST_RDONLY:
+                raise RuntimeError(f"Writable production mount on {mount}")
+        if not os.path.ismount("/data") or os.statvfs("/data").f_flag & os.ST_RDONLY:
+            raise RuntimeError("Player storage unavailable")
+        if Path("/etc/artemis/storage.json").exists():
+            command("systemctl", "is-active", "--quiet", "artemis-storage.service")
+        if Path("/run/artemis-storage-usb").exists() and not os.path.ismount("/data/artemis/user-files"):
+            raise RuntimeError("Local transfer volume unavailable")
+
+    def mark_good(self) -> None:
+        slot = booted_slot()
+        self.check_storage(slot)
+        trial = self.primary() != slot
+        command("/usr/bin/rauc", "status", "mark-good", "booted", timeout=20)
+        # Retain evidence through a fallback. Only promotion of the attempted
+        # slot resolves it, including when a later retry succeeds.
+        attempt = Path("/data/rauc/artemis-attempt.json")
+        try:
+            if json.loads(attempt.read_text()).get("target") == slot:
+                attempt.unlink()
+        except FileNotFoundError:
+            pass
+        except (OSError, ValueError, AttributeError) as exc:
+            log(f"Could not clear previous installation evidence: {exc}")
+        # /run expires at the next kernel boot. A health-service restart must
+        # preserve the original result after promotion changed the primary.
+        marker = Path("/run/artemis-accepted-update")
+        try:
+            if not marker.exists():
+                temporary = marker.with_suffix(".tmp")
+                temporary.write_text(slot if trial else "ordinary")
+                temporary.chmod(0o644)
+                temporary.replace(marker)
+        except OSError as exc:
+            log(f"Could not record release announcement eligibility: {exc}")
+
+    def mark_bad(self) -> None:
+        command("/usr/bin/rauc", "status", "mark-bad", "booted", timeout=20)
+
+    def reboot(self) -> None:
+        # `systemctl reboot` first talks to logind, which may be the reason the
+        # kiosk cannot start. Queue the normal orderly shutdown through PID 1
+        # directly; do not force a reboot or wait on our own service stopping.
+        command("/usr/bin/systemctl", "--no-block", "--job-mode=replace-irreversibly",
+                "start", "reboot.target", timeout=10)
+
+    def record_failure(self, slot: str, reason: str) -> None:
+        # Keep diagnostics on the shared partition so rollback preserves them.
+        try:
+            journal = command("/usr/bin/journalctl", "-b", "--no-pager", "-n", "120",
+                              "-u", KIOSK, "-u", "artemis-rauc-mark-good.service")
+            directory = Path("/data/rauc/boot-health")
+            directory.mkdir(parents=True, exist_ok=True)
+            target = directory / f"{self.boot_id}.json"
+            temporary = target.with_suffix(".tmp")
+            temporary.write_text(json.dumps({"bootId": self.boot_id, "slot": slot,
+                                            "failure": reason, "journal": journal}, indent=2) + "\n")
+            temporary.chmod(0o600)
+            temporary.replace(target)
+        except Exception as exc:
+            log(f"Could not save persistent failure diagnostics: {exc}")
+
+
+def handle_failure(system: System, slot: str, reason: str) -> int:
+    log(f"Boot was NOT accepted: {reason}")
+    system.record_failure(slot, reason)
+    try:
+        primary = system.primary()
+        if primary == slot:
+            # Never invalidate the only known-good slot or cause a reset loop
+            # on an ordinary boot with a transient UI or display problem.
+            log("Already booting the primary slot; leaving it unchanged for recovery")
+            return 1
+        if system.state(primary) != "good":
+            log("No known-good fallback; leaving the failed trial uncommitted for recovery")
+            return 1
+        system.mark_bad()
+        log(f"Trial slot {slot} failed; rebooting to known-good primary {primary}")
+        # A failed systemd oneshot does not trip RuntimeWatchdogSec: PID 1 is
+        # still healthy. Explicitly reset so Pi tryboot returns to its primary.
+        system.reboot()
+    except Exception as exc:
+        log(f"Could not safely request rollback: {exc}")
+    return 1
+
+
+def gate(system: System, slot: str, *, timeout: float = 180, stable: float = 10,
+         interval: float = 1, check_only: bool = False,
+         clock=time.monotonic, sleep=time.sleep) -> int:
+    deadline = clock() + timeout
+    identity = None
+    healthy_since = None
+    last_reason = "Launchpad did not become ready"
+    log(f"Waiting up to {timeout:g}s for a rendered Launchpad UI, stable for {stable:g}s")
+    while clock() < deadline:
+        try:
+            current = system.readiness()
+            now = clock()
+            if current != identity:
+                identity, healthy_since = current, now
+            if now < deadline and now - healthy_since >= stable:
+                if check_only:
+                    log("Launchpad health check passed; check-only leaves slot state unchanged")
+                else:
+                    system.mark_good()
+                    log(f"Launchpad successfully rendered and stayed ready; accepted {slot}")
+                return 0
+            last_reason = "Launchpad did not stay ready for the full stability window"
+        except Exception as exc:
+            identity, healthy_since = None, None
+            reason = str(exc)
+            if reason != last_reason:
+                log(reason)
+            last_reason = reason
+        sleep(min(interval, max(0, deadline - clock())))
+    if check_only:
+        log(f"Launchpad health check failed; check-only leaves slot state unchanged: {last_reason}")
+        return 1
+    return handle_failure(system, slot, last_reason)
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check-only", action="store_true", help="never change slot state or reboot")
+    parser.add_argument("--timeout", type=float, default=180)
+    parser.add_argument("--stable", type=float, default=10)
+    args = parser.parse_args()
+    if not (0 <= args.stable < args.timeout <= 180):
+        parser.error("require 0 <= --stable < --timeout <= 180")
+    try:
+        return gate(System(), booted_slot(), timeout=args.timeout, stable=args.stable,
+                    check_only=args.check_only)
+    except Exception as exc:
+        log(f"Cannot validate boot; leaving slot uncommitted: {exc}")
+        return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

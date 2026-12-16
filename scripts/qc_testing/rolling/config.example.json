@@ -1,0 +1,12 @@
+{
+  "user": "dev",
+  "ip_prefix": "192.168.1",
+  "midi_port": "X18/XR18",
+  "jack_device": "X18/XR18 Multichannel",
+  "capture_inputs": [2, 3, 4, 5, 6, 7, 8],
+  "mixer_host": "192.168.1.1",
+  "mixer_interface": "wlan0",
+  "mixer_wifi": "XR18-65-BE-EF",
+  "settle_seconds": 0.3,
+  "measure_seconds": 0.3
+}

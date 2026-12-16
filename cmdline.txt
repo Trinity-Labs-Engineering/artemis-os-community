@@ -1,0 +1,1 @@
+root=PARTUUID=82c3ef4a-02 rootfstype=ext4 fsck.repair=yes rootwait cfg80211.ieee80211_regdom=GB console=tty3 quiet splash loglevel=0 logo.nologo plymouth.ignore-serial-consoles vt.global_cursor_default=0 systemd.show_status=false rd.systemd.show_status=false udev.log_priority=3 rd.udev.log_level=3

@@ -1,0 +1,74 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+fail() {
+  printf '[artemis-jack] %s\n' "$*" >&2
+  exit 2
+}
+
+require_uint() {
+  local name="$1"
+  local value="${!name:-}"
+  case "$value" in
+    ''|*[!0-9]*) fail "$name must be an unsigned integer (got: ${value:-unset})" ;;
+  esac
+}
+
+mirror_output_to_log() {
+  local log_path log_dir
+  log_path="${HOUSTON_JACK_LOG:-}"
+  [ -n "$log_path" ] || return 0
+  log_dir="$(dirname "$log_path")"
+  [ -d "$log_dir" ] && [ -w "$log_dir" ] ||
+    fail "JACK log directory is not writable: $log_dir"
+  : >> "$log_path" || fail "cannot append JACK log: $log_path"
+  command -v tee >/dev/null 2>&1 || fail 'tee was not found in PATH'
+  exec > >(tee -a "$log_path") 2>&1
+}
+
+[ "${ARTEMIS_JACK_SERVICE_MANAGED:-}" = "1" ] ||
+  fail 'ARTEMIS_JACK_SERVICE_MANAGED must be 1'
+[ "${JACK_REALTIME:-}" = "1" ] || fail 'JACK_REALTIME must be 1'
+# A system service has no graphical D-Bus session.  JACK's optional device
+# reservation client must therefore be disabled before it opens ALSA.
+export JACK_NO_AUDIO_RESERVATION=1
+
+require_uint JACK_REALTIME_PRIORITY
+require_uint JACK_SAMPLE_RATE
+require_uint JACK_FRAMES_PER_PERIOD
+require_uint JACK_PERIODS
+
+[ "$JACK_REALTIME_PRIORITY" -eq 80 ] || fail 'JACK_REALTIME_PRIORITY must be 80'
+[ "$JACK_SAMPLE_RATE" -eq 48000 ] || fail 'JACK_SAMPLE_RATE must be 48000'
+case "$JACK_FRAMES_PER_PERIOD/$JACK_PERIODS" in
+  32/2|64/2|128/2|128/3|256/2) ;;
+  *) fail 'supported boot-time profiles are 32/2, 64/2, 128/2, 128/3, and 256/2' ;;
+esac
+
+command -v jackd >/dev/null 2>&1 || fail 'jackd was not found in PATH'
+
+[ -z "${JACK_DEVICE:-}" ] ||
+  fail 'JACK_DEVICE is not permitted for managed audio; use the generated playback/capture devices'
+[ -n "${JACK_PLAYBACK_DEVICE:-}" ] && [ -n "${JACK_CAPTURE_DEVICE:-}" ] ||
+  fail 'both generated JACK_PLAYBACK_DEVICE and JACK_CAPTURE_DEVICE are required'
+
+device_args=()
+if [ "$JACK_PLAYBACK_DEVICE" = "$JACK_CAPTURE_DEVICE" ]; then
+  device_args=(-d "$JACK_PLAYBACK_DEVICE" -i 2 -o 2)
+else
+  device_args=(-P "$JACK_PLAYBACK_DEVICE" -C "$JACK_CAPTURE_DEVICE" -i 2 -o 2)
+fi
+
+command=(
+  jackd -R -P "$JACK_REALTIME_PRIORITY"
+  -d alsa
+  "${device_args[@]}"
+  -r "$JACK_SAMPLE_RATE"
+  -p "$JACK_FRAMES_PER_PERIOD"
+  -n "$JACK_PERIODS"
+)
+
+mirror_output_to_log
+printf '[artemis-jack] starting boot profile rate=%s frames=%s periods=%s priority=%s\n' \
+  "$JACK_SAMPLE_RATE" "$JACK_FRAMES_PER_PERIOD" "$JACK_PERIODS" "$JACK_REALTIME_PRIORITY"
+exec "${command[@]}"

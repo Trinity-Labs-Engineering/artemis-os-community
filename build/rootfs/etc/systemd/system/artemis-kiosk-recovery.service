@@ -1,0 +1,16 @@
+[Unit]
+Description=Artemis recovery login on tty1
+After=artemis-kiosk.service systemd-user-sessions.service
+Conflicts=artemis-kiosk.service
+
+[Service]
+ExecStartPre=-/usr/bin/plymouth quit
+ExecStart=-/sbin/agetty --noclear - linux
+Type=idle
+Restart=always
+RestartSec=2
+TTYPath=/dev/tty1
+StandardInput=tty
+StandardOutput=tty
+TTYReset=yes
+TTYVHangup=yes

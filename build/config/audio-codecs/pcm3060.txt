@@ -1,0 +1,4 @@
+# PCM3060 bring-up
+# Requires the artemis-pcm3060 overlay to be installed.
+gpio=4=a0,np
+dtoverlay=artemis-pcm3060

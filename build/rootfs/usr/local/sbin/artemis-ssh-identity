@@ -1,0 +1,89 @@
+#!/usr/bin/python3
+"""Provision SSH identities only on mounted persistent storage, before sshd."""
+import base64
+import hashlib
+import os
+from pathlib import Path
+import stat
+import subprocess
+import tempfile
+
+# Public fingerprints of the four reviewed factory images (both 1.1.1
+# profiles and the two 05f5851 development builds). Never copy their keys.
+SHARED = {
+    "w+nOHHB9ge8kOgdYh5N6wJwXWi4K9k0GC0z1uMyfD04",
+    "N5tHRgRiUTJ53auflyIuMUkw+gk3LNYvjChj36l+CEI",
+    "2ipFfOnjKbUYbJlmlQH2vNKj7xK7eLlrlrwM9tolIrg",
+    "8expXEOFl1wDQJjXPO+WyZtp1eCAZV+ZcL2KhqNFJx0",
+    "hM8peNjutmjKX6IPwtdZCDLQj9bk5caoGqFmkVM7/to",
+    "g6bKjifaQA+zN2N5HjYwCVKxCEfuOC4wfeWbwpoNIlc",
+    "HHFe4+iuWk6udetm5ZBZqFHcbJuoMxuSy8FX4EiHvok",
+    "jwRsbX+PkNlxQntd9USQpAws49317qkz10bWnSFch5A",
+    "xMh7CIKBDJhbjt6pmAJHVw9CXeODmhP++2Gh/2ZCiaw",
+    "P0qT+efLmODa1ns/Y96ZHOdETUVmJEnkv1AqZ51cjfc",
+    "JuMwupYI9LPMqmKhFZ2YWD9zDMXCsTWdeWIvie3Dac4",
+    "K8aIK/PB5RohSaT9E9EmmC0who7NnzUyLeDBXVH1ZLY",
+}
+
+
+def fingerprint(public):
+    digest = hashlib.sha256(base64.b64decode(public.split()[1], validate=True)).digest()
+    return base64.b64encode(digest).decode().rstrip("=")
+
+
+def derive(key):
+    # Derive from the private file, even if a stale .pub survived a power cut.
+    return subprocess.check_output(["ssh-keygen", "-y", "-P", "", "-f", key])
+
+
+def publish(source, target, mode):
+    source.chmod(mode)
+    with source.open("rb") as stream:
+        os.fsync(stream.fileno())
+    source.replace(target)
+
+
+def prepare(data):
+    if data.is_symlink() or not data.is_mount() or os.statvfs(data).f_flag & os.ST_RDONLY:
+        raise RuntimeError("SSH requires mounted, writable /data")
+    root = data / "system" / "ssh"
+    for folder in (data, root.parent, root):
+        folder.mkdir(mode=0o700, exist_ok=True)
+        info = folder.lstat()
+        if not stat.S_ISDIR(info.st_mode) or info.st_uid != os.geteuid() or info.st_mode & 0o022:
+            raise RuntimeError(f"Untrusted SSH directory: {folder}")
+    root.chmod(0o700)
+    for kind in ("ed25519", "ecdsa", "rsa"):
+        key = root / f"ssh_host_{kind}_key"
+        pub = key.with_suffix(".pub")
+        for path in (key, pub):
+            try:
+                info = path.lstat()
+            except FileNotFoundError:
+                continue
+            if not stat.S_ISREG(info.st_mode) or info.st_uid != os.geteuid() or info.st_nlink != 1:
+                raise RuntimeError(f"Untrusted SSH key path: {path}")
+        with tempfile.TemporaryDirectory(dir=root) as work:
+            fresh = Path(work) / "key"
+            if key.exists():
+                key.chmod(0o600)
+            if not key.exists() or fingerprint(derive(key)) in SHARED:
+                subprocess.run(["ssh-keygen", "-q", "-t", kind, "-N", "", "-f", fresh], check=True)
+                publish(fresh, key, 0o600)
+            public = derive(key)
+            if fingerprint(public) in SHARED:
+                raise RuntimeError("Refusing shared SSH identity")
+            if not pub.exists() or pub.read_bytes().split()[:2] != public.split()[:2]:
+                fresh.write_bytes(public)
+                publish(fresh, pub, 0o644)
+            else:
+                pub.chmod(0o644)
+    fd = os.open(root, os.O_DIRECTORY)
+    try:
+        os.fsync(fd)
+    finally:
+        os.close(fd)
+
+
+if __name__ == "__main__":
+    prepare(Path("/data"))

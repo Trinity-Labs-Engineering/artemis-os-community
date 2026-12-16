@@ -1,0 +1,51 @@
+{
+  "sample_rate": 48000,
+  "events": [
+    {
+      "key": "audio_0",
+      "event_frame": 96000,
+      "analysis_end_frame": 168000,
+      "pop": true,
+      "slot": 2,
+      "kind": "switch"
+    },
+    {
+      "key": "audio_1",
+      "event_frame": 96000,
+      "analysis_end_frame": 168000,
+      "pop": false,
+      "slot": null,
+      "kind": "no-switch"
+    },
+    {
+      "key": "audio_2",
+      "event_frame": 96000,
+      "analysis_end_frame": 168000,
+      "pop": true,
+      "slot": 3,
+      "kind": "switch"
+    },
+    {
+      "key": "audio_3",
+      "event_frame": 96000,
+      "analysis_end_frame": 168000,
+      "pop": false,
+      "slot": null,
+      "kind": "no-switch"
+    },
+    {
+      "key": "audio_4",
+      "event_frame": 96000,
+      "analysis_end_frame": 168000,
+      "pop": true,
+      "slot": 1,
+      "kind": "switch"
+    }
+  ],
+  "user_label": "All three popped; gaps clean",
+  "conditions": "One held bass note, generator silent; no-file song; physical XR18 inputs 7/8; no PortAudio errors. Labels are event-level, not exact sample annotations.",
+  "device": "192.168.1.121",
+  "guitarix_sha256": "3fe6883e3acb81f9dc5efbf5150b27489a938a4d61a1081e06718bc56cb0cf3f",
+  "raw_recording_sha256": "37dc0f4d878fee1f948579130f280295aceead6178d5d3af870ca82b3bd55bd6",
+  "old_detector_result": "0/3 pops detected, 0/2 controls flagged"
+}

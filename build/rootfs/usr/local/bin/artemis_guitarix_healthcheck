@@ -1,0 +1,143 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+pid="${1:-}"
+proc_root="${ARTEMIS_PROC_ROOT:-/proc}"
+case "$pid" in
+  ''|*[!0-9]*)
+    printf '[artemis-guitarix] health check requires a numeric PID\n' >&2
+    exit 1
+    ;;
+esac
+[ -r "$proc_root/$pid/status" ] || {
+  printf '[artemis-guitarix] process %s disappeared during startup\n' "$pid" >&2
+  exit 1
+}
+
+expected_comm="$(basename "${ARTEMIS_GUITARIX_EXECUTABLE:-/usr/bin/guitarix}")"
+expected_comm="${expected_comm:0:15}"
+health_timeout="${ARTEMIS_GUITARIX_HEALTH_TIMEOUT_SECONDS:-5}"
+case "$health_timeout" in
+  ''|*[!0-9]*|0) health_timeout=5 ;;
+esac
+deadline=$((SECONDS + health_timeout))
+while [ "$(tr -d '\n' < "$proc_root/$pid/comm" 2>/dev/null || true)" != "$expected_comm" ]; do
+  if [ ! -r "$proc_root/$pid/status" ] || [ "$SECONDS" -ge "$deadline" ]; then
+    printf '[artemis-guitarix] process %s did not exec %s before scheduler audit\n' \
+      "$pid" "$expected_comm" >&2
+    exit 1
+  fi
+  sleep 0.05
+done
+
+callback_regex="${ARTEMIS_GUITARIX_CALLBACK_THREAD_REGEX:-^gx-jack-(main|insert)$}"
+# New Guitarix names its synchronous parallel-DSP worker ``guitarixRT`` and
+# schedules it at the callback priority. Older images leave both that worker
+# and the tuner named ``guitarix``. Validate either exact topology below.
+rt_helper_regex="${ARTEMIS_GUITARIX_RT_HELPER_THREAD_REGEX:-^(guitarixRT|gx-jack-(main|insert))$}"
+client_mode="${GUITARIX_JACK_CLIENT_MODE:-multi-client}"
+case "$client_mode" in
+  multi-client) require_insert=1 ;;
+  single-client) require_insert=0 ;;
+  *)
+    printf '[artemis-guitarix] invalid JACK client mode: %s\n' "$client_mode" >&2
+    exit 1
+    ;;
+esac
+jack_priority="${JACK_REALTIME_PRIORITY:-80}"
+case "$jack_priority" in
+  ''|*[!0-9]*|0) jack_priority=80 ;;
+esac
+thread_status=""
+while [ "$SECONDS" -lt "$deadline" ]; do
+  thread_status="$(ps -L -p "$pid" -o pid=,lwp=,cls=,rtprio=,pri=,psr=,comm= 2>/dev/null)" || {
+    printf '[artemis-guitarix] could not inspect thread schedulers for %s\n' "$pid" >&2
+    exit 1
+  }
+  if awk -v require_insert="$require_insert" '
+    ($3 == "FF" || $3 == "FIFO" || $3 == "RR") {
+      if ($7 == "gx-jack-main") main_callback = 1
+      if ($7 == "gx-jack-insert") insert_callback = 1
+    }
+    END { exit(main_callback && (!require_insert || insert_callback) ? 0 : 1) }
+  ' <<< "$thread_status"; then
+    break
+  fi
+  sleep 0.05
+done
+affinity="$(awk '/^Cpus_allowed_list:/ { print $2 }' "$proc_root/$pid/status" 2>/dev/null || true)"
+vm_lck_kb="$(awk '/^VmLck:/ { print $2 }' "$proc_root/$pid/status" 2>/dev/null || true)"
+printf '[artemis-guitarix] process pid=%s affinity=%s memlock_limit=%sKB vm_lck=%sKB profile=%s/%s/%s jack_priority=%s client_mode=%s\n%s\n' \
+  "$pid" "${affinity:-unknown}" "$(ulimit -l)" "${vm_lck_kb:-unknown}" \
+  "${JACK_SAMPLE_RATE:-unknown}" "${JACK_FRAMES_PER_PERIOD:-unknown}" \
+  "${JACK_PERIODS:-unknown}" "${JACK_REALTIME_PRIORITY:-unknown}" "$client_mode" "$thread_status"
+
+if ! awk -v pid="$pid" '
+  $2 == pid {
+    found = 1
+    if ($3 != "TS" && $3 != "OTHER") bad = 1
+  }
+  END { exit(found && !bad ? 0 : 1) }
+' <<< "$thread_status"; then
+  printf '[artemis-guitarix] main/control thread is not SCHED_OTHER\n' >&2
+  exit 1
+fi
+
+if ! awk -v callback_regex="$callback_regex" -v helper_regex="$rt_helper_regex" \
+  -v require_insert="$require_insert" -v jack_priority="$jack_priority" -v pid="$pid" '
+  ($3 == "FF" || $3 == "FIFO" || $3 == "RR") {
+    if ($4 <= 0 || $4 >= jack_priority) bad = 1
+    if ($7 ~ callback_regex && $7 == "gx-jack-main") {
+      main_callback = 1
+      main_callback_priority = $4
+    }
+    if ($7 ~ callback_regex && $7 == "gx-jack-insert") insert_callback = 1
+    if ($7 == "guitarixRT" && $2 != pid) {
+      named_parallel_priority[++named_parallel_count] = $4
+      if ($3 != "FF" && $3 != "FIFO") bad = 1
+    } else if ($7 == "guitarix" && $2 != pid) {
+      # The generic process name is not a free-form allow-list entry. Record
+      # it for exact topology validation.
+      if ($3 != "FF" && $3 != "FIFO") bad = 1
+      legacy_priority[++legacy_count] = $4
+    } else if ($7 !~ helper_regex) {
+      bad = 1
+    }
+  }
+  END {
+    if (named_parallel_count > 0 && main_callback) {
+      # New topology: one named synchronous worker at callback priority, plus
+      # at most the one still-unnamed tuner at callback priority minus six.
+      tuner_priority = main_callback_priority - 6
+      if (tuner_priority < 1) tuner_priority = 1
+      if (named_parallel_count != 1 ||
+          named_parallel_priority[1] != main_callback_priority ||
+          legacy_count > 1) bad = 1
+      if (legacy_count == 1 && legacy_priority[1] != tuner_priority) bad = 1
+    } else if (legacy_count > 0 && main_callback) {
+      # Legacy topology: the parallel worker and tuner are both named after
+      # the process, so their exact priorities are the only safe identity.
+      parallel_priority = int(main_callback_priority / 5)
+      if (parallel_priority <= 0) parallel_priority = main_callback_priority
+      tuner_priority = main_callback_priority - 6
+      if (tuner_priority < 1) tuner_priority = 1
+      for (i = 1; i <= legacy_count; i++) {
+        priority = legacy_priority[i]
+        if (priority == parallel_priority && !parallel_found) {
+          parallel_found = 1
+        } else if (priority == tuner_priority && !tuner_found) {
+          tuner_found = 1
+        } else {
+          bad = 1
+        }
+      }
+      if (legacy_count != 2 || !parallel_found || !tuner_found) bad = 1
+    } else if (legacy_count > 0) {
+      bad = 1
+    }
+    exit(main_callback && (!require_insert || insert_callback) && !bad ? 0 : 1)
+  }
+' <<< "$thread_status"; then
+  printf '[artemis-guitarix] missing/invalid JACK callback or unexpected realtime Guitarix thread\n' >&2
+  exit 1
+fi

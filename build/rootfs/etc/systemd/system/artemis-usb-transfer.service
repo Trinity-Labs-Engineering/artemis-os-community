@@ -1,0 +1,16 @@
+[Unit]
+Description=Artemis local USB transfer filesystem
+RequiresMountsFor=/data
+After=local-fs.target systemd-modules-load.service
+Before=artemis-kiosk.service
+ConditionPathExists=/etc/artemis/usb-transfer.conf
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/artemis-usb-transfer disable
+ExecStop=/bin/sync
+RemainAfterExit=yes
+TimeoutStartSec=90
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,48 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+instance="${1:-}"
+case "$instance" in
+  vl1|vl2) ;;
+  *)
+    printf 'usage: %s {vl1|vl2}\n' "$0" >&2
+    exit 64
+    ;;
+esac
+
+runtime_root="${ARTEMIS_GUITARIX_RUNTIME_ROOT:-/run}"
+case "$runtime_root" in
+  /*) ;;
+  *)
+    printf 'ARTEMIS_GUITARIX_RUNTIME_ROOT must be absolute\n' >&2
+    exit 64
+    ;;
+esac
+runtime_root="${runtime_root%/}"
+expected_config_root="$runtime_root/artemis-guitarix-$instance/config"
+expected_cache_root="$runtime_root/artemis-guitarix-$instance/cache"
+expected_state_root="$runtime_root/artemis-guitarix-$instance/state"
+for variable in XDG_CONFIG_HOME XDG_CACHE_HOME XDG_STATE_HOME; do
+  case "$variable" in
+    XDG_CONFIG_HOME) expected="$expected_config_root" ;;
+    XDG_CACHE_HOME) expected="$expected_cache_root" ;;
+    XDG_STATE_HOME) expected="$expected_state_root" ;;
+  esac
+  if [ "${!variable:-}" != "$expected" ]; then
+    printf 'refusing Guitarix %s outside isolated %s runtime: %s\n' \
+      "$variable" "$instance" "${!variable:-unset}" >&2
+    exit 64
+  fi
+done
+
+config_root="$expected_config_root/guitarix"
+install -d -m 0700 \
+  "$expected_config_root" "$expected_cache_root" "$expected_state_root" \
+  "$config_root" "$config_root/banks"
+
+# Houston is authoritative for both virtual stacks. Guitarix must not load an
+# old engine snapshot before Houston restores the committed stack over RPC.
+# Each instance has a systemd-owned /run tree, so VL1 and VL2 never race over
+# scratchpad.gx and a service restart starts from an empty, writable config.
+find "$config_root" -maxdepth 1 -type f -name '*_rc' -delete
+rm -f "$config_root/banks/scratchpad.gx"

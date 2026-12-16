@@ -1,0 +1,48 @@
+[Unit]
+Description=Artemis Wayland kiosk
+# Launchpad is the offline recovery control plane. Audio services are enabled
+# independently and must never gate or tear down the UI.
+After=systemd-user-sessions.service plymouth-start.service artemis-audio-buffer.service
+Wants=artemis-audio-buffer.service
+Conflicts=getty@tty1.service
+OnFailure=artemis-kiosk-recovery.service
+StartLimitIntervalSec=60
+StartLimitBurst=3
+ConditionPathExists=!@ARTEMIS_HOME@/.skip-artemis-kiosk
+ConditionPathExists=!@ARTEMIS_DATA_ROOT@/state/.skip-artemis-kiosk
+
+[Service]
+Type=simple
+User=@ARTEMIS_USER@
+Group=@ARTEMIS_USER@
+PAMName=login
+WorkingDirectory=@ARTEMIS_HOME@
+Environment=HOME=@ARTEMIS_HOME@
+Environment=ARTEMIS_HOME=@ARTEMIS_HOME@
+EnvironmentFile=-/etc/artemis/kiosk.env
+EnvironmentFile=-/etc/artemis/audio.env
+EnvironmentFile=-/run/artemis-audio/buffer.env
+Environment=XDG_SESSION_TYPE=wayland
+Environment=XDG_RUNTIME_DIR=/run/user/%U
+TTYPath=/dev/tty1
+StandardInput=tty
+StandardOutput=journal
+StandardError=journal
+TTYReset=yes
+TTYVHangup=yes
+TTYVTDisallocate=yes
+CPUSchedulingPolicy=other
+# The service drop-in caps RT at 79 so libjack can promote tuner/tape callback
+# threads. The kiosk main thread and its ordinary children start SCHED_OTHER.
+ExecStartPre=+/usr/bin/install -d -m 0700 -o @ARTEMIS_USER@ -g @ARTEMIS_USER@ /run/user/%U
+ExecStartPre=+/usr/local/sbin/artemis_prepare_wayland_splash @ARTEMIS_USER@
+# Refuse to start any compositor which cannot prove that it contains the
+# Artemis permanent cursor-suppression capability. Launchpad is a labwc
+# autostart client, so this probe necessarily completes before Launchpad.
+ExecStartPre=/usr/bin/labwc --artemis-no-cursor-check
+ExecStart=/usr/bin/dbus-run-session -- /usr/bin/labwc --artemis-no-cursor
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

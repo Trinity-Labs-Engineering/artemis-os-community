@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+cpufreq_root="${ARTEMIS_CPUFREQ_ROOT:-/sys/devices/system/cpu/cpufreq}"
+found=0
+updated=0
+
+for governor_file in "$cpufreq_root"/policy*/scaling_governor; do
+  [ -e "$governor_file" ] || continue
+  found=$((found + 1))
+  if [ ! -w "$governor_file" ]; then
+    printf '[artemis-audio] cpufreq governor is not writable: %s\n' "$governor_file" >&2
+    continue
+  fi
+  if printf '%s\n' performance > "$governor_file"; then
+    updated=$((updated + 1))
+  else
+    printf '[artemis-audio] could not select performance governor: %s\n' "$governor_file" >&2
+  fi
+done
+
+if [ "$found" -eq 0 ]; then
+  printf '[artemis-audio] cpufreq sysfs unavailable; governor unchanged\n'
+else
+  printf '[artemis-audio] performance governor selected for %s/%s policies\n' "$updated" "$found"
+  if [ "$updated" -ne "$found" ]; then
+    printf '[artemis-audio] refusing audio startup with incomplete governor configuration\n' >&2
+    exit 1
+  fi
+fi

@@ -1,0 +1,63 @@
+{
+  "mode": "setlist",
+  "setlist": {
+    "id": "example-set",
+    "name": "Offline example set",
+    "path": "/data/artemis/houston/data/setlists/example-set.json",
+    "midi": {
+      "controller": 122,
+      "value": 0
+    }
+  },
+  "midi": {
+    "channel": 1,
+    "mode": "thru"
+  },
+  "songs": [
+    {
+      "index": 1,
+      "entry_id": "opening-song",
+      "id": "opening-song",
+      "name": "Opening Song",
+      "path": "/data/artemis/houston/data/songs/opening-song.json",
+      "default_preset_slot": 1,
+      "next_song_slot": 5,
+      "presets": [
+        {
+          "slot": 1,
+          "name": "Opening Clean",
+          "kind": "analog",
+          "path": "/data/artemis/houston/data/presets/opening-clean/preset.json"
+        },
+        {
+          "slot": 2,
+          "name": "Opening Lead",
+          "kind": "virtual",
+          "path": "/data/artemis/houston/data/presets/opening-lead/preset.json"
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "entry_id": "encore",
+      "id": "encore",
+      "name": "Encore",
+      "path": "/data/artemis/houston/data/songs/encore.json",
+      "default_preset_slot": 2,
+      "presets": [
+        {
+          "slot": 2,
+          "name": "Encore Rhythm",
+          "kind": "analog",
+          "path": "/data/artemis/houston/data/presets/encore-rhythm/preset.json"
+        },
+        {
+          "slot": 4,
+          "name": "Encore Solo",
+          "kind": "virtual",
+          "path": "/data/artemis/houston/data/presets/encore-solo/preset.json"
+        }
+      ]
+    }
+  ]
+}

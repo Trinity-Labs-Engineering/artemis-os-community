@@ -1,0 +1,58 @@
+#!/usr/bin/python3 -I
+"""Return a stable identity for the only supported source replacement target."""
+import os
+from pathlib import Path
+import pwd
+import stat
+import sys
+
+
+def require(condition):
+    if not condition:
+        raise PermissionError("Use a separate writable development card.")
+
+
+def trusted(path):
+    info = path.lstat()
+    require(path.resolve(strict=True) == path and stat.S_ISREG(info.st_mode)
+            and info.st_uid == 0 and not info.st_mode & 0o022)
+    return info.st_ino, info.st_mtime_ns
+
+
+def check():
+    profile = Path('/etc/artemis/build-profile')
+    owner = Path('/etc/artemis/development-user')
+    identity = [trusted(profile), trusted(owner)]
+    require(profile.read_text() == 'standard\n')
+    user = pwd.getpwnam(owner.read_text().strip())
+    home = Path('/home') / user.pw_name
+    require(user.pw_uid == os.getuid() != 0 and Path.home() == home == Path(user.pw_dir))
+    repo = home / 'artemis-os'
+    mounts = {}
+    for line in Path('/proc/self/mountinfo').read_text().splitlines():
+        fields = line.split()
+        point = fields[4]
+        if point in ('/', '/data'):
+            require(point not in mounts and fields[3] == '/' and fields[-3] == 'ext4')
+            require(all('rw' in opts.split(',') for opts in (fields[5], fields[-1])))
+            mounts[point] = fields[0:3]
+        elif point == '/home' or point == str(home) or point.startswith(str(home) + '/'):
+            # No bind mount can straddle the exchange or hide a build destination.
+            require(not (point in ('/home', str(home), str(repo)) or
+                         point.startswith((str(repo) + '/', str(home / '.artemis-stage-')))))
+    require(set(mounts) == {'/', '/data'})
+    identity.extend([mounts['/'], mounts['/data']])
+    for path in (home, repo, repo / 'src', repo / 'src/houston/ui', repo / 'src/launchpad/ui'):
+        require(path.resolve(strict=True) == path and path.is_dir()
+                and path.stat().st_dev == home.stat().st_dev == os.stat('/').st_dev
+                and not os.statvfs(path).f_flag & os.ST_RDONLY and os.access(path, os.W_OK | os.X_OK))
+    for path in (repo / 'main.sh', repo / 'src/launchpad/appman/bin/prod_to_dev.py'):
+        require(path.is_file() and path.resolve() == path)
+    return (*identity, home.stat().st_ino, repo.stat().st_ino)
+
+
+if __name__ == '__main__':
+    try:
+        check()
+    except (OSError, KeyError, ValueError, RuntimeError, IndexError):
+        sys.exit('Source changes unavailable. Use a separate development card.')

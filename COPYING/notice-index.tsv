@@ -1,0 +1,198 @@
+source path	git blob	notice location
+COPYING/BestPlugins-Amps.txt	3a31501de4fa96a4eadd5ca54da80ad6e4e827e2	see component file
+COPYING/BestPlugins-Bands.txt	2c0421554aa2a90eac330950c35c0bf1e527ef1d	see component file
+COPYING/COMMUNITY.md	af855da7dbde9611d1cb04de21001dc185f1aeaa	see component file
+COPYING/Faust-effects.txt	0644e6eb3c2778e4b13722a82b911e101d893a08	see component file
+COPYING/GPL-3.0.txt	f288702d2fa16d3cdf0035b15a9fcbc552cd88e7	see component file
+COPYING/README.md	4c1a028888348f1e01894e10289aa4ba131490da	see component file
+COPYING/Surge-JUCE-LICENSE.md	9cf154811f1028b914a145c4cd4af1c02284d17c	see component file
+COPYING/acknowledgements.md	ae4890dd276ce0075a4fb2c24c42d2266f77293d	see component file
+COPYING/btop.copyright	2af161582549f5435216c6c8b271b7066d8b97fb	see component file
+COPYING/wayvnc.copyright	62f64fdb31ceca20befd875c272e69ef1a25ce38	see component file
+src/artemis-fw/COPYING/COMMUNITY.md	1d2aeeed9d7fe23f2022f941e207b4035f01e51e	see component file
+src/artemis-fw/COPYING/GPL-3.0.txt	f288702d2fa16d3cdf0035b15a9fcbc552cd88e7	see component file
+src/cpp-httplib/LICENSE	3e5ed359a2bb16f52c383745c25f14bb7a81c9e4	upstream-notices.txt
+src/groovebox/COPYING/COMMUNITY.md	af855da7dbde9611d1cb04de21001dc185f1aeaa	see component file
+src/groovebox/COPYING/GPL-2.0.txt	9efa6fbc962836e243e20f7f23db062e2c077d28	see component file
+src/groovebox/COPYING/GPL-3.0.txt	f288702d2fa16d3cdf0035b15a9fcbc552cd88e7	see component file
+src/groovebox/COPYING/README.md	23558ef61531f654163a12906fd2f7664cc99d5b	see component file
+src/groovebox/plugins/recorder8/COPYING/COMMUNITY.md	af855da7dbde9611d1cb04de21001dc185f1aeaa	see component file
+src/groovebox/plugins/recorder8/COPYING/GPL-2.0.txt	9efa6fbc962836e243e20f7f23db062e2c077d28	see component file
+src/groovebox/plugins/recorder8/COPYING/GPL-3.0.txt	f288702d2fa16d3cdf0035b15a9fcbc552cd88e7	see component file
+src/groovebox/plugins/recorder8/COPYING/README.md	df1735f40476e8d3040afe6c41678e7b879ffc87	see component file
+src/groovebox/plugins/sequencer8/COPYING/COMMUNITY.md	af855da7dbde9611d1cb04de21001dc185f1aeaa	see component file
+src/groovebox/plugins/sequencer8/COPYING/GPL-2.0.txt	9efa6fbc962836e243e20f7f23db062e2c077d28	see component file
+src/groovebox/plugins/sequencer8/COPYING/GPL-3.0.txt	f288702d2fa16d3cdf0035b15a9fcbc552cd88e7	see component file
+src/groovebox/plugins/sequencer8/COPYING/README.md	6d3ab4d5d52f61f1c67c9dbada582f8f039753f8	see component file
+src/groovebox/third_party/surge-xt/AUTHORS	0bf4c585c2485b67d1db57fbaa064cf9d40f7dd5	upstream-notices.txt
+src/groovebox/third_party/surge-xt/LICENSE	0c95a3ee7bb1f088b951f32dd110cd8d83570db6	upstream-notices.txt
+src/groovebox/third_party/surge-xt/libs/CLI11/LICENSE.txt	71c4770317617032abe4bc36a4ab98d470f4d20c	upstream-notices.txt
+src/groovebox/third_party/surge-xt/libs/JUCE/LICENSE.md	9cf154811f1028b914a145c4cd4af1c02284d17c	upstream-notices.txt
+src/groovebox/third_party/surge-xt/libs/JUCE/examples/DemoRunner/Builds/Android/gradle/wrapper/LICENSE-for-gradlewrapper.txt	e06d2081865a766a8668acc12878f98b27fc9ea0	upstream-notices.txt
+src/groovebox/third_party/surge-xt/libs/JUCE/examples/Plugins/extern/LICENSE.md	87f896493c0e550a23955594744b48ab00257fda	upstream-notices.txt
+src/groovebox/third_party/surge-xt/libs/JUCE/extras/AudioPerformanceTest/Builds/Android/gradle/wrapper/LICENSE-for-gradlewrapper.txt	e06d2081865a766a8668acc12878f98b27fc9ea0	upstream-notices.txt
+src/groovebox/third_party/surge-xt/libs/JUCE/extras/AudioPluginHost/Builds/Android/gradle/wrapper/LICENSE-for-gradlewrapper.txt	e06d2081865a766a8668acc12878f98b27fc9ea0	upstream-notices.txt
+src/groovebox/third_party/surge-xt/libs/JUCE/extras/NetworkGraphicsDemo/Builds/Android/gradle/wrapper/LICENSE-for-gradlewrapper.txt	e06d2081865a766a8668acc12878f98b27fc9ea0	upstream-notices.txt
+src/groovebox/third_party/surge-xt/libs/JUCE/extras/Projucer/Source/BinaryData/gradle/LICENSE	e06d2081865a766a8668acc12878f98b27fc9ea0	upstream-notices.txt
+src/groovebox/third_party/surge-xt/libs/JUCE/modules/juce_audio_devices/native/oboe/LICENSE	d645695673349e3947e8e5ae42332d0ac3164cd7	upstream-notices.txt
+src/groovebox/third_party/surge-xt/libs/JUCE/modules/juce_audio_formats/codecs/flac/Flac Licence.txt	6ca17228ad24edf9304234bfe8809df4ca1c00f1	upstream-notices.txt
+src/groovebox/third_party/surge-xt/libs/JUCE/modules/juce_audio_formats/codecs/oggvorbis/Ogg Vorbis Licence.txt	0fab923d50ff2ba204fd816e2c852dfd21337926	upstream-notices.txt
+src/groovebox/third_party/surge-xt/libs/JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/AUTHORS	0da10363c0cbaa09350bda3f3a6a6bf762cf536e	upstream-notices.txt
+src/groovebox/third_party/surge-xt/libs/JUCE/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/COPYING	fb456a87bdfafe2cab7de982e8ce11204933ec5c	upstream-notices.txt
+src/groovebox/third_party/surge-xt/libs/JUCE/modules/juce_audio_plugin_client/AU/AudioUnitSDK/LICENSE.txt	d645695673349e3947e8e5ae42332d0ac3164cd7	upstream-notices.txt
+src/groovebox/third_party/surge-xt/libs/JUCE/modules/juce_audio_processors/format_types/LV2_SDK/lilv/COPYING	9748bb93d7df723dec8445a500f13ad46b4c3fa5	upstream-notices.txt
+src/groovebox/third_party/surge-xt/libs/JUCE/modules/juce_audio_processors/format_types/LV2_SDK/lv2/COPYING	4d594524595d54287da633bf590f8d5005cf55e7	upstream-notices.txt
+src/groovebox/third_party/surge-xt/libs/JUCE/modules/juce_audio_processors/format_types/LV2_SDK/serd/COPYING	9748bb93d7df723dec8445a500f13ad46b4c3fa5	upstream-notices.txt
+src/groovebox/third_party/surge-xt/libs/JUCE/modules/juce_audio_processors/format_types/LV2_SDK/sord/COPYING	9748bb93d7df723dec8445a500f13ad46b4c3fa5	upstream-notices.txt
+src/groovebox/third_party/surge-xt/libs/JUCE/modules/juce_audio_processors/format_types/LV2_SDK/sratom/COPYING	4d998ccc335de09d46838a1259a9ce10003275ff	upstream-notices.txt
+src/groovebox/third_party/surge-xt/libs/JUCE/modules/juce_audio_processors/format_types/VST3_SDK/LICENSE.txt	6daa072e68e671758e51e4a66e8219dbeebbdb1e	upstream-notices.txt
+src/groovebox/third_party/surge-xt/libs/JUCE/modules/juce_audio_processors/format_types/VST3_SDK/base/LICENSE.txt	f9c531e7455ab5a29372a1408db3225d030dd06a	upstream-notices.txt
+src/groovebox/third_party/surge-xt/libs/JUCE/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/LICENSE.txt	6daa072e68e671758e51e4a66e8219dbeebbdb1e	upstream-notices.txt
+src/groovebox/third_party/surge-xt/libs/JUCE/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/LICENSE.txt	f9c531e7455ab5a29372a1408db3225d030dd06a	upstream-notices.txt
+src/groovebox/third_party/surge-xt/libs/JUCE/modules/juce_core/zip/zlib/README	758cc50020dfefc53d518fd56072849cd5cbc9c7	upstream-notices.txt
+src/groovebox/third_party/surge-xt/libs/JUCE/modules/juce_graphics/image_formats/jpglib/README	86cc20669d6123ee2999fd0c8f6c21641825fda6	upstream-notices.txt
+src/groovebox/third_party/surge-xt/libs/JUCE/modules/juce_graphics/image_formats/pnglib/LICENSE	e0c5b531cf548d608e911c43c577cd4ba9a1526e	upstream-notices.txt
+src/groovebox/third_party/surge-xt/libs/LuaJitLib/LuaJIT/COPYRIGHT	9c2bca55a4252b4629be5b95dc0d2f69d251afb7	upstream-notices.txt
+src/groovebox/third_party/surge-xt/libs/PEGTL/LICENSE	17d3ad29c2972cdcc8a5ae536d6811352cfb4a3f	upstream-notices.txt
+src/groovebox/third_party/surge-xt/libs/airwindows/LICENSE	e8feef9bdb417d8662f50cc43e6329c0bd071460	upstream-notices.txt
+src/groovebox/third_party/surge-xt/libs/clap-juce-extensions/LICENSE.md	64d1d0775e62eb6ee14eb1acf3bb2b6d11ef4614	upstream-notices.txt
+src/groovebox/third_party/surge-xt/libs/clap-juce-extensions/clap-libs/clap-helpers/LICENSE	428a3e5b22018cb0bf2342609936c4c36b12085e	upstream-notices.txt
+src/groovebox/third_party/surge-xt/libs/clap-juce-extensions/clap-libs/clap/LICENSE	428a3e5b22018cb0bf2342609936c4c36b12085e	upstream-notices.txt
+src/groovebox/third_party/surge-xt/libs/eurorack/eurorack/stmlib/LICENSE	362def273410712a6967c46f6503c17525347d24	upstream-notices.txt
+src/groovebox/third_party/surge-xt/libs/fmt/LICENSE.rst	f0ec3db4d2a03368a9f1357b38e79486bdf41076	upstream-notices.txt
+src/groovebox/third_party/surge-xt/libs/fmt/doc/python-license.txt	88eed1f9cb05d3e5b248eee7915fd860885107a3	upstream-notices.txt
+src/groovebox/third_party/surge-xt/libs/libpng/LICENSE	090958f2f63991ea550f7c7e3135dfd2d54ab14a	upstream-notices.txt
+src/groovebox/third_party/surge-xt/libs/libsamplerate/AUTHORS	a6ca75e6134dd8fa58a9c76a52dbcc7e45742357	upstream-notices.txt
+src/groovebox/third_party/surge-xt/libs/libsamplerate/COPYING	9f82626e6371ceeb76f8d2c9968748ec1584e10f	upstream-notices.txt
+src/groovebox/third_party/surge-xt/libs/libsamplerate/docs/license.md	95c7f858812644503e31f933b9c58c81d7a8cbb6	upstream-notices.txt
+src/groovebox/third_party/surge-xt/libs/melatonin_inspector/LICENSE	d083ea2132e4b07405b52f7384efd3103738bd9e	upstream-notices.txt
+src/groovebox/third_party/surge-xt/libs/oddsound-mts/MTS-ESP/LICENSE	5d77a0bfdbb69fb2bae0c984afadda0c8f7b3a41	upstream-notices.txt
+src/groovebox/third_party/surge-xt/libs/pybind11/LICENSE	e466b0dfda14f3a7c8ece512937eb99c8b7b6d68	upstream-notices.txt
+src/groovebox/third_party/surge-xt/libs/simde/COPYING	c7f6b6d752a96f0a337351de7841cc5fe1ff780d	upstream-notices.txt
+src/groovebox/third_party/surge-xt/libs/simde/test/munit/COPYING	2991ac706dd3fd6224f8513bbcb0321af700f624	upstream-notices.txt
+src/groovebox/third_party/surge-xt/libs/sst/sst-basic-blocks/LICENSE.md	0c95a3ee7bb1f088b951f32dd110cd8d83570db6	upstream-notices.txt
+src/groovebox/third_party/surge-xt/libs/sst/sst-cpputils/LICENSE.md	5d5cf79a5a51515ce20688cc5155532b6887917d	upstream-notices.txt
+src/groovebox/third_party/surge-xt/libs/sst/sst-effects/LICENSE.md	0c95a3ee7bb1f088b951f32dd110cd8d83570db6	upstream-notices.txt
+src/groovebox/third_party/surge-xt/libs/sst/sst-filters/LICENSE.md	0c95a3ee7bb1f088b951f32dd110cd8d83570db6	upstream-notices.txt
+src/groovebox/third_party/surge-xt/libs/sst/sst-plugininfra/LICENSE.md	3102006133aaf94303d0c01dd776ce64fd19cd12	upstream-notices.txt
+src/groovebox/third_party/surge-xt/libs/sst/sst-plugininfra/LICENSE_MIT.md	64d1d0775e62eb6ee14eb1acf3bb2b6d11ef4614	upstream-notices.txt
+src/groovebox/third_party/surge-xt/libs/sst/sst-plugininfra/libs/filesystem/ghc-filesystem/LICENSE	8b24faa71df84f50f20be447162cad09ac3feefd	upstream-notices.txt
+src/groovebox/third_party/surge-xt/libs/sst/sst-plugininfra/libs/miniz/LICENSE	b6ff45a30fb56f0bbd9e398f4997b2d491e25ad3	upstream-notices.txt
+src/groovebox/third_party/surge-xt/libs/sst/sst-waveshapers/LICENSE.md	0c95a3ee7bb1f088b951f32dd110cd8d83570db6	upstream-notices.txt
+src/groovebox/third_party/surge-xt/libs/tuning-library/LICENSE.md	64d1d0775e62eb6ee14eb1acf3bb2b6d11ef4614	upstream-notices.txt
+src/groovebox/third_party/surge-xt/resources/fonts/OFL.txt	3c5455f2af1d96dcc1d869e9ecaaa4e50a79f117	upstream-notices.txt
+src/groovebox/third_party/surge-xt/resources/fonts/README.txt	272db628f61a806833d4f3ce0eef7987e145cf7b	upstream-notices.txt
+src/groovebox/third_party/surge-xt/scripts/installer_mac/Resources/License.txt	0c6b5f7001896eb664a43ff53d0b58335c36cb5b	upstream-notices.txt
+src/groovebox/ui/public/GPL-2.0.txt	9efa6fbc962836e243e20f7f23db062e2c077d28	see component file
+src/groovebox/ui/public/THIRD-PARTY-NOTICES.txt	8cb047a004e9281fe188d2e12e4132e43560468c	see component file
+src/guitarix/trunk/COPYING	29e410c3cb64f72e15352310aa1e98400ceb86f9	upstream-notices.txt
+src/guitarix/trunk/IR/BestPlugins_Amps/LICENSE	3a31501de4fa96a4eadd5ca54da80ad6e4e827e2	upstream-notices.txt
+src/guitarix/trunk/IR/BestPlugins_Bands/LICENSE	2c0421554aa2a90eac330950c35c0bf1e527ef1d	upstream-notices.txt
+src/guitarix/trunk/debian/copyright	b179f02b15af3ddaa3ea2359757bcd28fbb799cb	upstream-notices.txt
+src/guitarix/trunk/fonts/LICENSE.txt	75b52484ea471f882c29e02693b4f02dba175b5e	upstream-notices.txt
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen/COPYING.APACHE	61e948d2aaa3f7cd1db246b874d3b8ad1e8204fb	upstream-notices.txt
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen/COPYING.BSD	8964ddfdd0effc65e8dd90ea1d8c411efb30e5fd	upstream-notices.txt
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen/COPYING.MINPACK	132cc3f33fa7fd4169a92b05241db59c8428a7ab	upstream-notices.txt
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen/COPYING.MPL2	ee6256cdb62a765749a71aae3abea32884301cd1	upstream-notices.txt
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen/COPYING.README	11af93ca790a55f1a2acdc71bb36acd80874d378	upstream-notices.txt
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen/bench/btl/COPYING	486449cc3a4ea92893622b41c5a24ee0b6c96499	upstream-notices.txt
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/LICENSE	735c9e11ae67d612e09b7c06106b0dcab0924361	upstream-notices.txt
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen/COPYING.APACHE	61e948d2aaa3f7cd1db246b874d3b8ad1e8204fb	upstream-notices.txt
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen/COPYING.BSD	8964ddfdd0effc65e8dd90ea1d8c411efb30e5fd	upstream-notices.txt
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen/COPYING.MINPACK	132cc3f33fa7fd4169a92b05241db59c8428a7ab	upstream-notices.txt
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen/COPYING.MPL2	ee6256cdb62a765749a71aae3abea32884301cd1	upstream-notices.txt
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen/COPYING.README	11af93ca790a55f1a2acdc71bb36acd80874d378	upstream-notices.txt
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen/bench/btl/COPYING	486449cc3a4ea92893622b41c5a24ee0b6c96499	upstream-notices.txt
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/LICENSE	735c9e11ae67d612e09b7c06106b0dcab0924361	upstream-notices.txt
+src/guitarix/trunk/src/RTNeural/RTNeural/LICENSE	872610cbe51070aa0f8560ac1e5a838eb10d0d80	upstream-notices.txt
+src/guitarix/trunk/src/RTNeural/RTNeural/modules/xsimd/LICENSE	eee7a54bc956b609b075059bcb7a9105ab04a218	upstream-notices.txt
+src/guitarix/trunk/src/faust/FAUST_EFFECTS_LICENSES.txt	0644e6eb3c2778e4b13722a82b911e101d893a08	upstream-notices.txt
+src/guitarix/trunk/src/faust/FAUST_HYSTERESIS_LICENSE.txt	f6683e74e0f0130f246dbf7054f4cacc88ca84b0	upstream-notices.txt
+src/guitarix/trunk/src/plugins/audition/SOURCES.md	dc600244376765d335843dac778316cd6a63d014	upstream-notices.txt
+src/guitarix/trunk/src/plugins/audition/vendor/byod/LICENSE	f288702d2fa16d3cdf0035b15a9fcbc552cd88e7	upstream-notices.txt
+src/guitarix/trunk/src/plugins/audition/vendor/chowdsp_wdf/LICENSE	dec104cfccac47845d5d6c1064e9942df81f5427	upstream-notices.txt
+src/guitarix/trunk/src/plugins/audition/vendor/gx/LICENSE	9cecc1d4669ee8af2ca727a5d8cde10cd8b2d7cc	upstream-notices.txt
+src/guitarix/trunk/src/plugins/tamgamp/AUTHORS	8674ed9f1ce23d4e6da49eecd0138d3d5a3184c1	upstream-notices.txt
+src/guitarix/trunk/src/plugins/tamgamp/COPYING	f288702d2fa16d3cdf0035b15a9fcbc552cd88e7	upstream-notices.txt
+src/guitarix/trunk/src/plugins/tamgamp/COPYING.LESSER	0a041280bd00a9d068f503b8ee7ce35214bd24a1	upstream-notices.txt
+src/guitarix/trunk/src/zita-resampler-1.1.0/AUTHORS	7ae619025dc9cd61839732763541252888ebd7fb	upstream-notices.txt
+src/guitarix/trunk/tools/ampsim/DK/buildlv2/gx_sceleton_rs_X11.lv2/dsp/zita-resampler-1.1.0/AUTHORS	7ae619025dc9cd61839732763541252888ebd7fb	upstream-notices.txt
+src/guitarix/trunk/tools/ampsim/DK/buildlv2/gx_sceleton_rs_X11_stereo.lv2/dsp/zita-resampler-1.1.0/AUTHORS	7ae619025dc9cd61839732763541252888ebd7fb	upstream-notices.txt
+src/guitarix/trunk/webui/bootplate/enyo/LICENSE-2.0.txt	d645695673349e3947e8e5ae42332d0ac3164cd7	upstream-notices.txt
+src/guitarix/trunk/webui/bootplate/enyo/tools/minifier/node_modules/less/LICENSE	40f3b781b36735fc07a88701395128d7ad0f0c2a	upstream-notices.txt
+src/guitarix/trunk/webui/bootplate/enyo/tools/minifier/node_modules/less/node_modules/ycssmin/LICENSE	22960b67e2cb800522a586d29fbab5391d200fe7	upstream-notices.txt
+src/guitarix/trunk/webui/bootplate/enyo/tools/minifier/node_modules/uglify-js/node_modules/optimist/LICENSE	432d1aeb01df666910230893f78e0d1ee7635a61	upstream-notices.txt
+src/guitarix/trunk/webui/bootplate/enyo/tools/minifier/node_modules/uglify-js/node_modules/source-map/LICENSE	ed1b7cf27e97e136918e87ad7bb33baf169f0171	upstream-notices.txt
+src/guitarix/trunk/webui/bootplate/enyo/tools/minifier/node_modules/uglify-js/node_modules/source-map/node_modules/amdefine/LICENSE	f33d665de595199366e64507ea21d6cda38f9e69	upstream-notices.txt
+src/guitarix/trunk/webui/bootplate/enyo/tools/node_modules/nopt/LICENSE	05a4010949cac33c91988978137261559ed853f8	upstream-notices.txt
+src/guitarix/trunk/webui/bootplate/enyo/tools/node_modules/shelljs/LICENSE	1b35ee9fbc5aa3edfbeac595d16a68ac8f40abfd	upstream-notices.txt
+src/guitarix/trunk/webui/bootplate/lib/onyx/LICENSE-2.0.txt	d645695673349e3947e8e5ae42332d0ac3164cd7	upstream-notices.txt
+src/houston/COPYING/COMMUNITY.md	af855da7dbde9611d1cb04de21001dc185f1aeaa	see component file
+src/houston/COPYING/GPL-3.0.txt	f288702d2fa16d3cdf0035b15a9fcbc552cd88e7	see component file
+src/houston/COPYING/README.md	813965afd02ea37090ba5398d6afeeff37329c6f	see component file
+src/houston/DOCS/COPYING	8ab487cb4f44cbae196d175b70cef5495ce04957	upstream-notices.txt
+src/houston/plugins/meter/COPYING/COMMUNITY.md	af855da7dbde9611d1cb04de21001dc185f1aeaa	see component file
+src/houston/plugins/meter/COPYING/GPL-2.0.txt	9efa6fbc962836e243e20f7f23db062e2c077d28	see component file
+src/houston/plugins/meter/COPYING/GPL-3.0.txt	f288702d2fa16d3cdf0035b15a9fcbc552cd88e7	see component file
+src/houston/plugins/meter/COPYING/README.md	81fa66537bf2196c7860e786f76b73ac7b48d670	see component file
+src/houston/plugins/meter/COPYING/cpp-httplib.txt	3e5ed359a2bb16f52c383745c25f14bb7a81c9e4	see component file
+src/houston/plugins/yin-tuner/COPYING/COMMUNITY.md	af855da7dbde9611d1cb04de21001dc185f1aeaa	see component file
+src/houston/plugins/yin-tuner/COPYING/GPL-2.0.txt	9efa6fbc962836e243e20f7f23db062e2c077d28	see component file
+src/houston/plugins/yin-tuner/COPYING/GPL-3.0.txt	f288702d2fa16d3cdf0035b15a9fcbc552cd88e7	see component file
+src/houston/plugins/yin-tuner/COPYING/README.md	1426d8e8644872fef48ba3d9d4627dfd642393c9	see component file
+src/houston/plugins/yin-tuner/COPYING/cpp-httplib.txt	3e5ed359a2bb16f52c383745c25f14bb7a81c9e4	see component file
+src/houston/ui/public/GPL-2.0.txt	9efa6fbc962836e243e20f7f23db062e2c077d28	see component file
+src/houston/ui/public/THIRD-PARTY-NOTICES.txt	c4806e1f6c53fdfe2dff6da400aeac8630901163	see component file
+src/houston/ui/src/Attributions.md	9b7cd4e13487db2e20f4f3844255f0b967db8448	upstream-notices.txt
+src/houston/ui/src/assets/artemis-ui-assets/COPYING/COMMUNITY.md	f0362ef00cac86ee1f5ec0657474f161eeeacb5f	see component file
+src/houston/ui/src/assets/artemis-ui-assets/COPYING/GPL-2.0.txt	9efa6fbc962836e243e20f7f23db062e2c077d28	see component file
+src/houston/ui/src/assets/artemis-ui-assets/COPYING/GPL-3.0.txt	f288702d2fa16d3cdf0035b15a9fcbc552cd88e7	see component file
+src/houston/ui/src/assets/artemis-ui-assets/COPYING/README.md	8e3c00bc3cf9fa1ec666f40244f38b12565a8e8d	see component file
+src/juce/LICENSE.md	9cf154811f1028b914a145c4cd4af1c02284d17c	see component file
+src/juce/examples/DemoRunner/Builds/Android/gradle/wrapper/LICENSE-for-gradlewrapper.txt	e06d2081865a766a8668acc12878f98b27fc9ea0	upstream-notices.txt
+src/juce/examples/Plugins/extern/LICENSE.md	87f896493c0e550a23955594744b48ab00257fda	upstream-notices.txt
+src/juce/extras/AudioPerformanceTest/Builds/Android/gradle/wrapper/LICENSE-for-gradlewrapper.txt	e06d2081865a766a8668acc12878f98b27fc9ea0	upstream-notices.txt
+src/juce/extras/AudioPluginHost/Builds/Android/gradle/wrapper/LICENSE-for-gradlewrapper.txt	e06d2081865a766a8668acc12878f98b27fc9ea0	upstream-notices.txt
+src/juce/extras/NetworkGraphicsDemo/Builds/Android/gradle/wrapper/LICENSE-for-gradlewrapper.txt	e06d2081865a766a8668acc12878f98b27fc9ea0	upstream-notices.txt
+src/juce/extras/Projucer/Source/BinaryData/gradle/LICENSE	e06d2081865a766a8668acc12878f98b27fc9ea0	upstream-notices.txt
+src/juce/modules/juce_audio_devices/native/oboe/LICENSE	d645695673349e3947e8e5ae42332d0ac3164cd7	upstream-notices.txt
+src/juce/modules/juce_audio_formats/codecs/flac/Flac Licence.txt	6ca17228ad24edf9304234bfe8809df4ca1c00f1	upstream-notices.txt
+src/juce/modules/juce_audio_formats/codecs/oggvorbis/Ogg Vorbis Licence.txt	0fab923d50ff2ba204fd816e2c852dfd21337926	upstream-notices.txt
+src/juce/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/AUTHORS	0da10363c0cbaa09350bda3f3a6a6bf762cf536e	upstream-notices.txt
+src/juce/modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/COPYING	fb456a87bdfafe2cab7de982e8ce11204933ec5c	upstream-notices.txt
+src/juce/modules/juce_audio_plugin_client/AU/AudioUnitSDK/LICENSE.txt	d645695673349e3947e8e5ae42332d0ac3164cd7	upstream-notices.txt
+src/juce/modules/juce_audio_processors/format_types/LV2_SDK/lilv/COPYING	9748bb93d7df723dec8445a500f13ad46b4c3fa5	upstream-notices.txt
+src/juce/modules/juce_audio_processors/format_types/LV2_SDK/lv2/COPYING	4d594524595d54287da633bf590f8d5005cf55e7	upstream-notices.txt
+src/juce/modules/juce_audio_processors/format_types/LV2_SDK/serd/COPYING	9748bb93d7df723dec8445a500f13ad46b4c3fa5	upstream-notices.txt
+src/juce/modules/juce_audio_processors/format_types/LV2_SDK/sord/COPYING	9748bb93d7df723dec8445a500f13ad46b4c3fa5	upstream-notices.txt
+src/juce/modules/juce_audio_processors/format_types/LV2_SDK/sratom/COPYING	4d998ccc335de09d46838a1259a9ce10003275ff	upstream-notices.txt
+src/juce/modules/juce_audio_processors/format_types/VST3_SDK/LICENSE.txt	6daa072e68e671758e51e4a66e8219dbeebbdb1e	upstream-notices.txt
+src/juce/modules/juce_audio_processors/format_types/VST3_SDK/base/LICENSE.txt	f9c531e7455ab5a29372a1408db3225d030dd06a	upstream-notices.txt
+src/juce/modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/LICENSE.txt	6daa072e68e671758e51e4a66e8219dbeebbdb1e	upstream-notices.txt
+src/juce/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/LICENSE.txt	f9c531e7455ab5a29372a1408db3225d030dd06a	upstream-notices.txt
+src/juce/modules/juce_core/zip/zlib/README	758cc50020dfefc53d518fd56072849cd5cbc9c7	upstream-notices.txt
+src/juce/modules/juce_graphics/image_formats/jpglib/README	86cc20669d6123ee2999fd0c8f6c21641825fda6	upstream-notices.txt
+src/juce/modules/juce_graphics/image_formats/pnglib/LICENSE	e0c5b531cf548d608e911c43c577cd4ba9a1526e	upstream-notices.txt
+src/kernel/cs4282p/vendor/cs530x/LICENSE	ea8e93dc44bc462a2be34e484432cf2b9ec88527	upstream-notices.txt
+src/launchpad/COPYING/COMMUNITY.md	af855da7dbde9611d1cb04de21001dc185f1aeaa	see component file
+src/launchpad/COPYING/GPL-2.0.txt	9efa6fbc962836e243e20f7f23db062e2c077d28	see component file
+src/launchpad/COPYING/GPL-3.0.txt	f288702d2fa16d3cdf0035b15a9fcbc552cd88e7	see component file
+src/launchpad/COPYING/README.md	d578ae30a6c7b75a041dc376fd64be39dd7093de	see component file
+src/launchpad/COPYING/bluetooth-midi-notices.txt	e9f1c6a68272c3541d0d434a1e53269b0043e6d4	see component file
+src/launchpad/appman/COPYING/COMMUNITY.md	af855da7dbde9611d1cb04de21001dc185f1aeaa	see component file
+src/launchpad/appman/COPYING/GPL-2.0.txt	9efa6fbc962836e243e20f7f23db062e2c077d28	see component file
+src/launchpad/appman/COPYING/GPL-3.0.txt	f288702d2fa16d3cdf0035b15a9fcbc552cd88e7	see component file
+src/launchpad/appman/COPYING/README.md	71efdc520346a483948db307d82aa7f36499f083	see component file
+src/launchpad/appman/nnn/LICENSE	701f0730cb0786673d329312ef42f07fbeab9d58	see component file
+src/launchpad/ui/public/GPL-2.0.txt	9efa6fbc962836e243e20f7f23db062e2c077d28	see component file
+src/launchpad/ui/public/THIRD-PARTY-NOTICES.txt	be3cb695db169e953ff8a1b02b4e82aefa940c21	see component file
+src/launchpad/webkiosk/dismiss_extension/NOTICE.txt	987bd0edd4d15ea317cfa9005b37fa323d2b6a44	see component file
+src/midi-library/LICENSE	261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64	upstream-notices.txt
+src/onscreen-keyboard/COPYING/COMMUNITY.md	af855da7dbde9611d1cb04de21001dc185f1aeaa	see component file
+src/onscreen-keyboard/COPYING/GPL-2.0.txt	9efa6fbc962836e243e20f7f23db062e2c077d28	see component file
+src/onscreen-keyboard/COPYING/GPL-3.0.txt	f288702d2fa16d3cdf0035b15a9fcbc552cd88e7	see component file
+src/onscreen-keyboard/COPYING/README.md	485289848656d042b4e932fda15ec9ff5e067782	see component file
+src/waveforms/COPYING/COMMUNITY.md	af855da7dbde9611d1cb04de21001dc185f1aeaa	see component file
+src/waveforms/COPYING/GPL-2.0.txt	9efa6fbc962836e243e20f7f23db062e2c077d28	see component file
+src/waveforms/COPYING/GPL-3.0.txt	f288702d2fa16d3cdf0035b15a9fcbc552cd88e7	see component file
+src/waveforms/COPYING/README.md	37cb9edee2f6cae24570fb2148baf04d58e7f7e9	see component file

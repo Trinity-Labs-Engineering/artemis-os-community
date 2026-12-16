@@ -1,0 +1,196 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+fail() {
+  printf 'artemis audio IRQ audit failed: %s\n' "$*" >&2
+  exit 1
+}
+
+is_preempt_rt() {
+  local realtime_file="$1"
+  local boot_config
+
+  if [ -r "$realtime_file" ]; then
+    [ "$(tr -d '[:space:]' < "$realtime_file")" = "1" ]
+    return
+  fi
+
+  boot_config="${ARTEMIS_BOOT_CONFIG_FILE:-/boot/config-$(uname -r)}"
+  [ -r "$boot_config" ] && grep -qxF 'CONFIG_PREEMPT_RT=y' "$boot_config"
+}
+
+managed="${ARTEMIS_JACK_SERVICE_MANAGED:-0}"
+case "$managed" in
+  0)
+    printf 'artemis audio IRQ audit: managed_audio=0 preempt_rt=not-checked mutation=none\n'
+    exit 0
+    ;;
+  1) ;;
+  *) fail "ARTEMIS_JACK_SERVICE_MANAGED must be 0 or 1" ;;
+esac
+
+policy="${ARTEMIS_AUDIO_IRQ_POLICY:-audit-only}"
+[ "$policy" = "audit-only" ] || fail "ARTEMIS_AUDIO_IRQ_POLICY must be audit-only"
+expected_rt="${ARTEMIS_PREEMPT_RT_EXPECTED:-0}"
+case "$expected_rt" in
+  0|1) ;;
+  *) fail "ARTEMIS_PREEMPT_RT_EXPECTED must be 0 or 1" ;;
+esac
+
+realtime_file="${ARTEMIS_KERNEL_REALTIME_FILE:-/sys/kernel/realtime}"
+if ! is_preempt_rt "$realtime_file"; then
+  [ "$expected_rt" = "0" ] || fail "configured PREEMPT_RT profile is not running"
+  printf 'artemis audio IRQ audit: managed_audio=1 expected_preempt_rt=0 preempt_rt=0 threadirqs=0 mutation=none\n'
+  exit 0
+fi
+[ "$expected_rt" = "1" ] || fail "unexpected PREEMPT_RT kernel is running for a non-RT profile"
+
+pattern="${ARTEMIS_AUDIO_IRQ_AUDIT_PATTERN:-}"
+attempts="${ARTEMIS_AUDIO_IRQ_AUDIT_ATTEMPTS:-20}"
+interval="${ARTEMIS_AUDIO_IRQ_AUDIT_INTERVAL_SECONDS:-0.1}"
+proc_root="${ARTEMIS_PROC_ROOT:-/proc}"
+interrupts_file="${ARTEMIS_INTERRUPTS_FILE:-$proc_root/interrupts}"
+cmdline_file="${ARTEMIS_KERNEL_CMDLINE_FILE:-$proc_root/cmdline}"
+ps_bin="${ARTEMIS_PS_BIN:-/usr/bin/ps}"
+
+[ "${#pattern}" -le 256 ] || fail "ARTEMIS_AUDIO_IRQ_AUDIT_PATTERN is too long"
+case "$attempts" in
+  ''|*[!0-9]*|0) fail "ARTEMIS_AUDIO_IRQ_AUDIT_ATTEMPTS must be a positive integer" ;;
+esac
+[[ "$interval" =~ ^[0-9]+([.][0-9]+)?$ ]] ||
+  fail "ARTEMIS_AUDIO_IRQ_AUDIT_INTERVAL_SECONDS must be numeric"
+[ -r "$cmdline_file" ] || fail "kernel command line is not readable: $cmdline_file"
+
+if ! tr ' ' '\n' < "$cmdline_file" | grep -qxF threadirqs; then
+  fail "PREEMPT_RT kernel was not booted with threadirqs"
+fi
+
+if [ -z "$pattern" ]; then
+  printf 'artemis audio IRQ audit: managed_audio=1 expected_preempt_rt=1 preempt_rt=1 threadirqs=1 matches=0 threads=0 topology=unknown health=warning reason=matcher-unset mutation=none evidence=%s,%s\n' \
+    "$interrupts_file" "$proc_root/irq/*/actions"
+  exit 0
+fi
+
+[ -r "$interrupts_file" ] || fail "interrupt table is not readable: $interrupts_file"
+[ -x "$ps_bin" ] || fail "ps is not executable: $ps_bin"
+
+# Reject malformed root-owned configuration before selecting report rows.
+set +e
+printf '\n' | grep -Eiq -- "$pattern"
+pattern_status=$?
+set -e
+[ "$pattern_status" -ne 2 ] || fail "ARTEMIS_AUDIO_IRQ_AUDIT_PATTERN is not a valid extended regular expression"
+
+declare -a irq_ids=()
+declare -a report_rows=()
+declare -A irq_labels=()
+declare -A seen_irqs=()
+declare -A seen_tids=()
+scheduler_errors=0
+
+discover_irqs() {
+  local line irq description label
+
+  irq_ids=()
+  irq_labels=()
+  seen_irqs=()
+  while IFS= read -r line; do
+    case "$line" in
+      *:*) ;;
+      *) continue ;;
+    esac
+    irq="${line%%:*}"
+    irq="${irq//[[:space:]]/}"
+    case "$irq" in
+      ''|*[!0-9]*) continue ;;
+    esac
+    description="${line#*:}"
+    if printf '%s\n' "$description" | grep -Eiq -- "$pattern"; then
+      label="$(printf '%s\n' "$description" | awk '{$1=$1; print}')"
+      if [ -z "${seen_irqs[$irq]+set}" ]; then
+        seen_irqs[$irq]=1
+        irq_ids+=("$irq")
+        irq_labels[$irq]="$label"
+      fi
+    fi
+  done < "$interrupts_file"
+}
+
+build_report() {
+  local irq comm_file comm tid scheduler scheduling_class actual_priority extra
+
+  report_rows=()
+  seen_tids=()
+  scheduler_errors=0
+  while IFS= read -r irq; do
+    for comm_file in "$proc_root"/[0-9]*/task/[0-9]*/comm; do
+      [ -f "$comm_file" ] || continue
+      IFS= read -r comm < "$comm_file" || continue
+      case "$comm" in
+        "irq/$irq"|"irq/$irq-"*) ;;
+        *) continue ;;
+      esac
+      tid="${comm_file%/comm}"
+      tid="${tid##*/}"
+      case "$tid" in
+        ''|*[!0-9]*) continue ;;
+      esac
+      [ -z "${seen_tids[$tid]+set}" ] || continue
+      seen_tids[$tid]=1
+      if scheduler="$($ps_bin -p "$tid" -o cls= -o rtprio=)"; then
+        read -r scheduling_class actual_priority extra <<< "$scheduler"
+      else
+        scheduling_class=unavailable
+        actual_priority=unavailable
+        extra=""
+      fi
+      if [ -z "$scheduling_class" ] || [ -z "$actual_priority" ] || [ -n "${extra:-}" ]; then
+        scheduling_class=unavailable
+        actual_priority=unavailable
+      fi
+      if [ "$scheduling_class" = "unavailable" ]; then
+        scheduler_errors=$((scheduler_errors + 1))
+      fi
+      report_rows+=("irq=$irq tid=$tid class=$scheduling_class priority=$actual_priority name=$comm")
+    done
+  done < <(printf '%s\n' "${irq_ids[@]}" | sort -n)
+}
+
+for ((attempt = 1; attempt <= attempts; attempt++)); do
+  discover_irqs
+  if [ "${#irq_ids[@]}" -gt 0 ] && build_report && [ "${#report_rows[@]}" -gt 0 ]; then
+    break
+  fi
+  if [ "$attempt" -lt "$attempts" ]; then
+    sleep "$interval"
+  fi
+done
+
+if [ "${#irq_ids[@]}" -eq 0 ]; then
+  printf 'artemis audio IRQ audit: managed_audio=1 expected_preempt_rt=1 preempt_rt=1 threadirqs=1 matches=0 threads=0 topology=unknown health=warning reason=no-match mutation=none evidence=%s,%s\n' \
+    "$interrupts_file" "$proc_root/irq/*/actions"
+  exit 0
+fi
+
+if [ "${#report_rows[@]}" -eq 0 ]; then
+  health=warning
+  reason=no-thread-match
+else
+  health=ok
+  reason=audited
+fi
+if [ "$scheduler_errors" -gt 0 ]; then
+  health=warning
+  reason=scheduler-unavailable
+fi
+
+printf 'artemis audio IRQ audit: managed_audio=1 expected_preempt_rt=1 preempt_rt=1 threadirqs=1 matches=%s threads=%s topology=candidate health=%s reason=%s scheduler_errors=%s mutation=none evidence=%s,%s\n' \
+  "${#irq_ids[@]}" "${#report_rows[@]}" "$health" "$reason" "$scheduler_errors" \
+  "$interrupts_file" "$proc_root/irq/*/actions"
+while IFS= read -r irq; do
+  printf 'artemis audio IRQ topology: irq=%s label=%s\n' "$irq" "${irq_labels[$irq]}"
+done < <(printf '%s\n' "${irq_ids[@]}" | sort -n)
+if [ "${#report_rows[@]}" -gt 0 ]; then
+  printf '%s\n' "${report_rows[@]}" | sort -t= -k2,2n -k3,3n |
+    sed 's/^/artemis audio IRQ thread: /'
+fi

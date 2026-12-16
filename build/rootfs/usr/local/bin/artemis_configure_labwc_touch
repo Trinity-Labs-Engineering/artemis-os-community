@@ -1,0 +1,65 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+OUTPUT="${ARTEMIS_WAYLAND_OUTPUT:-}"
+
+case "${ARTEMIS_LABWC_TOUCH_MAP:-1}" in
+  0|false|False|FALSE|no|No|NO|off|Off|OFF)
+    exit 0
+    ;;
+esac
+
+if ! command -v wlr-randr >/dev/null 2>&1; then
+  exit 0
+fi
+
+if [ -z "$OUTPUT" ]; then
+  OUTPUT="$(wlr-randr | awk '/^[^[:space:]]/ { print $1; exit }')"
+fi
+
+if [ -z "$OUTPUT" ]; then
+  exit 0
+fi
+
+CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
+RC_FILE="${ARTEMIS_LABWC_CONFIG_FILE:-$CONFIG_HOME/labwc/rc.xml}"
+RC_DIR="$(dirname "$RC_FILE")"
+case "${ARTEMIS_LABWC_TOUCH_MOUSE_EMULATION:-no}" in
+  1|true|True|TRUE|yes|Yes|YES|on|On|ON) MOUSE_EMULATION=yes ;;
+  *) MOUSE_EMULATION=no ;;
+esac
+TOUCH_LINE="  <touch mapToOutput=\"$OUTPUT\" mouseEmulation=\"$MOUSE_EMULATION\" />"
+
+mkdir -p "$RC_DIR"
+
+if [ ! -s "$RC_FILE" ]; then
+  cat > "$RC_FILE" <<RCXML
+<?xml version="1.0"?>
+<labwc_config>
+$TOUCH_LINE
+</labwc_config>
+RCXML
+elif grep -Eq '^[[:space:]]*<touch([[:space:]][^>]*)?/?>' "$RC_FILE"; then
+  TMP="$(mktemp "$RC_FILE.XXXXXX")"
+  awk -v replacement="$TOUCH_LINE" '
+    /^[[:space:]]*<touch([[:space:]][^>]*)?\/?>/ && !done {
+      print replacement
+      done = 1
+      next
+    }
+    { print }
+  ' "$RC_FILE" > "$TMP"
+  mv "$TMP" "$RC_FILE"
+elif grep -q '</labwc_config>' "$RC_FILE"; then
+  TMP="$(mktemp "$RC_FILE.XXXXXX")"
+  awk -v replacement="$TOUCH_LINE" '
+    /<\/labwc_config>/ && !done {
+      print replacement
+      done = 1
+    }
+    { print }
+  ' "$RC_FILE" > "$TMP"
+  mv "$TMP" "$RC_FILE"
+fi
+
+labwc --reconfigure >/dev/null 2>&1 || true

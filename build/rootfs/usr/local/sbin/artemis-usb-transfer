@@ -1,0 +1,644 @@
+#!/usr/bin/env bash
+set -euo pipefail
+PATH=/usr/sbin:/usr/bin:/sbin:/bin
+export PATH
+
+CONFIG_FILE="${ARTEMIS_USB_TRANSFER_CONFIG:-/etc/artemis/usb-transfer.conf}"
+GADGET_ROOT="${ARTEMIS_USB_GADGET_ROOT:-/sys/kernel/config/usb_gadget}"
+GADGET_NAME="artemis-transfer"
+GADGET_DIR="$GADGET_ROOT/$GADGET_NAME"
+FUNCTION_NAME="mass_storage.0"
+FUNCTION_DIR="$GADGET_DIR/functions/$FUNCTION_NAME"
+LUN_DIR="$FUNCTION_DIR/lun.0"
+LOCK_FILE="/run/lock/artemis-usb-transfer.lock"
+FIRMWARE_LOCK_FILE="/run/lock/artemis-firmware-update.lock"
+KIOSK_ENV_FILE="/etc/artemis/kiosk.env"
+
+BACKING_FILE=""
+MOUNT_POINT=""
+MOUNT_UID=""
+MOUNT_GID=""
+USB_VENDOR_ID=""
+USB_PRODUCT_ID=""
+USB_MANUFACTURER=""
+USB_PRODUCT=""
+
+log() {
+  printf '[artemis-usb-transfer] %s\n' "$*" >&2
+}
+
+die() {
+  log "$*"
+  exit 1
+}
+
+require_root() {
+  [ "$(id -u)" -eq 0 ] || die "this command must run as root"
+}
+
+load_config() {
+  if [ -f /etc/artemis/storage.json ] && [ -d /data/.artemis-storage ] && [ ! -e /run/artemis-storage-usb ]; then
+    die "Factory storage verification has not completed"
+  fi
+  [ -f "$CONFIG_FILE" ] || die "configuration not found: $CONFIG_FILE"
+  # The image builder installs this as a root-owned, non-writable shell fragment.
+  # shellcheck disable=SC1090
+  . "$CONFIG_FILE"
+
+  case "$BACKING_FILE" in
+    /*) ;;
+    *) die "BACKING_FILE must be an absolute path" ;;
+  esac
+  case "$MOUNT_POINT" in
+    /*) ;;
+    *) die "MOUNT_POINT must be an absolute path" ;;
+  esac
+  case "$MOUNT_UID:$MOUNT_GID" in
+    *[!0-9:]*|:|*:|:*) die "MOUNT_UID and MOUNT_GID must be numeric" ;;
+  esac
+  case "$USB_VENDOR_ID:$USB_PRODUCT_ID" in
+    0x[0-9a-fA-F][0-9a-fA-F][0-9a-fA-F][0-9a-fA-F]:0x[0-9a-fA-F][0-9a-fA-F][0-9a-fA-F][0-9a-fA-F]) ;;
+    *) die "USB vendor and product IDs must use 0x0000 form" ;;
+  esac
+}
+
+with_lock() {
+  mkdir -p "$(dirname "$LOCK_FILE")"
+  exec 9>"$LOCK_FILE"
+  flock -x 9
+}
+
+gadget_bound() {
+  [ -r "$GADGET_DIR/UDC" ] && [ -n "$(tr -d '[:space:]' < "$GADGET_DIR/UDC")" ]
+}
+
+lun_has_backing_file() {
+  [ -r "$LUN_DIR/file" ] && [ -n "$(tr -d '\n' < "$LUN_DIR/file")" ]
+}
+
+usb_mode_active() {
+  gadget_bound || lun_has_backing_file
+}
+
+udc_state() {
+  local udc=""
+
+  if gadget_bound; then
+    udc="$(tr -d '[:space:]' < "$GADGET_DIR/UDC" 2>/dev/null || true)"
+  fi
+  if [ -n "$udc" ] && [ -r "/sys/class/udc/$udc/state" ]; then
+    tr -d '\n' < "/sys/class/udc/$udc/state" 2>/dev/null || printf 'not attached'
+  else
+    printf 'not attached'
+  fi
+}
+
+mount_is_local_transfer() {
+  local source loop_backing
+
+  mountpoint -q "$MOUNT_POINT" || return 1
+  source="$(findmnt -n -o SOURCE --target "$MOUNT_POINT" 2>/dev/null || true)"
+  [ -n "$source" ] || return 1
+  loop_backing="$(losetup -n -O BACK-FILE "$source" 2>/dev/null || true)"
+  [ "$loop_backing" = "$BACKING_FILE" ] || [ "$loop_backing" = "$(readlink -f "$BACKING_FILE")" ]
+}
+
+serial_number() {
+  local serial=""
+
+  if [ -r /sys/firmware/devicetree/base/serial-number ]; then
+    serial="$(tr -cd '[:alnum:]' < /sys/firmware/devicetree/base/serial-number)"
+  fi
+  if [ -z "$serial" ] && [ -r /etc/machine-id ]; then
+    serial="$(tr -cd '[:alnum:]' < /etc/machine-id)"
+  fi
+  printf '%.32s\n' "${serial:-artemis}"
+}
+
+status_command() {
+  local available=1 mode=local local_mounted=0 message="Local file access is available."
+  local connected state usb_active=0 unexpected_mount=0 gadget_active=0 lun_active=0
+
+  require_root
+  load_config
+  [ -f "$BACKING_FILE" ] || available=0
+  [ -d "$MOUNT_POINT" ] || available=0
+  if mountpoint -q "$MOUNT_POINT"; then
+    if mount_is_local_transfer; then
+      local_mounted=1
+    else
+      unexpected_mount=1
+    fi
+  fi
+  if gadget_bound; then
+    gadget_active=1
+  fi
+  if lun_has_backing_file; then
+    lun_active=1
+  fi
+  if [ "$gadget_active" = "1" ] || [ "$lun_active" = "1" ]; then
+    usb_active=1
+  fi
+
+  if [ "$gadget_active" != "$lun_active" ]; then
+    mode=usb
+    available=0
+    message="Incomplete USB gadget state detected; disable USB transfer to recover before enabling it again."
+  elif [ "$usb_active" = "1" ] && [ "$local_mounted" = "1" ]; then
+    mode=usb
+    available=0
+    message="Unsafe dual ownership detected: the transfer image is both locally mounted and exported over USB."
+  elif [ "$usb_active" = "1" ] && [ "$unexpected_mount" = "1" ]; then
+    mode=usb
+    available=0
+    message="Unsafe dual ownership detected with an unexpected local mount."
+  elif [ "$usb_active" = "1" ]; then
+    mode=usb
+    message="USB data transfer is enabled."
+  elif [ "$local_mounted" = "1" ]; then
+    message="Local file access is available."
+  elif [ "$unexpected_mount" = "1" ]; then
+    available=0
+    message="The user-files mount has an unexpected source."
+  else
+    available=0
+    message="The user-files volume is not mounted."
+  fi
+  if [ "$available" = "1" ] &&
+     ! find /sys/class/udc -mindepth 1 -maxdepth 1 -print -quit 2>/dev/null | grep -q .; then
+    available=0
+    message="The USB device controller is unavailable."
+  fi
+  state="$(udc_state)"
+  case "$state" in
+    ''|'not attached') connected=0 ;;
+    *) connected=1 ;;
+  esac
+
+  printf 'installed=1\n'
+  printf 'available=%s\n' "$available"
+  printf 'mode=%s\n' "$mode"
+  printf 'local_mounted=%s\n' "$local_mounted"
+  printf 'host_connected=%s\n' "$connected"
+  printf 'udc_state=%s\n' "$state"
+  printf 'backing_file=%s\n' "$BACKING_FILE"
+  printf 'mount_point=%s\n' "$MOUNT_POINT"
+  printf 'message=%s\n' "$message"
+}
+
+ensure_user_directories() {
+  mkdir -p \
+    "$MOUNT_POINT/Downloads" \
+    "$MOUNT_POINT/Recordings" \
+    "$MOUNT_POINT/Imports/NAM" \
+    "$MOUNT_POINT/Imports/IR" \
+    "$MOUNT_POINT/Imports/Samples" \
+    "$MOUNT_POINT/Updates"
+}
+
+check_transfer_filesystem() {
+  local fsck_status=0
+
+  usb_mode_active && die "refusing filesystem repair while the USB LUN is active"
+  mountpoint -q "$MOUNT_POINT" && die "refusing filesystem repair while the transfer volume is mounted"
+  wait_for_loop_release || die "refusing filesystem repair while a local loop device owns the transfer image"
+  sync -f "$BACKING_FILE" || die "failed to flush the transfer backing filesystem"
+  # fsck operates on the unmounted backing file, never an exported LUN.
+  set +e
+  fsck.exfat -p "$BACKING_FILE" >&2
+  fsck_status="$?"
+  set -e
+  case "$fsck_status" in
+    0|1) ;;
+    *) die "exFAT check failed with status $fsck_status; leave USB transfer disabled for recovery" ;;
+  esac
+  sync -f "$BACKING_FILE" || die "failed to flush the transfer backing filesystem"
+}
+
+mount_local() {
+  [ -f "$BACKING_FILE" ] || die "backing image not found: $BACKING_FILE"
+  usb_mode_active && die "refusing to mount locally while the USB LUN is active"
+  mkdir -p "$MOUNT_POINT"
+  if mountpoint -q "$MOUNT_POINT"; then
+    mount_is_local_transfer || die "$MOUNT_POINT is mounted from an unexpected source"
+    ensure_user_directories
+    return 0
+  fi
+  check_transfer_filesystem
+
+  mount -t exfat \
+    -o "loop,rw,noatime,uid=$MOUNT_UID,gid=$MOUNT_GID,fmask=0022,dmask=0022" \
+    "$BACKING_FILE" "$MOUNT_POINT" || die "failed to mount the transfer filesystem"
+  mount_is_local_transfer || die "local transfer mount verification failed"
+  ensure_user_directories
+}
+
+unmount_local() {
+  if ! mountpoint -q "$MOUNT_POINT"; then
+    return 0
+  fi
+  mount_is_local_transfer || die "$MOUNT_POINT is mounted from an unexpected source"
+  sync -f "$MOUNT_POINT" || die "failed to flush local user files; USB handoff cancelled"
+  umount "$MOUNT_POINT" || die "user files are busy; close recordings, downloads, and the file manager before enabling USB transfer"
+  if mountpoint -q "$MOUNT_POINT"; then
+    die "failed to unmount $MOUNT_POINT"
+  fi
+  # `mountpoint -q` returns 32 when the path is not mounted.  That is the
+  # successful outcome here, but without an explicit return it becomes this
+  # function's status and makes the caller abort under `set -e`.
+  return 0
+}
+
+wait_for_loop_release() {
+  local attempt
+
+  # mount -o loop uses an autoclearing loop device.  The umount above can
+  # return just before the kernel has destroyed that loop device, particularly
+  # on a busy first boot.  Do not mistake that short handoff window for a
+  # second local owner of the backing image.
+  for attempt in $(seq 1 50); do
+    if ! losetup -j "$BACKING_FILE" 2>/dev/null | grep -q .; then
+      return 0
+    fi
+    sleep 0.1
+  done
+  return 1
+}
+
+ensure_configfs() {
+  modprobe dwc2
+  modprobe libcomposite
+  modprobe usb_f_mass_storage
+  if ! mountpoint -q /sys/kernel/config; then
+    mount -t configfs configfs /sys/kernel/config
+  fi
+  [ -d "$GADGET_ROOT" ] || die "USB gadget configfs is unavailable"
+}
+
+remove_gadget() {
+  if [ ! -d "$GADGET_DIR" ]; then
+    return 0
+  fi
+
+  if [ -w "$GADGET_DIR/UDC" ]; then
+    : > "$GADGET_DIR/UDC" 2>/dev/null || true
+  fi
+  if [ -w "$LUN_DIR/file" ]; then
+    : > "$LUN_DIR/file" 2>/dev/null || true
+  fi
+  rm -f "$GADGET_DIR/configs/c.1/$FUNCTION_NAME"
+  rmdir "$GADGET_DIR/configs/c.1/strings/0x409" 2>/dev/null || true
+  rmdir "$GADGET_DIR/configs/c.1" 2>/dev/null || true
+  rmdir "$FUNCTION_DIR" 2>/dev/null || true
+  rmdir "$GADGET_DIR/strings/0x409" 2>/dev/null || true
+  rmdir "$GADGET_DIR" 2>/dev/null || true
+  if [ -d "$GADGET_DIR" ]; then
+    log "could not remove the existing USB gadget"
+    return 1
+  fi
+}
+
+create_gadget() {
+  local udc
+
+  ensure_configfs
+  remove_gadget
+  udc="$(find /sys/class/udc -mindepth 1 -maxdepth 1 -printf '%f\n' -quit 2>/dev/null)"
+  [ -n "$udc" ] || die "no USB device controller is available"
+
+  mkdir -p "$GADGET_DIR"
+  printf '%s\n' "$USB_VENDOR_ID" > "$GADGET_DIR/idVendor"
+  printf '%s\n' "$USB_PRODUCT_ID" > "$GADGET_DIR/idProduct"
+  printf '0x0200\n' > "$GADGET_DIR/bcdUSB"
+  printf '0x0100\n' > "$GADGET_DIR/bcdDevice"
+
+  mkdir -p "$GADGET_DIR/strings/0x409"
+  serial_number > "$GADGET_DIR/strings/0x409/serialnumber"
+  printf '%s\n' "$USB_MANUFACTURER" > "$GADGET_DIR/strings/0x409/manufacturer"
+  printf '%s\n' "$USB_PRODUCT" > "$GADGET_DIR/strings/0x409/product"
+
+  mkdir -p "$GADGET_DIR/configs/c.1/strings/0x409"
+  printf 'Mass Storage\n' > "$GADGET_DIR/configs/c.1/strings/0x409/configuration"
+  printf '250\n' > "$GADGET_DIR/configs/c.1/MaxPower"
+
+  mkdir -p "$FUNCTION_DIR"
+  printf '1\n' > "$LUN_DIR/removable"
+  printf '0\n' > "$LUN_DIR/ro"
+  printf '0\n' > "$LUN_DIR/nofua"
+  mountpoint -q "$MOUNT_POINT" && die "refusing USB attachment while the transfer volume is locally mounted"
+  if losetup -j "$BACKING_FILE" 2>/dev/null | grep -q .; then
+    die "refusing USB attachment while a local loop device owns the transfer image"
+  fi
+  printf '%s\n' "$BACKING_FILE" > "$LUN_DIR/file"
+  ln -s "$FUNCTION_DIR" "$GADGET_DIR/configs/c.1/$FUNCTION_NAME"
+  printf '%s\n' "$udc" > "$GADGET_DIR/UDC"
+
+  gadget_bound || die "USB gadget did not bind to $udc"
+  lun_has_backing_file || die "USB mass-storage LUN has no backing file"
+}
+
+enable_command() {
+  require_root
+  load_config
+  with_lock
+  if usb_mode_active; then
+    if mountpoint -q "$MOUNT_POINT"; then
+      die "unsafe dual ownership detected; run disable to detach USB before local recovery"
+    fi
+    if ! gadget_bound || ! lun_has_backing_file; then
+      die "incomplete USB gadget state detected; run disable before enabling again"
+    fi
+    log "USB data transfer is already enabled"
+    return 0
+  fi
+
+  unmount_local
+  if ! wait_for_loop_release; then
+    mount_local || true
+    die "the transfer image still has a local loop-device user"
+  fi
+  # Flush the outer ext4 filesystem too, then check exFAT before export.
+  # This also covers retrying enable after a failed boot-time recovery.
+  check_transfer_filesystem
+  if ! ( set -e; create_gadget ); then
+    remove_gadget || true
+    mount_local || true
+    die "failed to enable USB data transfer"
+  fi
+  log "USB data transfer enabled; eject ARTEMIS from the host before disabling"
+}
+
+disable_command() {
+  require_root
+  load_config
+  with_lock
+  remove_gadget
+  sync -f "$BACKING_FILE" || die "failed to flush USB writes before local recovery"
+  mount_local
+  log "USB data transfer disabled; local file access restored"
+}
+
+flash_firmware_command() {
+  local firmware_root firmware_main firmware_image=""
+
+  require_root
+  [ "$#" -eq 0 ] || die "flash-firmware does not accept arguments"
+  [ -f "$KIOSK_ENV_FILE" ] || die "Artemis kiosk configuration not found: $KIOSK_ENV_FILE"
+  # The image builder owns this file and writes only fixed deployment paths.
+  # shellcheck disable=SC1090
+  . "$KIOSK_ENV_FILE"
+  firmware_root="${ARTEMIS_FW_ROOT:-}"
+  case "$firmware_root" in
+    /*) ;;
+    *) die "ARTEMIS_FW_ROOT must be an absolute path" ;;
+  esac
+  firmware_root="$(readlink -f -- "$firmware_root")"
+  firmware_main="$firmware_root/main.sh"
+  [ -x "$firmware_main" ] || die "artemis-fw tool not found: $firmware_main"
+  for candidate in \
+    "$firmware_root/stm32cube/artemis-fw/images/artemis-fw_1_0.bin" \
+    "$firmware_root/stm32cube/artemis-fw/images/artemis-fw.bin" \
+    "$firmware_root/stm32cube/artemis-fw/images/artemis-fw.elf"; do
+    if [ -f "$candidate" ] && [ ! -L "$candidate" ]; then
+      firmware_image="$candidate"
+      break
+    fi
+  done
+  [ -n "$firmware_image" ] || die "no Artemis firmware image was found in $firmware_root/stm32cube/artemis-fw/images"
+
+  mkdir -p "$(dirname "$FIRMWARE_LOCK_FILE")"
+  exec 8>"$FIRMWARE_LOCK_FILE"
+  flock -n 8 || die "an STM32 firmware update is already running"
+  log "flashing STM32 firmware from $(basename "$firmware_image")"
+  exec env ARTEMIS_FW_IMAGE="$firmware_image" "$firmware_main" flash
+}
+
+flash_verified_firmware_command() {
+  local filename="$1"
+  shift
+  local expected firmware_root firmware_image firmware_main actual
+  require_root
+  [ "$#" -eq 1 ] || die "verified firmware flashing requires a SHA-256 digest"
+  expected="$1"
+  [[ "$expected" =~ ^[0-9a-f]{64}$ ]] || die "invalid firmware digest"
+  [ -f "$KIOSK_ENV_FILE" ] || die "Artemis kiosk configuration not found: $KIOSK_ENV_FILE"
+  . "$KIOSK_ENV_FILE"
+  firmware_root="${ARTEMIS_FW_ROOT:-}"
+  case "$firmware_root" in /*) ;; *) die "ARTEMIS_FW_ROOT must be an absolute path" ;; esac
+  firmware_root="$(readlink -f -- "$firmware_root")"
+  firmware_main="$firmware_root/main.sh"
+  firmware_image="$firmware_root/stm32cube/artemis-fw/images/$filename"
+  [ -x "$firmware_main" ] || die "artemis-fw tool not found: $firmware_main"
+  [ -f "$firmware_image" ] && [ ! -L "$firmware_image" ] || die "firmware image not found: $filename"
+  mkdir -p "$(dirname "$FIRMWARE_LOCK_FILE")"
+  exec 8>"$FIRMWARE_LOCK_FILE"
+  flock -n 8 || die "an STM32 firmware update is already running"
+  actual="$(sha256sum -- "$firmware_image")"
+  [ "${actual%% *}" = "$expected" ] || die "firmware image digest does not match Launchpad"
+  log "flashing STM32 firmware from $filename"
+  exec env ARTEMIS_FW_IMAGE="$firmware_image" "$firmware_main" flash
+}
+
+install_update_command() {
+  local requested canonical updates_root
+
+  require_root
+  load_config
+  [ "$#" -eq 1 ] || die "install-update requires one absolute .raucb path"
+  requested="$1"
+  case "$requested" in
+    /*.raucb) ;;
+    *) die "update path must be an absolute .raucb path" ;;
+  esac
+  [ ! -L "$requested" ] || die "update bundle must not be a symbolic link"
+  [ -f "$requested" ] || die "update bundle is not a regular file: $requested"
+  canonical="$(readlink -f -- "$requested")"
+  [ "$requested" = "$canonical" ] || die "update bundle path must already be canonical"
+  updates_root="$(readlink -f -- "$MOUNT_POINT/Updates")"
+  case "$canonical" in
+    "$updates_root"/*.raucb) ;;
+    *) die "update bundle must be beneath $updates_root" ;;
+  esac
+
+  with_lock
+  usb_mode_active && die "disable USB data transfer before installing an update"
+  mount_is_local_transfer || die "the user-files volume is not mounted locally"
+  exec rauc install "$canonical"
+}
+
+update_status_command() {
+  local progress operation last_error
+
+  require_root
+  if ! command -v busctl >/dev/null 2>&1; then
+    printf 'available=0\n'
+    printf 'message=RAUC progress monitoring is unavailable.\n'
+    return 0
+  fi
+
+  # The RAUC service publishes these properties on the system D-Bus while the
+  # CLI install command is running. Progress is the authoritative tuple
+  # (percentage, message, nesting-depth), so the UI must not estimate it from
+  # elapsed time or bundle size.
+  if ! progress="$(busctl --system get-property de.pengutronix.rauc / de.pengutronix.rauc.Installer Progress 2>/dev/null)"; then
+    printf 'available=0\n'
+    printf 'message=RAUC progress is not available yet.\n'
+    return 0
+  fi
+  operation="$(busctl --system get-property de.pengutronix.rauc / de.pengutronix.rauc.Installer Operation 2>/dev/null || true)"
+  last_error="$(busctl --system get-property de.pengutronix.rauc / de.pengutronix.rauc.Installer LastError 2>/dev/null || true)"
+
+  printf 'available=1\n'
+  printf 'progress=%s\n' "$progress"
+  printf 'operation=%s\n' "$operation"
+  printf 'last_error=%s\n' "$last_error"
+  printf 'message=RAUC progress is available.\n'
+}
+
+rauc_slot_status_command() {
+  require_root
+  command -v rauc >/dev/null 2>&1 || die "RAUC is not installed"
+
+  # This is consumed only by Launchpad's updater. JSON avoids scraping the
+  # human-readable `rauc status` output and lets it identify a safe recovery
+  # after an interrupted update and reboot.
+  exec rauc status --detailed --output-format=json
+}
+
+bytes_used_by() {
+  local path="$1" value
+
+  [ -e "$path" ] || { printf '0\n'; return 0; }
+  value="$(du -s -B1 -- "$path" 2>/dev/null | awk 'NR == 1 { print $1; exit }')"
+  case "$value" in
+    ''|*[!0-9]*) printf '0\n' ;;
+    *) printf '%s\n' "$value" ;;
+  esac
+}
+
+filesystem_bytes() {
+  local path="$1" total used available
+
+  read -r total used available <<EOF
+$(df -B1 --output=size,used,avail -- "$path" 2>/dev/null | awk 'NR == 2 { print $1, $2, $3; exit }')
+EOF
+  case "$total:$used:$available" in
+    *[!0-9:]*|::|:*|*:) printf '0 0 0\n' ;;
+    *) printf '%s %s %s\n' "$total" "$used" "$available" ;;
+  esac
+}
+
+storage_status_command() {
+  local data_root data_mount user_total user_used user_available data_total data_used data_available
+  local downloads recordings updates imports logs app_total app_data settings system_data transfer_image known_user other_user known_data other_data
+
+  require_root
+  load_config
+  data_root="$(dirname "$MOUNT_POINT")"
+  data_mount="$(dirname "$data_root")"
+  read -r user_total user_used user_available <<EOF
+$(filesystem_bytes "$MOUNT_POINT")
+EOF
+  read -r data_total data_used data_available <<EOF
+$(filesystem_bytes "$data_root")
+EOF
+
+  downloads="$(bytes_used_by "$MOUNT_POINT/Downloads")"
+  recordings="$(bytes_used_by "$MOUNT_POINT/Recordings")"
+  updates="$(bytes_used_by "$MOUNT_POINT/Updates")"
+  imports="$(bytes_used_by "$MOUNT_POINT/Imports")"
+  logs="$(bytes_used_by "$data_root/houston/data/logs")"
+  app_total="$(bytes_used_by "$data_root/houston")"
+  app_data=$(( app_total > logs ? app_total - logs : 0 ))
+  settings=$(( $(bytes_used_by "$data_root/config") + $(bytes_used_by "$data_root/cache") + $(bytes_used_by "$data_root/share") + $(bytes_used_by "$data_root/state") ))
+  system_data="$(bytes_used_by "$data_mount/system")"
+  transfer_image="$(bytes_used_by "$BACKING_FILE")"
+  known_user=$(( downloads + recordings + updates + imports ))
+  other_user=$(( user_used > known_user ? user_used - known_user : 0 ))
+  known_data=$(( logs + app_data + settings + system_data + transfer_image ))
+  other_data=$(( data_used > known_data ? data_used - known_data : 0 ))
+
+  printf 'user_total=%s\n' "$user_total"
+  printf 'user_used=%s\n' "$user_used"
+  printf 'user_available=%s\n' "$user_available"
+  printf 'user_downloads=%s\n' "$downloads"
+  printf 'user_recordings=%s\n' "$recordings"
+  printf 'user_updates=%s\n' "$updates"
+  printf 'user_imports=%s\n' "$imports"
+  printf 'user_other=%s\n' "$other_user"
+  printf 'data_total=%s\n' "$data_total"
+  printf 'data_used=%s\n' "$data_used"
+  printf 'data_available=%s\n' "$data_available"
+  printf 'data_transfer_image=%s\n' "$transfer_image"
+  printf 'data_app=%s\n' "$app_data"
+  printf 'data_logs=%s\n' "$logs"
+  printf 'data_system=%s\n' "$system_data"
+  printf 'data_settings=%s\n' "$settings"
+  printf 'data_other=%s\n' "$other_data"
+}
+
+reboot_command() {
+  require_root
+  sync
+  exec systemctl reboot
+}
+
+usage() {
+  cat <<'EOF'
+Usage: artemis-usb-transfer status|enable|disable|install-update ABSOLUTE.raucb|flash-firmware|flash-firmware-bin SHA256|flash-firmware-elf SHA256|update-status|rauc-slot-status|storage-status|reboot
+EOF
+}
+
+case "${1:-}" in
+  status)
+    [ "$#" -eq 1 ] || { usage >&2; exit 2; }
+    status_command
+    ;;
+  enable)
+    [ "$#" -eq 1 ] || { usage >&2; exit 2; }
+    enable_command
+    ;;
+  disable)
+    [ "$#" -eq 1 ] || { usage >&2; exit 2; }
+    disable_command
+    ;;
+  install-update)
+    shift
+    install_update_command "$@"
+    ;;
+  flash-firmware-bin)
+    shift
+    flash_verified_firmware_command artemis-fw_1_0.bin "$@"
+    ;;
+  flash-firmware-elf)
+    shift
+    flash_verified_firmware_command artemis-fw.elf "$@"
+    ;;
+  flash-firmware)
+    shift
+    flash_firmware_command "$@"
+    ;;
+  update-status)
+    [ "$#" -eq 1 ] || { usage >&2; exit 2; }
+    update_status_command
+    ;;
+  rauc-slot-status)
+    [ "$#" -eq 1 ] || { usage >&2; exit 2; }
+    rauc_slot_status_command
+    ;;
+  storage-status)
+    [ "$#" -eq 1 ] || { usage >&2; exit 2; }
+    storage_status_command
+    ;;
+  reboot)
+    [ "$#" -eq 1 ] || { usage >&2; exit 2; }
+    reboot_command
+    ;;
+  -h|--help)
+    usage
+    ;;
+  *)
+    usage >&2
+    exit 2
+    ;;
+esac

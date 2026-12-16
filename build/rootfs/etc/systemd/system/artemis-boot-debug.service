@@ -1,0 +1,20 @@
+[Unit]
+Description=Capture Artemis SD trial boot diagnostics
+DefaultDependencies=no
+Requires=data.mount
+Wants=systemd-journald.service
+After=data.mount systemd-journald.service
+Before=shutdown.target
+Conflicts=shutdown.target
+IgnoreOnIsolate=yes
+ConditionKernelCommandLine=rauc.slot
+
+[Service]
+Type=simple
+EnvironmentFile=-/etc/artemis/kiosk.env
+ExecStart=/usr/local/sbin/artemis-boot-debug
+TimeoutStopSec=5
+Nice=10
+
+[Install]
+WantedBy=data.mount

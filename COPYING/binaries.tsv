@@ -1,0 +1,30 @@
+tracked path	binary format or role	git blob
+src/artemis-fw/stm32cube/artemis-fw/images/artemis-fw_1_0.bin	Rev-E runtime BIN	dd5bd75ea881757a5736ba177606677ea3e44ad0
+src/groovebox/third_party/surge-xt/libs/JUCE/examples/DemoRunner/Builds/Android/gradle/wrapper/gradle-wrapper.jar	Java archive	13372aef5e24af05341d49695ee84e5f9b594659
+src/groovebox/third_party/surge-xt/libs/JUCE/extras/AudioPerformanceTest/Builds/Android/gradle/wrapper/gradle-wrapper.jar	Java archive	13372aef5e24af05341d49695ee84e5f9b594659
+src/groovebox/third_party/surge-xt/libs/JUCE/extras/AudioPluginHost/Builds/Android/gradle/wrapper/gradle-wrapper.jar	Java archive	13372aef5e24af05341d49695ee84e5f9b594659
+src/groovebox/third_party/surge-xt/libs/JUCE/extras/NetworkGraphicsDemo/Builds/Android/gradle/wrapper/gradle-wrapper.jar	Java archive	13372aef5e24af05341d49695ee84e5f9b594659
+src/groovebox/third_party/surge-xt/libs/JUCE/extras/Projucer/Source/BinaryData/gradle/gradle-wrapper.jar	Java archive	13372aef5e24af05341d49695ee84e5f9b594659
+src/groovebox/third_party/surge-xt/libs/eurorack/eurorack/plaits/resources/waves.bin	Plaits wavetable input data	e5fb402a96dcbe2143164927d2273b327cfa5594
+src/groovebox/third_party/surge-xt/libs/libpng/win/x64/lib/libpng16_static.lib	native library	4c36a011dc212a67c1a6030fe57df53a1891a409
+src/groovebox/third_party/surge-xt/libs/libpng/win/x64/lib/libpng16_staticd.lib	native library	5387c0e84c0b84ce39e3b180d8dcf077826fd33e
+src/groovebox/third_party/surge-xt/libs/libpng/win/x86/lib/libpng16_static.lib	native library	31a272158b1c52f5644307f27bc0245684224f72
+src/groovebox/third_party/surge-xt/libs/libpng/win/x86/lib/libpng16_staticd.lib	native library	088d1cded17f278f15fa51315ee91101ababa33d
+src/groovebox/third_party/surge-xt/libs/oddsound-mts/MTS-ESP/libMTS/Linux/x86_64/libMTS.so	ELF	be892b04b749c9c0107f8eef1b5b1ff03c0eac19
+src/groovebox/third_party/surge-xt/libs/oddsound-mts/MTS-ESP/libMTS/Mac/i386_x86_64/libMTS.dylib	shared library	932a87bca6eef48d4cd014d41301f30c2d315036
+src/groovebox/third_party/surge-xt/libs/oddsound-mts/MTS-ESP/libMTS/Mac/i386_x86_64/libMTSMac_v1.02.pkg	installer	314b0dc4a9d6f2128c14fa22c0f739b2aaadeef4
+src/groovebox/third_party/surge-xt/libs/oddsound-mts/MTS-ESP/libMTS/Mac/x86_64_ARM/libMTS.dylib	shared library	ea192b4f61e5decc13b9bddd032c8a79be8380cb
+src/groovebox/third_party/surge-xt/libs/oddsound-mts/MTS-ESP/libMTS/Mac/x86_64_ARM/libMTSMacARM_v1.02.pkg	installer	f8b9deb765b26be6f3b3dce2781c58a7bbae9c15
+src/groovebox/third_party/surge-xt/libs/oddsound-mts/MTS-ESP/libMTS/Win/32bit/LIBMTS.dll	shared library	0957afc4a8190ad7a103cea533f21838b0e117a8
+src/groovebox/third_party/surge-xt/libs/oddsound-mts/MTS-ESP/libMTS/Win/64bit/LIBMTS.dll	shared library	467d6215a5c80ead8b541b996a95232458e880d5
+src/groovebox/third_party/surge-xt/libs/oddsound-mts/MTS-ESP/libMTS/Win/libMTSWin_v1.02.exe	executable	3e728c9d2e07c1d6753ac140e14cd7a028a92bd2
+src/houston/plugins/meter/bin/houston_meter_service	ARM64 ELF, JUCE 7.0.12	b390d1ae0012e9d2222d4530c01986248023f6d6
+src/houston/plugins/recorder8/bin/recorder8	ARM64 ELF, JUCE 7.0.12	c634a9967dc411dad2370e0f0d4276099545d41c
+src/houston/plugins/tuner/bin/houston_tuner_service	ARM64 ELF, JUCE 7.0.12	6fea0edf7aa6444e87254047deca5dd1685231ad
+src/juce/examples/DemoRunner/Builds/Android/gradle/wrapper/gradle-wrapper.jar	Java archive	13372aef5e24af05341d49695ee84e5f9b594659
+src/juce/extras/AudioPerformanceTest/Builds/Android/gradle/wrapper/gradle-wrapper.jar	Java archive	13372aef5e24af05341d49695ee84e5f9b594659
+src/juce/extras/AudioPluginHost/Builds/Android/gradle/wrapper/gradle-wrapper.jar	Java archive	13372aef5e24af05341d49695ee84e5f9b594659
+src/juce/extras/NetworkGraphicsDemo/Builds/Android/gradle/wrapper/gradle-wrapper.jar	Java archive	13372aef5e24af05341d49695ee84e5f9b594659
+src/juce/extras/Projucer/Source/BinaryData/gradle/gradle-wrapper.jar	Java archive	13372aef5e24af05341d49695ee84e5f9b594659
+src/waveforms/compressor/bin/Artemis Compressor	ARM64 ELF, JUCE 7.0.12	adbdd5ba1daeafefcbad6b85be6d264c7268b520
+src/waveforms/spectrum/bin/Artemis Spectrum	ARM64 ELF, JUCE 7.0.12	7903d89c052bd54b2993b39f229b0b56bc5b7681

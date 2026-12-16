@@ -1,0 +1,14 @@
+[Unit]
+Description=Verify Artemis data and finish factory storage provisioning
+RequiresMountsFor=/data
+After=local-fs.target
+Before=artemis-usb-transfer.service artemis-kiosk.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/lib/artemis/provision.py
+RemainAfterExit=yes
+TimeoutStartSec=15min
+
+[Install]
+WantedBy=multi-user.target

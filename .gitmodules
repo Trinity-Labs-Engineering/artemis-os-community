@@ -1,0 +1,36 @@
+[submodule "src/houston"]
+	path = src/houston
+	url = https://github.com/Trinity-Labs-Engineering/houston-community.git
+	branch = main
+[submodule "src/artemis-fw"]
+	path = src/artemis-fw
+	url = https://github.com/Trinity-Labs-Engineering/artemis-fw-runtime-community.git
+	branch = main
+[submodule "src/launchpad"]
+	path = src/launchpad
+	url = https://github.com/Trinity-Labs-Engineering/launchpad-community.git
+	branch = main
+[submodule "src/guitarix"]
+	path = src/guitarix
+	url = https://github.com/Trinity-Labs-Engineering/guitarix.git
+	branch = trinity-main
+[submodule "src/cpp-httplib"]
+	path = src/cpp-httplib
+	url = https://github.com/yhirose/cpp-httplib.git
+	branch = master
+[submodule "src/juce"]
+	path = src/juce
+	url = https://github.com/juce-framework/JUCE.git
+	branch = master
+[submodule "src/groovebox"]
+	path = src/groovebox
+	url = https://github.com/Trinity-Labs-Engineering/groovebox-community.git
+[submodule "src/onscreen-keyboard"]
+	path = src/onscreen-keyboard
+	url = https://github.com/Trinity-Labs-Engineering/onscreen-keyboard-community.git
+[submodule "src/waveforms"]
+	path = src/waveforms
+	url = https://github.com/Trinity-Labs-Engineering/waveforms-community.git
+[submodule "src/midi-library"]
+	path = src/midi-library
+	url = https://github.com/Morningstar-Engineering/openmidi.git

@@ -1,0 +1,152 @@
+From: Artemis OS <artemis@trinitylabs.co.uk>
+Subject: [PATCH] Add an Artemis permanent cursor suppression mode
+
+The kiosk must never install a compositor cursor image, including during
+compositor initialization and after pointer, tablet, touchpad, gesture, or
+client cursor-surface activity.
+
+Add an Artemis-specific command-line capability.  The seat begins invisible
+when the capability is selected, all later visibility requests remain false,
+and the tablet-tool cursor-surface path observes the same visibility policy as
+ordinary pointer cursor requests.
+
+The separate capability probe is intentionally display-independent so the
+systemd unit can reject an unpatched labwc binary before starting the
+compositor and its autostart clients.
+---
+ include/labwc.h         |  2 ++
+ src/input/cursor.c      |  5 ++++-
+ src/input/tablet-tool.c |  5 +++++
+ src/main.c              | 22 +++++++++++++++++++++-
+ src/seat.c              |  2 +-
+ 5 files changed, 33 insertions(+), 3 deletions(-)
+
+diff --git a/include/labwc.h b/include/labwc.h
+index 6fe53fb..eea9ef6 100644
+--- a/include/labwc.h
++++ b/include/labwc.h
+@@ -232,6 +232,8 @@ enum lab_cycle_dir {
+ };
+ 
+ struct server {
++	/* Artemis kiosk policy: never install a compositor cursor image. */
++	bool cursor_always_disabled;
+ 	struct wl_display *wl_display;
+ 	struct wl_event_loop *wl_event_loop;  /* Can be used for timer events */
+ 	struct wlr_renderer *renderer;
+diff --git a/src/input/cursor.c b/src/input/cursor.c
+index 2963cef..063f326 100644
+--- a/src/input/cursor.c
++++ b/src/input/cursor.c
+@@ -374,6 +374,9 @@ cursor_set(struct seat *seat, enum lab_cursors cursor)
+ void
+ cursor_set_visible(struct seat *seat, bool visible)
+ {
++	if (seat->server->cursor_always_disabled) {
++		visible = false;
++	}
+ 	if (seat->cursor_visible == visible) {
+ 		return;
+ 	}
+@@ -1469,7 +1472,7 @@ cursor_init(struct seat *seat)
+ {
+ 	cursor_load(seat);
+ 
+-	/* Set the initial cursor image so the cursor is visible right away */
++	/* Artemis no-cursor mode leaves the initial cursor image unset. */
+ 	cursor_set(seat, LAB_CURSOR_DEFAULT);
+ 
+ 	dnd_init(seat);
+diff --git a/src/input/tablet-tool.c b/src/input/tablet-tool.c
+index fcc1e73..ed396be 100644
+--- a/src/input/tablet-tool.c
++++ b/src/input/tablet-tool.c
+@@ -39,6 +39,11 @@ handle_set_cursor(struct wl_listener *listener, void *data)
+ 		return;
+ 	}
+ 
++	/* Match pointer cursor requests when the cursor is policy-disabled. */
++	if (!seat->cursor_visible) {
++		return;
++	}
++
+ 	if (ev->seat_client != focused_client) {
+ 		return;
+ 	}
+diff --git a/src/main.c b/src/main.c
+index 403589f..fdf10a1 100644
+--- a/src/main.c
++++ b/src/main.c
+@@ -15,7 +15,15 @@
+ 
+ struct rcxml rc = { 0 };
+ 
++enum artemis_option {
++	ARTEMIS_OPTION_NO_CURSOR = 256,
++	ARTEMIS_OPTION_NO_CURSOR_CHECK,
++};
++
+ static const struct option long_options[] = {
++	{"artemis-no-cursor", no_argument, NULL, ARTEMIS_OPTION_NO_CURSOR},
++	{"artemis-no-cursor-check", no_argument, NULL,
++		ARTEMIS_OPTION_NO_CURSOR_CHECK},
+ 	{"config", required_argument, NULL, 'c'},
+ 	{"config-dir", required_argument, NULL, 'C'},
+ 	{"debug", no_argument, NULL, 'd'},
+@@ -32,6 +40,9 @@ static const struct option long_options[] = {
+ 
+ static const char labwc_usage[] =
+ "Usage: labwc [options...]\n"
++"      --artemis-no-cursor Disable all compositor cursor images permanently\n"
++"      --artemis-no-cursor-check\n"
++"                           Verify Artemis cursor suppression support\n"
+ "  -c, --config <file>      Specify config file (with path)\n"
+ "  -C, --config-dir <dir>   Specify config directory\n"
+ "  -d, --debug              Enable full logging, including debug information\n"
+@@ -114,6 +125,7 @@ main(int argc, char *argv[])
+ {
+ 	char *startup_cmd = NULL;
+ 	char *primary_client = NULL;
++	bool artemis_no_cursor = false;
+ 	enum wlr_log_importance verbosity = WLR_ERROR;
+ 
+ 	int c;
+@@ -124,6 +136,12 @@ main(int argc, char *argv[])
+ 			break;
+ 		}
+ 		switch (c) {
++		case ARTEMIS_OPTION_NO_CURSOR:
++			artemis_no_cursor = true;
++			break;
++		case ARTEMIS_OPTION_NO_CURSOR_CHECK:
++			printf("artemis-no-cursor-supported\n");
++			exit(0);
+ 		case 'c':
+ 			rc.config_file = optarg;
+ 			break;
+@@ -205,7 +223,9 @@ main(int argc, char *argv[])
+ 
+ 	increase_nofile_limit();
+ 
+-	struct server server = { 0 };
++	struct server server = {
++		.cursor_always_disabled = artemis_no_cursor,
++	};
+ 	server_init(&server);
+ 	server_start(&server);
+ 
+diff --git a/src/seat.c b/src/seat.c
+index 09729f3..c6d6f4a 100644
+--- a/src/seat.c
++++ b/src/seat.c
+@@ -567,7 +567,7 @@ seat_init(struct server *server)
+ 	seat->input_method_relay = input_method_relay_create(seat);
+ 
+ 	seat->xcursor_manager = NULL;
+-	seat->cursor_visible = true;
++	seat->cursor_visible = !server->cursor_always_disabled;
+ 	seat->cursor = wlr_cursor_create();
+ 	if (!seat->cursor) {
+ 		wlr_log(WLR_ERROR, "unable to create cursor");
+-- 
+2.47.2

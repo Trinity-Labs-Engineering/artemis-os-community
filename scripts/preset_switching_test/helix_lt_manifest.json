@@ -1,0 +1,14 @@
+{
+  "active_song_name": "Helix LT snapshot benchmark",
+  "midi": {
+    "channel": 1,
+    "mode": "thru"
+  },
+  "presets": [
+    { "slot": 1, "name": "Helix snapshot 1 (CC 69 = 0)", "kind": "analog" },
+    { "slot": 2, "name": "Helix snapshot 2 (CC 69 = 1)", "kind": "analog" },
+    { "slot": 3, "name": "Helix snapshot 3 (CC 69 = 2)", "kind": "analog" },
+    { "slot": 4, "name": "Helix snapshot 4 (CC 69 = 3)", "kind": "analog" },
+    { "slot": 5, "name": "Helix snapshot 5 (CC 69 = 4)", "kind": "analog" }
+  ]
+}

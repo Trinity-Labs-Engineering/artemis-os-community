@@ -1,0 +1,47 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+runtime_dir="${ARTEMIS_SPLASH_RUNTIME_DIR:-/run/artemis-boot-splash}"
+ready_url="${ARTEMIS_LAUNCHPAD_READY_URL:-http://127.0.0.1:8764/api/ui-ready}"
+pid_file="$runtime_dir/wayland-background.pid"
+background_ready="$runtime_dir/wayland-background-ready"
+
+is_swaybg_process() {
+  local pid="$1"
+  local executable
+
+  case "$pid" in
+    ''|*[!0-9]*) return 1 ;;
+  esac
+  /bin/kill -0 "$pid" 2>/dev/null || return 1
+  executable="$(/usr/bin/readlink -f "/proc/$pid/exe" 2>/dev/null || true)"
+  case "$executable" in
+    */swaybg) return 0 ;;
+    *) return 1 ;;
+  esac
+}
+
+# Wait for the compositor-side copy of the splash before terminating the
+# early KMS copy. The service is Type=simple, so this never delays boot targets.
+while [ ! -s "$pid_file" ] || [ ! -e "$background_ready" ]; do
+  /usr/bin/sleep 0.05
+done
+
+swaybg_pid="$(sed -n '1p' "$pid_file")"
+is_swaybg_process "$swaybg_pid" || exit 1
+
+if [ -x /usr/bin/plymouth ] && /usr/bin/plymouth --ping; then
+  /usr/bin/plymouth quit --retain-splash || /usr/bin/plymouth quit || true
+fi
+
+# Launchpad reports readiness after React has painted two animation frames.
+# Keep the Wayland splash behind Chromium until that signal arrives.
+while is_swaybg_process "$swaybg_pid"; do
+  response="$(/usr/bin/curl --fail --silent --show-error --max-time 1 "$ready_url" 2>/dev/null || true)"
+  if printf '%s\n' "$response" | /bin/grep -Eq '"ready"[[:space:]]*:[[:space:]]*true'; then
+    /bin/kill "$swaybg_pid" 2>/dev/null || true
+    /bin/rm -f "$runtime_dir/handoff-pending"
+    exit 0
+  fi
+  /usr/bin/sleep 0.1
+done

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 2,
+  "whiteBalance": {
+    "red": 46,
+    "green": 32,
+    "blue": 32
+  },
+  "colors": {
+    "#E63946": {
+      "red": 255,
+      "green": 0,
+      "blue": 0
+    },
+    "#F15025": {
+      "red": 241,
+      "green": 48,
+      "blue": 0
+    },
+    "#00C46E": {
+      "red": 0,
+      "green": 196,
+      "blue": 1
+    },
+    "#0EA5E9": {
+      "red": 14,
+      "green": 165,
+      "blue": 233
+    },
+    "#FF00FF": {
+      "red": 95,
+      "green": 0,
+      "blue": 84
+    }
+  }
+}

@@ -1,0 +1,161 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+export ARTEMIS_HOME="${ARTEMIS_HOME:-$HOME}"
+export HOUSTON_DIR="${HOUSTON_DIR:-$ARTEMIS_HOME/houston}"
+export LAUNCHPAD_DIR="${LAUNCHPAD_DIR:-$ARTEMIS_HOME/launchpad}"
+export ARTEMIS_FW_ROOT="${ARTEMIS_FW_ROOT:-$ARTEMIS_HOME/artemis-fw}"
+export HOUSTON_ARTEMIS_FW_ROOT="${HOUSTON_ARTEMIS_FW_ROOT:-$ARTEMIS_FW_ROOT}"
+export LAUNCHPAD_ARTEMIS_FW_ROOT="${LAUNCHPAD_ARTEMIS_FW_ROOT:-$ARTEMIS_FW_ROOT}"
+export ARTEMIS_HOUSTON_ROOT="${ARTEMIS_HOUSTON_ROOT:-/data/artemis/houston}"
+export ARTEMIS_USB_TRANSFER_ENABLED="${ARTEMIS_USB_TRANSFER_ENABLED:-1}"
+export HOUSTON_DATA_DIR="${HOUSTON_DATA_DIR:-$ARTEMIS_HOUSTON_ROOT/data}"
+export ARTEMIS_USER_FILES_ROOT="${ARTEMIS_USER_FILES_ROOT:-/data/artemis/user-files}"
+export LAUNCHPAD_USER_FILES_ROOT="${LAUNCHPAD_USER_FILES_ROOT:-$ARTEMIS_USER_FILES_ROOT}"
+export LAUNCHPAD_USER_DOWNLOADS_DIR="${LAUNCHPAD_USER_DOWNLOADS_DIR:-$LAUNCHPAD_USER_FILES_ROOT/Downloads}"
+export LAUNCHPAD_USER_RECORDINGS_DIR="${LAUNCHPAD_USER_RECORDINGS_DIR:-$LAUNCHPAD_USER_FILES_ROOT/Recordings}"
+export LAUNCHPAD_USER_UPDATES_DIR="${LAUNCHPAD_USER_UPDATES_DIR:-$LAUNCHPAD_USER_FILES_ROOT/Updates}"
+export LAUNCHPAD_USER_IMPORTS_DIR="${LAUNCHPAD_USER_IMPORTS_DIR:-$LAUNCHPAD_USER_FILES_ROOT/Imports}"
+export LAUNCHPAD_BROWSER_DOWNLOAD_ROOT="${LAUNCHPAD_BROWSER_DOWNLOAD_ROOT:-$LAUNCHPAD_USER_FILES_ROOT}"
+export LAUNCHPAD_USB_TRANSFER_HELPER="${LAUNCHPAD_USB_TRANSFER_HELPER:-/usr/local/sbin/artemis-usb-transfer}"
+export HOUSTON_RECORDINGS_DIR="${HOUSTON_RECORDINGS_DIR:-$LAUNCHPAD_USER_RECORDINGS_DIR}"
+export LAUNCHPAD_STATE_DIR="${LAUNCHPAD_STATE_DIR:-$HOUSTON_DATA_DIR/launchpad}"
+export LAUNCHPAD_APP_LOG_DIR="${LAUNCHPAD_APP_LOG_DIR:-$HOUSTON_DATA_DIR/logs/launchpad}"
+export LAUNCHPAD_CHROMIUM_PROFILE_DIR="${LAUNCHPAD_CHROMIUM_PROFILE_DIR:-$LAUNCHPAD_STATE_DIR/chromium-profile}"
+export LAUNCHPAD_RUNTIME_BUILD="${LAUNCHPAD_RUNTIME_BUILD:-0}"
+export ARTEMIS_WAYLAND_TRANSFORM="${ARTEMIS_WAYLAND_TRANSFORM:-270}"
+export ARTEMIS_WAYLAND_OUTPUT="${ARTEMIS_WAYLAND_OUTPUT:-}"
+
+export XDG_SESSION_TYPE=wayland
+export QT_QPA_PLATFORM=wayland
+export GDK_BACKEND=wayland
+export SDL_VIDEODRIVER=wayland
+export CLUTTER_BACKEND=wayland
+
+STATE_DIR="$LAUNCHPAD_APP_LOG_DIR"
+if ! { mkdir -p "$STATE_DIR" && : >> "$STATE_DIR/launchpad.log" && : >> "$STATE_DIR/recovery-terminal.log"; } 2>/dev/null; then
+  # Launchpad is the only way to configure Wi-Fi on a sealed device. If /data
+  # is unavailable, keep the recovery UI alive with disposable runtime state.
+  RECOVERY_ROOT="${XDG_RUNTIME_DIR:-/tmp}/artemis-launchpad-recovery"
+  mkdir -p "$RECOVERY_ROOT"
+  export XDG_CONFIG_HOME="$RECOVERY_ROOT/config"
+  export XDG_CACHE_HOME="$RECOVERY_ROOT/cache"
+  export XDG_DATA_HOME="$RECOVERY_ROOT/share"
+  export XDG_STATE_HOME="$RECOVERY_ROOT/state"
+  export ARTEMIS_HOUSTON_ROOT="$RECOVERY_ROOT/houston"
+  export HOUSTON_DATA_DIR="$ARTEMIS_HOUSTON_ROOT/data"
+  export HOUSTON_RECORDINGS_DIR="$HOUSTON_DATA_DIR/Recordings"
+  export LAUNCHPAD_STATE_DIR="$HOUSTON_DATA_DIR/launchpad"
+  export LAUNCHPAD_APP_LOG_DIR="$HOUSTON_DATA_DIR/logs/launchpad"
+  export LAUNCHPAD_CHROMIUM_PROFILE_DIR="$LAUNCHPAD_STATE_DIR/chromium-profile"
+  export LAUNCHPAD_BROWSER_DOWNLOAD_ROOT="$HOUSTON_DATA_DIR"
+  export ARTEMIS_STATE_DIR="$HOUSTON_DATA_DIR/state"
+  export ARTEMIS_LABWC_CONFIG_FILE="$XDG_CONFIG_HOME/labwc/rc.xml"
+  export HOUSTON_BACKEND_LOG="$HOUSTON_DATA_DIR/logs/houston/backend.log"
+  export HOUSTON_AUDIO_LOG_DIR="$HOUSTON_DATA_DIR/logs/houston/audio"
+  export HOUSTON_UART_LOG_DIR="$HOUSTON_DATA_DIR/logs/houston"
+  export HOUSTON_PLUGIN_LOG_DIR="$HOUSTON_DATA_DIR/logs/houston/plugins"
+  export HOUSTON_UI_SERVER_LOG="$HOUSTON_DATA_DIR/logs/houston/ui-http.log"
+  export HOUSTON_CHROMIUM_PROFILE_DIR="$HOUSTON_DATA_DIR/houston-chromium-profile"
+  export HOUSTON_LOADING_SCREEN_STATUS_FILE="$HOUSTON_DATA_DIR/state/houston/loading_screen_status.json"
+  export HOUSTON_LOADING_SCREEN_PID_FILE="$HOUSTON_DATA_DIR/run/houston/loading_screen.pid"
+  STATE_DIR="$LAUNCHPAD_APP_LOG_DIR"
+  mkdir -p "$STATE_DIR"
+  printf '[artemis-launchpad] persistent state unavailable; using recovery state at %s\n' \
+    "$RECOVERY_ROOT" >> "$STATE_DIR/launchpad.log"
+fi
+
+log_kiosk() {
+  printf '[artemis-launchpad] %s\n' "$*" >> "$STATE_DIR/launchpad.log" ||
+    printf '[artemis-launchpad] %s\n' "$*" >&2
+}
+
+stop_kiosk() {
+  # The supervisor is a labwc autostart client. Closing the compositor lets
+  # systemd count the failed session and hand tty1 back to the login terminal.
+  if [ -n "${WAYLAND_DISPLAY:-}" ] && command -v labwc >/dev/null; then
+    labwc --exit || true
+  fi
+  exit "$1"
+}
+
+# Count boots that reached the kiosk but never painted Launchpad. Keep each
+# RAUC slot separate so a failed trial doesn't affect its rollback target.
+failed_boots=0
+boot_state_dir="${ARTEMIS_KIOSK_BOOT_STATE_DIR:-/data/artemis/state/kiosk}"
+if [[ $boot_state_dir != /data/* ]] || mountpoint -q /data; then
+  boot_id=$(cat /proc/sys/kernel/random/boot_id)
+  slot=default
+  if [[ $(cat /proc/cmdline) =~ (^|[[:space:]])rauc[.]slot=([a-zA-Z0-9._-]+)($|[[:space:]]) ]]; then
+    slot=${BASH_REMATCH[2]}
+  fi
+  boot_state="$boot_state_dir/$slot.attempt"
+  previous_boot=
+  if [[ -f $boot_state ]]; then
+    read -r previous_boot failed_boots < "$boot_state" || true
+    [[ $failed_boots =~ ^[0-9]$ ]] || failed_boots=0
+  fi
+  if [[ $previous_boot != "$boot_id" && $failed_boots -lt 9 ]]; then
+    failed_boots=$((failed_boots + 1))
+  fi
+  if mkdir -p "$boot_state_dir" &&
+     temp_state=$(mktemp "$boot_state_dir/.attempt.XXXXXX"); then
+    if printf '%s %s\n' "$boot_id" "$failed_boots" > "$temp_state" &&
+       mv -f "$temp_state" "$boot_state"; then
+      export ARTEMIS_KIOSK_BOOT_ATTEMPT_FILE="$boot_state"
+    else
+      rm -f -- "$temp_state"
+    fi
+  fi
+fi
+
+short_exits=0
+while true; do
+  started_at=$SECONDS
+  missing_assets=""
+  if [ ! -f "$LAUNCHPAD_DIR/ui/dist/index.html" ]; then
+    missing_assets="$LAUNCHPAD_DIR/ui/dist/index.html"
+  elif [ ! -f "$HOUSTON_DIR/ui/dist/index.html" ]; then
+    missing_assets="$HOUSTON_DIR/ui/dist/index.html"
+  fi
+
+  if (( failed_boots >= 3 )); then
+    log_kiosk "Launchpad did not paint on previous boots; opening recovery"
+    failed_boots=0
+    status=1
+  elif [ -n "$missing_assets" ]; then
+    status=66
+    log_kiosk "kiosk assets missing: $missing_assets"
+  elif "$LAUNCHPAD_DIR/start_launchpad.sh" >> "$STATE_DIR/launchpad.log" 2>&1; then
+    status=0
+  else
+    status=$?
+  fi
+  log_kiosk "kiosk exited with status $status"
+
+  if (( SECONDS - started_at < 30 )); then
+    short_exits=$((short_exits + 1))
+  else
+    short_exits=0
+  fi
+  # A single clean exit restarts React. Repeated short exits can also be a loop.
+  if (( status != 0 || short_exits >= 3 )); then
+    recovery_marker="${XDG_RUNTIME_DIR:-/tmp}/artemis-native-recovery-active"
+    if [ -f "$recovery_marker" ]; then
+      log_kiosk 'native recovery was launched directly; waiting for React startup interlock'
+    elif [ ! -x "$LAUNCHPAD_DIR/start_recovery_terminal.sh" ]; then
+      log_kiosk 'native recovery entrypoint unavailable'
+      stop_kiosk 1
+    else
+      log_kiosk 'starting native recovery terminal'
+      if "$LAUNCHPAD_DIR/start_recovery_terminal.sh" >> "$STATE_DIR/recovery-terminal.log" 2>&1; then
+        short_exits=0
+      else
+        recovery_status=$?
+        log_kiosk "native recovery terminal failed with status $recovery_status"
+        stop_kiosk "$recovery_status"
+      fi
+    fi
+  fi
+  /usr/bin/sleep "${ARTEMIS_LAUNCHPAD_RESTART_DELAY_SECONDS:-2}"
+done

@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+RUNTIME_DIR="${ARTEMIS_SPLASH_RUNTIME_DIR:-/run/artemis-boot-splash}"
+SPLASH_IMAGE="${ARTEMIS_SPLASH_IMAGE:-/usr/share/artemis/splash_screen.png}"
+
+[ -d "$RUNTIME_DIR" ] || exit 0
+[ -e "$RUNTIME_DIR/handoff-pending" ] || exit 0
+[ -r "$SPLASH_IMAGE" ] || exit 0
+[ -x /usr/bin/swaybg ] || exit 0
+
+/usr/bin/swaybg -c '#000000' -m fit -i "$SPLASH_IMAGE" &
+swaybg_pid=$!
+printf '%s\n' "$swaybg_pid" > "$RUNTIME_DIR/wayland-background.pid"
+
+# Labwc has already initialized the output when its autostart runs. Give
+# swaybg one frame to paint before allowing Plymouth to release its retained
+# framebuffer, preventing a console or black-frame gap during the handoff.
+/usr/bin/sleep 0.15
+if /bin/kill -0 "$swaybg_pid" 2>/dev/null; then
+  : > "$RUNTIME_DIR/wayland-background-ready"
+fi
+
+wait "$swaybg_pid" || true

@@ -1,0 +1,164 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+timeout_seconds="${ARTEMIS_JACK_HEALTH_TIMEOUT_SECONDS:-10}"
+case "$timeout_seconds" in
+  ''|*[!0-9]*|0) timeout_seconds=10 ;;
+esac
+
+export JACK_NO_START_SERVER=1
+
+for tool in jack_lsp jack_samplerate jack_bufsize; do
+  command -v "$tool" >/dev/null 2>&1 || {
+    printf '[artemis-jack] health check requires %s\n' "$tool" >&2
+    exit 1
+  }
+done
+
+deadline=$((SECONDS + timeout_seconds))
+until jack_lsp >/dev/null 2>&1; do
+  if [ "$SECONDS" -ge "$deadline" ]; then
+    printf '[artemis-jack] server did not become ready within %ss\n' "$timeout_seconds" >&2
+    exit 1
+  fi
+  sleep 0.1
+done
+
+last_integer() {
+  awk '{ for (i = 1; i <= NF; i++) if ($i ~ /^[0-9]+$/) value = $i } END { print value }'
+}
+
+pid="${1:-}"
+cmdline_file="${ARTEMIS_JACK_CMDLINE_FILE:-}"
+if [ -z "$cmdline_file" ]; then
+  case "$pid" in
+    ''|*[!0-9]*)
+      pid="$(pgrep -u "$(id -u)" -x jackd 2>/dev/null | head -n 1 || true)"
+      ;;
+  esac
+  [ -n "$pid" ] || {
+    printf '[artemis-jack] could not identify the managed jackd process\n' >&2
+    exit 1
+  }
+  cmdline_file="/proc/$pid/cmdline"
+fi
+[ -r "$cmdline_file" ] || {
+  printf '[artemis-jack] cannot read jackd command line: %s\n' "$cmdline_file" >&2
+  exit 1
+}
+
+mapfile -d '' -t command_args < "$cmdline_file"
+argument_after() {
+  local option="$1"
+  local index
+  for ((index = 0; index + 1 < ${#command_args[@]}; index++)); do
+    if [ "${command_args[$index]}" = "$option" ]; then
+      printf '%s\n' "${command_args[$((index + 1))]}"
+      return 0
+    fi
+  done
+  return 1
+}
+
+actual_rate="$(jack_samplerate 2>&1 | last_integer)"
+actual_frames="$(jack_bufsize 2>&1 | last_integer)"
+actual_periods="$(argument_after -n || true)"
+actual_priority="$(argument_after -P || true)"
+expected_rate="${JACK_SAMPLE_RATE:-48000}"
+expected_frames="${JACK_FRAMES_PER_PERIOD:-32}"
+expected_periods="${JACK_PERIODS:-2}"
+expected_priority="${JACK_REALTIME_PRIORITY:-80}"
+expected_playback="${JACK_PLAYBACK_DEVICE:-}"
+expected_capture="${JACK_CAPTURE_DEVICE:-}"
+[ -n "$expected_playback" ] && [ -n "$expected_capture" ] || {
+  printf '[artemis-jack] generated playback/capture device profile is missing\n' >&2
+  exit 1
+}
+[ -z "${JACK_DEVICE:-}" ] || {
+  printf '[artemis-jack] unmanaged JACK_DEVICE override is present\n' >&2
+  exit 1
+}
+
+driver_index=-1
+for ((index = 0; index + 1 < ${#command_args[@]}; index++)); do
+  if [ "${command_args[$index]}" = "-d" ] && [ "${command_args[$((index + 1))]}" = "alsa" ]; then
+    driver_index=$index
+    break
+  fi
+done
+[ "$driver_index" -ge 0 ] || {
+  printf '[artemis-jack] managed jackd is not using the ALSA driver\n' >&2
+  exit 1
+}
+
+actual_device=""
+actual_playback=""
+actual_capture=""
+for ((index = driver_index + 2; index + 1 < ${#command_args[@]}; index++)); do
+  case "${command_args[$index]}" in
+    -d) actual_device="${command_args[$((index + 1))]}" ;;
+    -P) actual_playback="${command_args[$((index + 1))]}" ;;
+    -C) actual_capture="${command_args[$((index + 1))]}" ;;
+  esac
+done
+
+if [ "$expected_playback" = "$expected_capture" ]; then
+  expected_device_summary="duplex:$expected_playback"
+  actual_device_summary="duplex:${actual_device:-missing}"
+  device_matches=0
+  if [ "$actual_device" = "$expected_playback" ] &&
+     [ -z "$actual_playback" ] && [ -z "$actual_capture" ]; then
+    device_matches=1
+  fi
+else
+  expected_device_summary="playback:$expected_playback,capture:$expected_capture"
+  actual_device_summary="playback:${actual_playback:-missing},capture:${actual_capture:-missing}"
+  device_matches=0
+  if [ -z "$actual_device" ] &&
+     [ "$actual_playback" = "$expected_playback" ] &&
+     [ "$actual_capture" = "$expected_capture" ]; then
+    device_matches=1
+  fi
+fi
+
+vm_lck_kb="unknown"
+if [ -n "$pid" ] && [ -r "/proc/$pid/status" ]; then
+  vm_lck_kb="$(awk '/^VmLck:/ { print $2 }' "/proc/$pid/status" 2>/dev/null || true)"
+  vm_lck_kb="${vm_lck_kb:-unknown}"
+fi
+printf '[artemis-jack] profile rate=%s/%s frames=%s/%s periods=%s priority=%s device=%s/%s memlock_limit=%sKB vm_lck=%sKB\n' \
+  "${actual_rate:-unknown}" "$expected_rate" \
+  "${actual_frames:-unknown}" "$expected_frames" \
+  "${actual_periods:-unknown}/${expected_periods}" \
+  "${actual_priority:-unknown}/${expected_priority}" \
+  "$actual_device_summary" "$expected_device_summary" "$(ulimit -l)" "$vm_lck_kb"
+
+if [ "$actual_rate" != "$expected_rate" ] || \
+   [ "$actual_frames" != "$expected_frames" ] || \
+   [ "$actual_periods" != "$expected_periods" ] || \
+   [ "$actual_priority" != "$expected_priority" ] || \
+   [ "$device_matches" != "1" ]; then
+  printf '[artemis-jack] runtime profile drift detected\n' >&2
+  exit 1
+fi
+
+if [ -n "$pid" ]; then
+  command -v ps >/dev/null 2>&1 || {
+    printf '[artemis-jack] scheduler audit requires ps\n' >&2
+    exit 1
+  }
+  allowed="$(awk '/^Cpus_allowed_list:/ { print $2 }' "/proc/$pid/status" 2>/dev/null || true)"
+  printf '[artemis-jack] process pid=%s affinity=%s\n' "$pid" "${allowed:-unknown}"
+  thread_status="$(ps -L -p "$pid" -o pid=,lwp=,cls=,rtprio=,pri=,psr=,comm= 2>/dev/null)" || {
+    printf '[artemis-jack] could not inspect JACK thread schedulers\n' >&2
+    exit 1
+  }
+  printf '%s\n' "$thread_status"
+  if ! awk -v expected="$expected_priority" '
+    ($3 == "FF" || $3 == "FIFO") && $4 == expected { found = 1 }
+    END { exit(found ? 0 : 1) }
+  ' <<< "$thread_status"; then
+    printf '[artemis-jack] no JACK FIFO thread is running at priority %s\n' "$expected_priority" >&2
+    exit 1
+  fi
+fi

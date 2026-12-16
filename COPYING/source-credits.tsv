@@ -1,0 +1,1213 @@
+repository path	header attribution or Faust declaration	number of files	example path within repository
+.	(C) 2023-2025 Cirrus Logic, Inc. and	1	src/kernel/cs4282p/vendor/cs530x/cs530x.h
+.	(C) 2024-2025 Cirrus Logic, Inc. and	2	src/kernel/cs4282p/vendor/cs530x/cs530x-i2c.c
+src/cpp-httplib	(c) 2012-22 SAURAV MOHAPATRA <mohaps@gmail.com>	1	benchmark/crow/crow_all.h
+src/cpp-httplib	(c) 2014-2017, ipkn	1	benchmark/crow/crow_all.h
+src/cpp-httplib	(c) 2026 Yuji Hirose. All rights reserved.	12	docker/main.cc
+src/cpp-httplib	2005, Google Inc.	12	test/gtest/include/gtest/gtest-assertion-result.h
+src/cpp-httplib	2006, Google Inc.	3	test/gtest/include/gtest/gtest_pred_impl.h
+src/cpp-httplib	2007, Google Inc.	5	test/gtest/include/gtest/gtest-matchers.h
+src/cpp-httplib	2008 Google Inc.	4	test/gtest/include/gtest/gtest-typed-test.h
+src/cpp-httplib	2008, Google Inc.	7	test/gtest/include/gtest/gtest-param-test.h
+src/cpp-httplib	2015, Google Inc.	4	test/gtest/include/gtest/internal/custom/gtest-port.h
+src/cpp-httplib	2017 Google Inc. All Rights Reserved.	1	test/fuzzing/standalone_fuzz_target_runner.cpp
+src/groovebox/third_party/surge-xt	(C) 2007-2011 LuaDist.	1	libs/LuaJitLib/CMakeLists.txt
+src/groovebox/third_party/surge-xt	(C) 2019 Stefano D'Angelo	1	src/common/dsp/effects/chowdsp/shared/omega.h
+src/groovebox/third_party/surge-xt	(c) 1995-1996 Guy Eric Schalnat, Group 42, Inc.	2	libs/libpng/win/include/libpng16/png.h
+src/groovebox/third_party/surge-xt	(c) 1996-1997 Andreas Dilger, are derived from libpng-0.88,	2	libs/libpng/win/include/libpng16/png.h
+src/groovebox/third_party/surge-xt	(c) 1998-2000 Glenn Randers-Pehrson, are derived from	2	libs/libpng/win/include/libpng16/png.h
+src/groovebox/third_party/surge-xt	(c) 1998-2002,2004,2006-2016 Glenn Randers-Pehrson	2	libs/libpng/win/include/libpng16/pngconf.h
+src/groovebox/third_party/surge-xt	(c) 1998-2002,2004,2006-2017 Glenn Randers-Pehrson	2	libs/libpng/win/include/libpng16/png.h
+src/groovebox/third_party/surge-xt	(c) 1998-2017 Glenn Randers-Pehrson	2	libs/libpng/win/include/libpng16/pnglibconf.h
+src/groovebox/third_party/surge-xt	(c) 2000-2002, 2004, 2006-2017 Glenn Randers-Pehrson, are	2	libs/libpng/win/include/libpng16/png.h
+src/groovebox/third_party/surge-xt	(c) 2011 __MyCompanyName__, All rights reserved	70	libs/airwindows/src/ADClip7.h
+src/groovebox/third_party/surge-xt	(c) 2016 airwindows, All rights reserved	134	libs/airwindows/src/ADClip7.cpp
+src/groovebox/third_party/surge-xt	(c) 2020 - Raw Material Software Limited	1	src/common/dsp/effects/chowdsp/shared/SmoothedValue.h
+src/groovebox/third_party/surge-xt	2004-2020 by various individuals as described by the Git transaction log	1	src/surge-xt/osc/OpenSoundControl.h
+src/groovebox/third_party/surge-xt	2004-2021 by various individuals as described by the Git transaction log	2	src/surge-xt/gui/widgets/EffectChooser.cpp
+src/groovebox/third_party/surge-xt	2018-2024, various authors, as described in the GitHub	353	scripts/code_utils/fix_file_comments.pl
+src/groovebox/third_party/surge-xt	Catch2 Authors	4	libs/catch2_v3/catch2/catch_amalgamated.cpp
+src/groovebox/third_party/surge-xt/libs/JUCE	(C) 1991-1994, Thomas G. Lane.	1	modules/juce_graphics/image_formats/jpglib/jinclude.h
+src/groovebox/third_party/surge-xt/libs/JUCE	(C) 1991-1996, Thomas G. Lane.	7	modules/juce_graphics/image_formats/jpglib/jccolor.c
+src/groovebox/third_party/surge-xt/libs/JUCE	(C) 1991-1997, Thomas G. Lane.	12	modules/juce_graphics/image_formats/jpglib/jchuff.c
+src/groovebox/third_party/surge-xt/libs/JUCE	(C) 1991-1998, Thomas G. Lane.	7	modules/juce_graphics/image_formats/jpglib/jcmarker.c
+src/groovebox/third_party/surge-xt/libs/JUCE	(C) 1992-1996, Thomas G. Lane.	1	modules/juce_graphics/image_formats/jpglib/jmemnobs.c
+src/groovebox/third_party/surge-xt/libs/JUCE	(C) 1992-1997, Thomas G. Lane.	1	modules/juce_graphics/image_formats/jpglib/jmemsys.h
+src/groovebox/third_party/surge-xt/libs/JUCE	(C) 1994-1996, Thomas G. Lane.	13	modules/juce_graphics/image_formats/jpglib/jcapistd.c
+src/groovebox/third_party/surge-xt/libs/JUCE	(C) 1994-1997, Thomas G. Lane.	5	modules/juce_graphics/image_formats/jpglib/cderror.h
+src/groovebox/third_party/surge-xt/libs/JUCE	(C) 1994-1998, Thomas G. Lane.	5	modules/juce_graphics/image_formats/jpglib/jcapimin.c
+src/groovebox/third_party/surge-xt/libs/JUCE	(C) 1995-1997, Thomas G. Lane.	3	modules/juce_graphics/image_formats/jpglib/jcphuff.c
+src/groovebox/third_party/surge-xt/libs/JUCE	(C) 1995-1998, Thomas G. Lane.	1	modules/juce_graphics/image_formats/jpglib/jctrans.c
+src/groovebox/third_party/surge-xt/libs/JUCE	(C) 1995-2003 Jean-loup Gailly.	2	modules/juce_core/zip/zlib/compress.c
+src/groovebox/third_party/surge-xt/libs/JUCE	(C) 1995-2003 Mark Adler	1	modules/juce_core/zip/zlib/inffast.h
+src/groovebox/third_party/surge-xt/libs/JUCE	(C) 1995-2004 Jean-loup Gailly	1	modules/juce_core/zip/zlib/deflate.h
+src/groovebox/third_party/surge-xt/libs/JUCE	(C) 1995-2004 Mark Adler	3	modules/juce_core/zip/zlib/adler32.c
+src/groovebox/third_party/surge-xt/libs/JUCE	(C) 1995-2005 Jean-loup Gailly	1	modules/juce_core/zip/zlib/trees.c
+src/groovebox/third_party/surge-xt/libs/JUCE	(C) 1995-2005 Jean-loup Gailly and Mark Adler	1	modules/juce_core/zip/zlib/zlib.h
+src/groovebox/third_party/surge-xt/libs/JUCE	(C) 1995-2005 Jean-loup Gailly.	5	modules/juce_core/zip/zlib/deflate.c
+src/groovebox/third_party/surge-xt/libs/JUCE	(C) 1995-2005 Mark Adler	5	modules/juce_core/zip/zlib/crc32.c
+src/groovebox/third_party/surge-xt/libs/JUCE	(C) 1997, Thomas G. Lane.	2	modules/juce_graphics/image_formats/jpglib/transupp.c
+src/groovebox/third_party/surge-xt/libs/JUCE	(C) 1999-2007 Brian Paul All Rights Reserved.	1	modules/juce_opengl/opengl/juce_gl.h
+src/groovebox/third_party/surge-xt/libs/JUCE	(C) 2000-2009 Josh Coalson	25	modules/juce_audio_formats/codecs/flac/all.h
+src/groovebox/third_party/surge-xt/libs/JUCE	(C) 2001-2009 Josh Coalson	9	modules/juce_audio_formats/codecs/flac/assert.h
+src/groovebox/third_party/surge-xt/libs/JUCE	(C) 2002, Lev Povalahev	1	modules/juce_opengl/opengl/juce_gl.h
+src/groovebox/third_party/surge-xt/libs/JUCE	(C) 2002-2007, Marcelo E. Magallon <mmagallo[]debian org>	1	modules/juce_opengl/opengl/juce_gl.h
+src/groovebox/third_party/surge-xt/libs/JUCE	(C) 2002-2007, Milan Ikits <milan ikits[]ieee org>	1	modules/juce_opengl/opengl/juce_gl.h
+src/groovebox/third_party/surge-xt/libs/JUCE	(C) 2004-2009 Josh Coalson	3	modules/juce_audio_formats/codecs/flac/callback.h
+src/groovebox/third_party/surge-xt/libs/JUCE	(C) 2006-2009 Josh Coalson	2	modules/juce_audio_formats/codecs/flac/libFLAC/include/private/window.h
+src/groovebox/third_party/surge-xt/libs/JUCE	(C) 2007-2009 Josh Coalson	1	modules/juce_audio_formats/codecs/flac/alloc.h
+src/groovebox/third_party/surge-xt/libs/JUCE	(C) 2011-2023 Xiph.Org Foundation	40	modules/juce_audio_formats/codecs/flac/all.h
+src/groovebox/third_party/surge-xt/libs/JUCE	(C) 2012-2023 Xiph.Org Foundation	2	modules/juce_audio_formats/codecs/flac/compat.h
+src/groovebox/third_party/surge-xt/libs/JUCE	(C) 2013-2023 Xiph.Org Foundation	1	modules/juce_audio_formats/codecs/flac/private.h
+src/groovebox/third_party/surge-xt/libs/JUCE	(C) 2015 The Android Open Source Project	1	modules/juce_audio_devices/native/oboe/src/common/OboeDebug.h
+src/groovebox/third_party/surge-xt/libs/JUCE	(C) 2016 The Android Open Source Project	6	modules/juce_audio_devices/native/oboe/include/oboe/AudioStreamCallback.h
+src/groovebox/third_party/surge-xt/libs/JUCE	(C) 2017 The Android Open Source Project	6	modules/juce_audio_devices/native/oboe/src/common/FixedBlockAdapter.cpp
+src/groovebox/third_party/surge-xt/libs/JUCE	(C) 2018 The Android Open Source Project	2	modules/juce_audio_devices/native/oboe/include/oboe/ResultWithValue.h
+src/groovebox/third_party/surge-xt/libs/JUCE	(C) 2019 The Android Open Source Project	2	modules/juce_audio_devices/native/oboe/src/common/DataConversionFlowGraph.cpp
+src/groovebox/third_party/surge-xt/libs/JUCE	(C) 2022 The Android Open Source Project	1	modules/juce_audio_devices/native/oboe/src/common/OboeExtensions.cpp
+src/groovebox/third_party/surge-xt/libs/JUCE	(c) 1995-1996 Guy Eric Schalnat, Group 42, Inc.	20	modules/juce_graphics/image_formats/pnglib/png.c
+src/groovebox/third_party/surge-xt/libs/JUCE	(c) 1995-2019 The PNG Reference Library Authors.	1	modules/juce_graphics/image_formats/pnglib/png.h
+src/groovebox/third_party/surge-xt/libs/JUCE	(c) 1996-1997 Andreas Dilger	20	modules/juce_graphics/image_formats/pnglib/png.c
+src/groovebox/third_party/surge-xt/libs/JUCE	(c) 1996-1997 Andreas Dilger, are derived from libpng-0.88,	1	modules/juce_graphics/image_formats/pnglib/png.h
+src/groovebox/third_party/surge-xt/libs/JUCE	(c) 1996-1997 Andreas Dilger.	1	modules/juce_graphics/image_formats/pnglib/png.h
+src/groovebox/third_party/surge-xt/libs/JUCE	(c) 1998-2000 Glenn Randers-Pehrson, are derived from	1	modules/juce_graphics/image_formats/pnglib/png.h
+src/groovebox/third_party/surge-xt/libs/JUCE	(c) 1998-2002,2004,2006-2013 Glenn Randers-Pehrson	1	modules/juce_graphics/image_formats/pnglib/pngdebug.h
+src/groovebox/third_party/surge-xt/libs/JUCE	(c) 1998-2002,2004,2006-2013,2018 Glenn Randers-Pehrson	1	modules/juce_graphics/image_formats/pnglib/pnginfo.h
+src/groovebox/third_party/surge-xt/libs/JUCE	(c) 1998-2002,2004,2006-2014,2016 Glenn Randers-Pehrson	1	modules/juce_graphics/image_formats/pnglib/pngmem.c
+src/groovebox/third_party/surge-xt/libs/JUCE	(c) 1998-2002,2004,2006-2014,2016,2018 Glenn Randers-Pehrson	1	modules/juce_graphics/image_formats/pnglib/pngwio.c
+src/groovebox/third_party/surge-xt/libs/JUCE	(c) 1998-2002,2004,2006-2016,2018 Glenn Randers-Pehrson	3	modules/juce_graphics/image_formats/pnglib/pngconf.h
+src/groovebox/third_party/surge-xt/libs/JUCE	(c) 1998-2002,2004,2006-2017 Glenn Randers-Pehrson	1	modules/juce_graphics/image_formats/pnglib/pngerror.c
+src/groovebox/third_party/surge-xt/libs/JUCE	(c) 1998-2002,2004,2006-2018 Glenn Randers-Pehrson	11	modules/juce_graphics/image_formats/pnglib/png.c
+src/groovebox/third_party/surge-xt/libs/JUCE	(c) 1998-2013 Glenn Randers-Pehrson	1	modules/juce_graphics/image_formats/pnglib/pngrtran.c
+src/groovebox/third_party/surge-xt/libs/JUCE	(c) 1998-2018 Glenn Randers-Pehrson	1	modules/juce_graphics/image_formats/pnglib/pngset.c
+src/groovebox/third_party/surge-xt/libs/JUCE	(c) 2000-2002, 2004, 2006-2018 Glenn Randers-Pehrson, are	1	modules/juce_graphics/image_formats/pnglib/png.h
+src/groovebox/third_party/surge-xt/libs/JUCE	(c) 2000-2002, 2004, 2006-2018 Glenn Randers-Pehrson.	1	modules/juce_graphics/image_formats/pnglib/png.h
+src/groovebox/third_party/surge-xt/libs/JUCE	(c) 2006-2007 Erin Catto http://www.box2d.org	8	modules/juce_box2d/box2d/Dynamics/Joints/b2DistanceJoint.h
+src/groovebox/third_party/surge-xt/libs/JUCE	(c) 2006-2009 Erin Catto http://www.box2d.org	120	examples/Assets/Box2DTests/ApplyForce.h
+src/groovebox/third_party/surge-xt/libs/JUCE	(c) 2006-2010 Erin Catto http://www.box2d.org	23	examples/Assets/Box2DTests/CharacterCollision.h
+src/groovebox/third_party/surge-xt/libs/JUCE	(c) 2006-2011 Erin Catto http://www.box2d.org	24	examples/Assets/Box2DTests/Cantilever.h
+src/groovebox/third_party/surge-xt/libs/JUCE	(c) 2007 Erin Catto http://www.box2d.org	1	modules/juce_box2d/box2d/Dynamics/Joints/b2PulleyJoint.cpp
+src/groovebox/third_party/surge-xt/libs/JUCE	(c) 2007 The Khronos Group Inc.	1	modules/juce_opengl/opengl/juce_gl.h
+src/groovebox/third_party/surge-xt/libs/JUCE	(c) 2007-2009 Erin Catto http://www.box2d.org	12	examples/Assets/Box2DTests/Gears.h
+src/groovebox/third_party/surge-xt/libs/JUCE	(c) 2007-2011 Erin Catto http://www.box2d.org	2	modules/juce_box2d/box2d/Dynamics/Joints/b2GearJoint.cpp
+src/groovebox/third_party/surge-xt/libs/JUCE	(c) 2008-2009 Erin Catto http://www.box2d.org	12	examples/Assets/Box2DTests/Breakable.h
+src/groovebox/third_party/surge-xt/libs/JUCE	(c) 2008-2018 The Khronos Group Inc.	1	modules/juce_opengl/opengl/juce_khrplatform.h
+src/groovebox/third_party/surge-xt/libs/JUCE	(c) 2009 Erin Catto http://www.box2d.org	8	examples/Assets/Box2DTests/Confined.h
+src/groovebox/third_party/surge-xt/libs/JUCE	(c) 2010 Erin Catto http://www.box2d.org	1	modules/juce_box2d/box2d/Common/b2GrowableStack.h
+src/groovebox/third_party/surge-xt/libs/JUCE	(c) 2011 Erin Catto http://box2d.org	8	examples/Assets/Box2DTests/Rope.h
+src/groovebox/third_party/surge-xt/libs/JUCE	(c) 2011 Erin Catto http://www.box2d.org	7	examples/Assets/Box2DTests/DumpShell.h
+src/groovebox/third_party/surge-xt/libs/JUCE	(c) 2018 Cosmin Truta	13	modules/juce_graphics/image_formats/pnglib/pngdebug.h
+src/groovebox/third_party/surge-xt/libs/JUCE	(c) 2018-2019 Cosmin Truta	7	modules/juce_graphics/image_formats/pnglib/png.c
+src/groovebox/third_party/surge-xt/libs/JUCE	(c) 2018-2019 Cosmin Truta.	1	modules/juce_graphics/image_formats/pnglib/png.h
+src/groovebox/third_party/surge-xt/libs/JUCE	(c) 2020 - Raw Material Software Limited	1	modules/juce_audio_processors/format_types/LV2_SDK/generate_lv2_bundle_sources.py
+src/groovebox/third_party/surge-xt/libs/JUCE	(c) 2020 - Raw Material Software Limited.	2	extras/Projucer/Source/BinaryData/Templates/jucer_ComponentTemplate.cpp
+src/groovebox/third_party/surge-xt/libs/JUCE	(c) 2022 - Raw Material Software Limited	1848	CMakeLists.txt
+src/groovebox/third_party/surge-xt/libs/JUCE	1992, 1993, 1994 by Jutta Degener and Carsten Bormann,	1	modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/lpc.c
+src/groovebox/third_party/surge-xt/libs/JUCE	2006-2007 Lars Luthman <lars.luthman@gmail.com>	1	modules/juce_audio_processors/format_types/LV2_SDK/lv2/lv2/event/event.h
+src/groovebox/third_party/surge-xt/libs/JUCE	2006-2011 Lars Luthman <lars.luthman@gmail.com>	1	modules/juce_audio_processors/format_types/LV2_SDK/lv2/lv2/ui/ui.h
+src/groovebox/third_party/surge-xt/libs/JUCE	2007-2012 Steve Harris, David Robillard.	1	modules/juce_audio_processors/format_types/LV2_SDK/lv2/lv2/core/lv2.h
+src/groovebox/third_party/surge-xt/libs/JUCE	2007-2016 David Robillard <d@drobilla.net>	2	modules/juce_audio_processors/format_types/LV2_SDK/lv2/lv2/buf-size/buf-size.h
+src/groovebox/third_party/surge-xt/libs/JUCE	2007-2017 David Robillard <d@drobilla.net>	1	modules/juce_audio_processors/format_types/LV2_SDK/lilv/lilv/lilvmm.hpp
+src/groovebox/third_party/surge-xt/libs/JUCE	2007-2019 David Robillard <d@drobilla.net>	13	modules/juce_audio_processors/format_types/LV2_SDK/lilv/lilv/lilv.h
+src/groovebox/third_party/surge-xt/libs/JUCE	2007-2020 David Robillard <d@drobilla.net>	1	modules/juce_audio_processors/format_types/LV2_SDK/lilv/src/filesystem.h
+src/groovebox/third_party/surge-xt/libs/JUCE	2007-2021 David Robillard <d@drobilla.net>	1	modules/juce_audio_processors/format_types/LV2_SDK/lilv/src/filesystem.c
+src/groovebox/third_party/surge-xt/libs/JUCE	2008-2011 Stefano D'Angelo <zanga.mail@gmail.com>	1	modules/juce_audio_processors/format_types/LV2_SDK/lv2/lv2/dynmanifest/dynmanifest.h
+src/groovebox/third_party/surge-xt/libs/JUCE	2008-2015 David Robillard <d@drobilla.net>	2	modules/juce_audio_processors/format_types/LV2_SDK/lv2/lv2/atom/util.h
+src/groovebox/third_party/surge-xt/libs/JUCE	2008-2016 David Robillard <d@drobilla.net>	7	modules/juce_audio_processors/format_types/LV2_SDK/lv2/lv2/atom/atom.h
+src/groovebox/third_party/surge-xt/libs/JUCE	2008-2019 David Robillard <d@drobilla.net>	1	modules/juce_audio_processors/format_types/LV2_SDK/lilv/src/collections.c
+src/groovebox/third_party/surge-xt/libs/JUCE	2009-2016 David Robillard <d@drobilla.net>	1	modules/juce_audio_processors/format_types/LV2_SDK/lv2/lv2/ui/ui.h
+src/groovebox/third_party/surge-xt/libs/JUCE	2010 Leonard Ritter <paniq@paniq.org>	1	modules/juce_audio_processors/format_types/LV2_SDK/lv2/lv2/state/state.h
+src/groovebox/third_party/surge-xt/libs/JUCE	2010-2016 David Robillard <d@drobilla.net>	1	modules/juce_audio_processors/format_types/LV2_SDK/lv2/lv2/state/state.h
+src/groovebox/third_party/surge-xt/libs/JUCE	2011 David Robillard <d@drobilla.net>	1	modules/juce_audio_processors/format_types/LV2_SDK/sord/src/sordmm_test.cpp
+src/groovebox/third_party/surge-xt/libs/JUCE	2011 Gabriel M. Beddingfield <gabrbedd@gmail.com>	1	modules/juce_audio_processors/format_types/LV2_SDK/lv2/lv2/urid/urid.h
+src/groovebox/third_party/surge-xt/libs/JUCE	2011-2013 David Robillard <d@drobilla.net>	1	modules/juce_audio_processors/format_types/LV2_SDK/sord/sord/sordmm.hpp
+src/groovebox/third_party/surge-xt/libs/JUCE	2011-2015 David Robillard <d@drobilla.net>	2	modules/juce_audio_processors/format_types/LV2_SDK/sord/src/sord_internal.h
+src/groovebox/third_party/surge-xt/libs/JUCE	2011-2016 David Robillard <d@drobilla.net>	5	modules/juce_audio_processors/format_types/LV2_SDK/lv2/lv2/time/time.h
+src/groovebox/third_party/surge-xt/libs/JUCE	2011-2020 David Robillard <d@drobilla.net>	28	modules/juce_audio_processors/format_types/LV2_SDK/lilv/src/zix/tree.c
+src/groovebox/third_party/surge-xt/libs/JUCE	2012-2015 David Robillard <d@drobilla.net>	1	modules/juce_audio_processors/format_types/LV2_SDK/lv2/lv2/atom/atom-test.c
+src/groovebox/third_party/surge-xt/libs/JUCE	2012-2016 David Robillard <d@drobilla.net>	12	modules/juce_audio_processors/format_types/LV2_SDK/lv2/lv2/log/log.h
+src/groovebox/third_party/surge-xt/libs/JUCE	2012-2018 David Robillard <d@drobilla.net>	1	modules/juce_audio_processors/format_types/LV2_SDK/lv2/lv2/atom/atom-test-utils.c
+src/groovebox/third_party/surge-xt/libs/JUCE	2012-2019 David Robillard <d@drobilla.net>	1	modules/juce_audio_processors/format_types/LV2_SDK/lilv/src/lib.c
+src/groovebox/third_party/surge-xt/libs/JUCE	2012-2020 David Robillard <d@drobilla.net>	2	modules/juce_audio_processors/format_types/LV2_SDK/sord/src/zix/digest.c
+src/groovebox/third_party/surge-xt/libs/JUCE	2012-2021 David Robillard <d@drobilla.net>	3	modules/juce_audio_processors/format_types/LV2_SDK/sord/src/sord_validate.c
+src/groovebox/third_party/surge-xt/libs/JUCE	2015 The Android Open Source Project	23	modules/juce_audio_devices/native/oboe/include/oboe/AudioStreamBase.h
+src/groovebox/third_party/surge-xt/libs/JUCE	2016 David Robillard <d@drobilla.net>	1	modules/juce_audio_processors/format_types/LV2_SDK/lv2/lv2/core/lv2_util.h
+src/groovebox/third_party/surge-xt/libs/JUCE	2016 The Android Open Source Project	11	modules/juce_audio_devices/native/oboe/include/oboe/AudioStream.h
+src/groovebox/third_party/surge-xt/libs/JUCE	2016-2020 David Robillard <d@drobilla.net>	2	modules/juce_audio_processors/format_types/LV2_SDK/lilv/src/zix/common.h
+src/groovebox/third_party/surge-xt/libs/JUCE	2017 The Android Open Source Project	13	modules/juce_audio_devices/native/oboe/include/oboe/LatencyTuner.h
+src/groovebox/third_party/surge-xt/libs/JUCE	2018 David Robillard <d@drobilla.net>	1	modules/juce_audio_processors/format_types/LV2_SDK/lv2/lv2/core/attributes.h
+src/groovebox/third_party/surge-xt/libs/JUCE	2018 The Android Open Source Project	18	modules/juce_audio_devices/native/oboe/include/oboe/StabilizedCallback.h
+src/groovebox/third_party/surge-xt/libs/JUCE	2019 David Robillard <d@drobilla.net>	1	modules/juce_audio_processors/format_types/LV2_SDK/lv2/lv2/atom/forge-overflow-test.c
+src/groovebox/third_party/surge-xt/libs/JUCE	2019 The Android Open Source Project	36	modules/juce_audio_devices/native/oboe/src/aaudio/AAudioExtensions.h
+src/groovebox/third_party/surge-xt/libs/JUCE	2019-2020 David Robillard <d@drobilla.net>	1	modules/juce_audio_processors/format_types/LV2_SDK/serd/src/attributes.h
+src/groovebox/third_party/surge-xt/libs/JUCE	2020 The Android Open Source Project	4	modules/juce_audio_devices/native/oboe/src/flowgraph/FlowgraphUtilities.h
+src/groovebox/third_party/surge-xt/libs/JUCE	2021 David Robillard <d@drobilla.net>	2	modules/juce_audio_processors/format_types/LV2_SDK/serd/src/serd_config.h
+src/groovebox/third_party/surge-xt/libs/JUCE	2021 The Android Open Source Project	6	modules/juce_audio_devices/native/oboe/src/common/AdpfWrapper.cpp
+src/groovebox/third_party/surge-xt/libs/JUCE	2022 The Android Open Source Project	4	modules/juce_audio_devices/native/oboe/include/oboe/OboeExtensions.h
+src/groovebox/third_party/surge-xt/libs/JUCE	2022, Steinberg Media Technologies GmbH, All Rights Reserved	1	modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/vst/ivsttestplugprovider.h
+src/groovebox/third_party/surge-xt/libs/JUCE	2023 The Android Open Source Project	1	modules/juce_audio_devices/native/oboe/include/oboe/FullDuplexStream.h
+src/groovebox/third_party/surge-xt/libs/JUCE	2023, Steinberg Media Technologies GmbH, All Rights Reserved	56	modules/juce_audio_processors/format_types/VST3_SDK/base/source/baseiids.cpp
+src/groovebox/third_party/surge-xt/libs/JUCE	Label.setBounds (getLocalBounds().removeFromBottom (50));	1	extras/Projucer/Source/Application/Windows/jucer_AboutWindowComponent.h
+src/groovebox/third_party/surge-xt/libs/JUCE	Label.setJustificationType (Justification::centred);	1	extras/Projucer/Source/Application/Windows/jucer_AboutWindowComponent.h
+src/groovebox/third_party/surge-xt/libs/JUCE	© 2000-2021 Apple Inc. All rights reserved.	27	modules/juce_audio_plugin_client/AU/AudioUnitSDK/AUBase.cpp
+src/groovebox/third_party/surge-xt/libs/LuaJitLib/LuaJIT	(C) 1994-2008 Lua.org, PUC-Rio. All rights reserved.	1	src/lua.h
+src/groovebox/third_party/surge-xt/libs/LuaJitLib/LuaJIT	(C) 1994-2012 Lua.org, PUC-Rio. All rights reserved.	1	src/host/minilua.c
+src/groovebox/third_party/surge-xt/libs/LuaJitLib/LuaJIT	(C) 2004-2021 Mike Pall.	2	doc/bluequad-print.css
+src/groovebox/third_party/surge-xt/libs/LuaJitLib/LuaJIT	(C) 2005-2021 Mike Pall. All rights reserved.	35	dynasm/dasm_arm.h
+src/groovebox/third_party/surge-xt/libs/PEGTL	(c) 2014-2020 Dr. Colin Hirsch and Daniel Frey	165	Makefile
+src/groovebox/third_party/surge-xt/libs/PEGTL	(c) 2015-2020 Dr. Colin Hirsch and Daniel Frey	15	include/tao/pegtl/contrib/alphabet.hpp
+src/groovebox/third_party/surge-xt/libs/PEGTL	(c) 2016-2020 Dr. Colin Hirsch and Daniel Frey	24	include/tao/pegtl/buffer_input.hpp
+src/groovebox/third_party/surge-xt/libs/PEGTL	(c) 2017-2020 Dr. Colin Hirsch and Daniel Frey	49	include/tao/pegtl/argv_input.hpp
+src/groovebox/third_party/surge-xt/libs/PEGTL	(c) 2018-2020 Dr. Colin Hirsch and Daniel Frey	32	include/tao/pegtl/contrib/icu/internal.hpp
+src/groovebox/third_party/surge-xt/libs/PEGTL	(c) 2019-2020 Dr. Colin Hirsch and Daniel Frey	31	include/tao/pegtl/change_action.hpp
+src/groovebox/third_party/surge-xt/libs/PEGTL	(c) 2020 Dr. Colin Hirsch and Daniel Frey	2	include/tao/pegtl/contrib/remove_last_states.hpp
+src/groovebox/third_party/surge-xt/libs/clap-juce-extensions/clap-libs/clap	(c) 2014...2022 Alexandre BIQUE <bique.alexandre@gmail.com>	1	include/clap/clap.h
+src/groovebox/third_party/surge-xt/libs/clap-juce-extensions/clap-libs/clap-helpers	Copyright (c) 2019-2023 Lars Melchior and contributors	1	cmake/external/CPM.cmake
+src/groovebox/third_party/surge-xt/libs/eurorack/eurorack	(C) 1986 Gary S. Brown. You may use this program, or	1	stmlib/utils/crc32.h
+src/groovebox/third_party/surge-xt/libs/eurorack/eurorack	2011 Emilie Gillet.	1	stmlib/ui/event_queue.h
+src/groovebox/third_party/surge-xt/libs/eurorack/eurorack	2012 Emilie Gillet.	20	stmlib/algorithms/note_stack.h
+src/groovebox/third_party/surge-xt/libs/eurorack/eurorack	2013 Emilie Gillet.	2	stmlib/algorithms/pattern_predictor.h
+src/groovebox/third_party/surge-xt/libs/eurorack/eurorack	2014 Emilie Gillet.	72	clouds/bootloader/bootloader.cc
+src/groovebox/third_party/surge-xt/libs/eurorack/eurorack	2014 Julius Kammerl.	1	supercell/dsp/pvoc/spectral_clouds_transformation.h
+src/groovebox/third_party/surge-xt/libs/eurorack/eurorack	2014 Olivier Gillet.	61	supercell/bootloader/bootloader.cc
+src/groovebox/third_party/surge-xt/libs/eurorack/eurorack	2015 Emilie Gillet.	6	plaits/pot_controller.h
+src/groovebox/third_party/surge-xt/libs/eurorack/eurorack	2015 Matthias Puech.	1	supercell/dsp/random_oscillator.h
+src/groovebox/third_party/surge-xt/libs/eurorack/eurorack	2016 Emilie Gillet.	106	plaits/bootloader/bootloader.cc
+src/groovebox/third_party/surge-xt/libs/eurorack/eurorack	2017 Emilie Gillet.	2	stmlib/dsp/polyblep.h
+src/groovebox/third_party/surge-xt/libs/eurorack/eurorack	2017 Julius Kammerl.	1	supercell/dsp/kammerl_player.h
+src/groovebox/third_party/surge-xt/libs/eurorack/eurorack	2019 Emilie Gillet.	2	stmlib/dsp/hysteresis_filter.h
+src/groovebox/third_party/surge-xt/libs/eurorack/eurorack	2019 Patrick Dowling	1	supercell/dsp/pvoc/modifier.h
+src/groovebox/third_party/surge-xt/libs/fmt	(c) 2012 - 2016, Victor Zverovich	4	include/fmt/format-inl.h
+src/groovebox/third_party/surge-xt/libs/fmt	(c) 2012 - present, Victor Zverovich	40	include/fmt/args.h
+src/groovebox/third_party/surge-xt/libs/fmt	(c) 2012 - present, Victor Zverovich and fmt contributors	1	include/fmt/compile.h
+src/groovebox/third_party/surge-xt/libs/fmt	(c) 2013 Vladimir Keleshev, vladimir@keleshev.com	1	support/docopt.py
+src/groovebox/third_party/surge-xt/libs/fmt	(c) 2018 - present, Remotion (Igor Schulz)	2	include/fmt/ranges.h
+src/groovebox/third_party/surge-xt/libs/fmt	(c) 2018 - present, Victor Zverovich and fmt contributors	1	include/fmt/color.h
+src/groovebox/third_party/surge-xt/libs/fmt	(c) 2019 - present, Victor Zverovich	2	test/scan-test.cc
+src/groovebox/third_party/surge-xt/libs/fmt	(c) 2019 Paul Dreik	1	test/fuzzing/build.sh
+src/groovebox/third_party/surge-xt/libs/fmt	(c) 2019, Paul Dreik	6	test/fuzzing/CMakeLists.txt
+src/groovebox/third_party/surge-xt/libs/fmt	(c) 2021 - present, Daniela Engert	1	test/module-test.cc
+src/groovebox/third_party/surge-xt/libs/fmt	(c) 2021, Paul Dreik	1	test/fuzzing/chrono-timepoint.cc
+src/groovebox/third_party/surge-xt/libs/fmt	2005, Google Inc.	2	test/gtest/gmock-gtest-all.cc
+src/groovebox/third_party/surge-xt/libs/fmt	2006, Google Inc.	1	test/gtest/gtest/gtest.h
+src/groovebox/third_party/surge-xt/libs/fmt	2007, Google Inc.	4	test/gtest/gmock-gtest-all.cc
+src/groovebox/third_party/surge-xt/libs/fmt	2008 Google Inc.	2	test/gtest/gmock-gtest-all.cc
+src/groovebox/third_party/surge-xt/libs/fmt	2008, Google Inc.	3	test/gtest/gmock-gtest-all.cc
+src/groovebox/third_party/surge-xt/libs/fmt	2011-2015 Twitter, Inc.	1	doc/_static/bootstrap.min.js
+src/groovebox/third_party/surge-xt/libs/fmt	2013, Google Inc.	1	test/gtest/gmock/gmock.h
+src/groovebox/third_party/surge-xt/libs/fmt	2015, Google Inc.	2	test/gtest/gmock/gmock.h
+src/groovebox/third_party/surge-xt/libs/fmt	2020 Jan Tojnar	1	support/cmake/JoinPaths.cmake
+src/groovebox/third_party/surge-xt/libs/fmt	= u'2012-present, Victor Zverovich'	1	doc/conf.py
+src/groovebox/third_party/surge-xt/libs/fmt	Paul Dreik 2019	1	include/fmt/chrono.h
+src/groovebox/third_party/surge-xt/libs/libsamplerate	(C) 2004-2011 Erik de Castro Lopo <erikd@mega-nerd.com>	1	src/check_asm.sh
+src/groovebox/third_party/surge-xt/libs/libsamplerate	(c) 1999-2016, Erik de Castro Lopo <erikd@mega-nerd.com>	2	examples/audio_out.c
+src/groovebox/third_party/surge-xt/libs/libsamplerate	(c) 2002-2016, Erik de Castro Lopo <erikd@mega-nerd.com>	18	examples/varispeed-play.c
+src/groovebox/third_party/surge-xt/libs/libsamplerate	(c) 2002-2021, Erik de Castro Lopo <erikd@mega-nerd.com>	4	src/common.h
+src/groovebox/third_party/surge-xt/libs/libsamplerate	(c) 2003-2016, Erik de Castro Lopo <erikd@mega-nerd.com>	2	tests/callback_test.c
+src/groovebox/third_party/surge-xt/libs/libsamplerate	(c) 2004-2016, Erik de Castro Lopo <erikd@mega-nerd.com>	1	tests/throughput_test.c
+src/groovebox/third_party/surge-xt/libs/libsamplerate	(c) 2005-2016, Erik de Castro Lopo <erikd@mega-nerd.com>	1	examples/timewarp-file.c
+src/groovebox/third_party/surge-xt/libs/libsamplerate	(c) 2006-2016, Erik de Castro Lopo <erikd@mega-nerd.com>	1	tests/varispeed_test.c
+src/groovebox/third_party/surge-xt/libs/libsamplerate	(c) 2007-2016, Erik de Castro Lopo <erikd@mega-nerd.com>	2	src/high_qual_coeffs.h
+src/groovebox/third_party/surge-xt/libs/libsamplerate	(c) 2008 Alexandre Duret-Lutz <adl@gnu.org>	1	m4/ax_recursive_eval.m4
+src/groovebox/third_party/surge-xt/libs/libsamplerate	(c) 2008 Guido U. Draheim <guidod@gmx.de>	3	m4/ax_append_flag.m4
+src/groovebox/third_party/surge-xt/libs/libsamplerate	(c) 2008 Matteo Frigo	1	m4/ax_compiler_vendor.m4
+src/groovebox/third_party/surge-xt/libs/libsamplerate	(c) 2008 Steven G. Johnson <stevenj@alum.mit.edu>	1	m4/ax_compiler_vendor.m4
+src/groovebox/third_party/surge-xt/libs/libsamplerate	(c) 2008-2016, Erik de Castro Lopo <erikd@mega-nerd.com>	2	tests/downsample_test.c
+src/groovebox/third_party/surge-xt/libs/libsamplerate	(c) 2011 Maarten Bosmans <mkbosmans@gmail.com>	5	m4/ax_append_compile_flags.m4
+src/groovebox/third_party/surge-xt/libs/libsamplerate	(c) 2014 Bastien ROUCARIES <roucaries.bastien+autoconf@gmail.com>	1	m4/ax_compiler_version.m4
+src/groovebox/third_party/surge-xt/libs/libsamplerate	(c) 2014 Mike Frysinger <vapier@gentoo.org>	1	m4/ax_require_defined.m4
+src/groovebox/third_party/surge-xt/libs/libsamplerate	(c) 2015, Wenzel Jakob	1	cmake/FindFFTW3.cmake
+src/groovebox/third_party/surge-xt/libs/oddsound-mts/MTS-ESP	(C) 2021 by ODDSound Ltd. info@oddsound.com	4	Client/libMTSClient.cpp
+src/groovebox/third_party/surge-xt/libs/pffft	(c) 2004 the University Corporation for Atmospheric	4	fftpack.c
+src/groovebox/third_party/surge-xt/libs/pffft	(c) 2006-2022, Knut Reinert & Freie Universität Berlin	1	pffft.hpp
+src/groovebox/third_party/surge-xt/libs/pffft	(c) 2013 Julien Pommier ( pommier@modartt.com )	2	pffft.c
+src/groovebox/third_party/surge-xt/libs/pffft	(c) 2013 Julien Pommier.	1	test_pffft.c
+src/groovebox/third_party/surge-xt/libs/pffft	(c) 2016-2022, Knut Reinert & MPI für molekulare Genetik	1	pffft.hpp
+src/groovebox/third_party/surge-xt/libs/pffft	(c) 2021 Two Blue Cubes Ltd. All rights reserved.	1	src-test/catch2.hpp
+src/groovebox/third_party/surge-xt/libs/pffft	2017 Two Blue Cubes Ltd. All rights reserved.	1	src-test/catch2.hpp
+src/groovebox/third_party/surge-xt/libs/pffft	Catch2 Authors	1	src-test/catch2.hpp
+src/groovebox/third_party/surge-xt/libs/pybind11	(c) 2006, 2007 Montel Laurent, <montel@kde.org>	1	tools/FindEigen3.cmake
+src/groovebox/third_party/surge-xt/libs/pybind11	(c) 2008, 2009 Gael Guennebaud, <g.gael@free.fr>	1	tools/FindEigen3.cmake
+src/groovebox/third_party/surge-xt/libs/pybind11	(c) 2009 Benoit Jacob <jacob.benoit.1@gmail.com>	1	tools/FindEigen3.cmake
+src/groovebox/third_party/surge-xt/libs/pybind11	(c) 2015 Wenzel Jakob <wenzel@inf.ethz.ch>	2	CMakeLists.txt
+src/groovebox/third_party/surge-xt/libs/pybind11	(c) 2016 Ben North <ben@redfrontdoor.org>	1	tests/test_copy_move.cpp
+src/groovebox/third_party/surge-xt/libs/pybind11	(c) 2016 Ivan Smirnov	1	tests/test_numpy_dtypes.cpp
+src/groovebox/third_party/surge-xt/libs/pybind11	(c) 2016 Ivan Smirnov <i.s.smirnov@gmail.com>	1	tests/test_numpy_array.cpp
+src/groovebox/third_party/surge-xt/libs/pybind11	(c) 2016 Jason Rhinelander <jason@imaginary.ca>	1	tests/constructor_stats.h
+src/groovebox/third_party/surge-xt/libs/pybind11	(c) 2016 Klemens D. Morgenstern	1	tests/test_eval.cpp
+src/groovebox/third_party/surge-xt/libs/pybind11	(c) 2016 Klemens Morgenstern <klemens.morgenstern@ed-chemnitz.de> and	1	include/pybind11/eval.h
+src/groovebox/third_party/surge-xt/libs/pybind11	(c) 2016 Pim Schellart <P.Schellart@princeton.edu>	1	tests/test_exceptions.cpp
+src/groovebox/third_party/surge-xt/libs/pybind11	(c) 2016 Sergey Lyskov	1	tests/test_stl_binders.cpp
+src/groovebox/third_party/surge-xt/libs/pybind11	(c) 2016 Sergey Lyskov and Wenzel Jakob	1	include/pybind11/stl_bind.h
+src/groovebox/third_party/surge-xt/libs/pybind11	(c) 2016 Trent Houliston <trent@houliston.me> and	2	include/pybind11/chrono.h
+src/groovebox/third_party/surge-xt/libs/pybind11	(c) 2016 Wenzel Jakob <wenzel.jakob@epfl.ch>	39	include/pybind11/attr.h
+src/groovebox/third_party/surge-xt/libs/pybind11	(c) 2016 Wenzel Jakob <wenzel.jakob@epfl.ch>, All rights reserved.	1	pybind11/setup_helpers.py
+src/groovebox/third_party/surge-xt/libs/pybind11	(c) 2017 Borja Zarco (Google LLC) <bzarco@google.com>	1	tests/test_gil_scoped.cpp
+src/groovebox/third_party/surge-xt/libs/pybind11	(c) 2017 Henry F. Schreiner	2	include/pybind11/iostream.h
+src/groovebox/third_party/surge-xt/libs/pybind11	(c) 2017 Jason Rhinelander <jason@imaginary.ca>	4	include/pybind11/detail/init.h
+src/groovebox/third_party/surge-xt/libs/pybind11	(c) 2017 Wenzel Jakob <wenzel.jakob@epfl.ch>	6	include/pybind11/detail/class.h
+src/groovebox/third_party/surge-xt/libs/pybind11	(c) 2018 Hudson River Trading LLC <opensource@hudson-trading.com>	1	tests/test_tagbased_polymorphic.cpp
+src/groovebox/third_party/surge-xt/libs/pybind11	(c) 2019 Google Inc.	1	tests/test_async.cpp
+src/groovebox/third_party/surge-xt/libs/pybind11	(c) 2019 Google LLC	1	tests/cross_module_gil_utils.cpp
+src/groovebox/third_party/surge-xt/libs/pybind11	(c) 2019 Roland Dreier <roland.dreier@gmail.com>	1	tests/test_union.cpp
+src/groovebox/third_party/surge-xt/libs/pybind11	(c) 2020 Wenzel Jakob <wenzel.jakob@epfl.ch>	1	tools/pybind11Tools.cmake
+src/groovebox/third_party/surge-xt/libs/pybind11	(c) 2020 Wenzel Jakob <wenzel@inf.ethz.ch> and Henry Schreiner	1	tools/pybind11NewTools.cmake
+src/groovebox/third_party/surge-xt/libs/pybind11	(c) 2021 Laramie Leavitt (Google LLC) <lar@google.com>	1	tests/test_thread.cpp
+src/groovebox/third_party/surge-xt/libs/pybind11	(c) 2021 The Pybind Development Team.	3	include/pybind11/stl/filesystem.h
+src/groovebox/third_party/surge-xt/libs/pybind11	(c) 2022 Google LLC	1	tests/cross_module_interleaved_error_already_set.cpp
+src/groovebox/third_party/surge-xt/libs/pybind11	(c) Google LLC	1	tests/test_custom_type_setup.cpp
+src/groovebox/third_party/surge-xt/libs/pybind11	2001-2009 Kitware, Inc.	1	tools/FindPythonLibsNew.cmake
+src/groovebox/third_party/surge-xt/libs/pybind11	2012 Continuum Analytics, Inc.	1	tools/FindPythonLibsNew.cmake
+src/groovebox/third_party/surge-xt/libs/pybind11	2020 Jan Tojnar	1	tools/JoinPaths.cmake
+src/groovebox/third_party/surge-xt/libs/pybind11	"= ""2017, Wenzel Jakob"""	1	docs/conf.py
+src/groovebox/third_party/surge-xt/libs/simde	(c) 2017 Evan Nemerson <evan@nemerson.com>	5	test/x86/mmx.c
+src/groovebox/third_party/surge-xt/libs/simde	(c) 2017, 2019 Evan Nemerson <evan@nemerson.com>	2	test/x86/sse.c
+src/groovebox/third_party/surge-xt/libs/simde	(c) 2018, 2019 Evan Nemerson <evan@nemerson.com>	2	test/x86/avx.c
+src/groovebox/third_party/surge-xt/libs/simde	(c) 2019 Evan Nemerson <evan@nemerson.com>	1	test/x86/fma.c
+src/groovebox/third_party/surge-xt/libs/simde	(c) 2020 Evan Nemerson <evan@nemerson.com>	4	test/x86/clmul.c
+src/groovebox/third_party/surge-xt/libs/simde	(c) 2021 Evan Nemerson <evan@nemerson.com>	66	test/wasm/relaxed-simd/laneselect.c
+src/groovebox/third_party/surge-xt/libs/simde	(c) 2023 Michael R. Crusoe <crusoe@debian.org>	1	test/wasm/simd128/const.c
+src/groovebox/third_party/surge-xt/libs/simde	2017 Evan Nemerson <evan@nemerson.com>	1	simde/x86/sse4.2.h
+src/groovebox/third_party/surge-xt/libs/simde	2017-2020 Evan Nemerson <evan@nemerson.com>	9	simde/simde-common.h
+src/groovebox/third_party/surge-xt/libs/simde	2018-2020 Evan Nemerson <evan@nemerson.com>	2	simde/x86/avx.h
+src/groovebox/third_party/surge-xt/libs/simde	2019 Evan Nemerson <evan@nemerson.com>	1	simde/x86/fma.h
+src/groovebox/third_party/surge-xt/libs/simde	2020 Evan Nemerson <evan@nemerson.com>	298	simde/arm/neon.h
+src/groovebox/third_party/surge-xt/libs/simde	2020 Sean Maher <seanptmaher@gmail.com>	1	simde/arm/neon/cvt.h
+src/groovebox/third_party/surge-xt/libs/simde	2020 Sean Maher <seanptmaher@gmail.com> (Copyright owned by Google, LLC)	1	simde/arm/neon/dup_n.h
+src/groovebox/third_party/surge-xt/libs/simde	2020-2021 Christopher Moore <moore@free.fr>	1	simde/x86/gfni.h
+src/groovebox/third_party/surge-xt/libs/simde	2020-2021 Evan Nemerson <evan@nemerson.com>	12	simde/arm/neon/dup_lane.h
+src/groovebox/third_party/surge-xt/libs/simde	2021 Andrew Rodriguez <anrodriguez@linkedin.com>	2	simde/x86/avx512/expand.h
+src/groovebox/third_party/surge-xt/libs/simde	2021 Atharva Nimbalkar <atharvakn@gmail.com>	10	simde/arm/neon/bcax.h
+src/groovebox/third_party/surge-xt/libs/simde	2021 Décio Luiz Gazzoni Filho <decio@decpp.net>	3	simde/arm/neon/mlal_high_n.h
+src/groovebox/third_party/surge-xt/libs/simde	2021 Evan Nemerson <evan@nemerson.com>	48	simde/arm/neon/addhn.h
+src/groovebox/third_party/surge-xt/libs/simde	2021 Kunwar Maheep Singh <kunwar.maheep@students.iiit.ac.in>	2	simde/x86/avx512/ternarylogic.h
+src/groovebox/third_party/surge-xt/libs/simde	2021 Zhi An Ng <zhin@google.com> (Copyright owned by Google, LLC)	16	simde/arm/neon/ld1_dup.h
+src/groovebox/third_party/surge-xt/libs/simde	2023 Chi-Wei Chu <wewe5215@gapp.nthu.edu.tw>	6	simde/arm/neon/cadd_rot270.h
+src/groovebox/third_party/surge-xt/libs/simde	2023 Michael R. Crusoe <crusoe@debian.org>	18	simde/arm/neon/cvtn.h
+src/groovebox/third_party/surge-xt/libs/simde	2023 Yi-Yen Chung <eric681@andestech.com> (Copyright owned by Andes Technology)	93	simde/arm/neon/abal.h
+src/groovebox/third_party/surge-xt/libs/simde/test/munit	(c) 2013-2017 Evan Nemerson <evan@nemerson.com>	1	munit.h
+src/groovebox/third_party/surge-xt/libs/simde/test/munit	(c) 2013-2018 Evan Nemerson <evan@nemerson.com>	1	munit.c
+src/groovebox/third_party/surge-xt/libs/sst/sst-basic-blocks	(c) 2022 Two Blue Cubes Ltd. All rights reserved.	1	tests/catch2.hpp
+src/groovebox/third_party/surge-xt/libs/sst/sst-basic-blocks	2017 Two Blue Cubes Ltd. All rights reserved.	1	tests/catch2.hpp
+src/groovebox/third_party/surge-xt/libs/sst/sst-basic-blocks	2023, various authors, as described in the GitHub	40	include/sst/basic-blocks/dsp/BlockInterpolators.h
+src/groovebox/third_party/surge-xt/libs/sst/sst-basic-blocks	Catch2 Authors	1	tests/catch2.hpp
+src/groovebox/third_party/surge-xt/libs/sst/sst-cpputils	(c) 2021 Two Blue Cubes Ltd. All rights reserved.	1	tests/catch2/catch2.hpp
+src/groovebox/third_party/surge-xt/libs/sst/sst-cpputils	2017 Two Blue Cubes Ltd. All rights reserved.	1	tests/catch2/catch2.hpp
+src/groovebox/third_party/surge-xt/libs/sst/sst-cpputils	Catch2 Authors	1	tests/catch2/catch2.hpp
+src/groovebox/third_party/surge-xt/libs/sst/sst-effects	(c) 2022 Two Blue Cubes Ltd. All rights reserved.	1	tests/catch2.hpp
+src/groovebox/third_party/surge-xt/libs/sst/sst-effects	2017 Two Blue Cubes Ltd. All rights reserved.	1	tests/catch2.hpp
+src/groovebox/third_party/surge-xt/libs/sst/sst-effects	2018-2023, various authors, as described in the GitHub	27	include/sst/effects/Bonsai.h
+src/groovebox/third_party/surge-xt/libs/sst/sst-effects	Catch2 Authors	1	tests/catch2.hpp
+src/groovebox/third_party/surge-xt/libs/sst/sst-filters	(c) 2015, Miller Puckette. All rights reserved.	1	include/sst/filters/VintageLadders.h
+src/groovebox/third_party/surge-xt/libs/sst/sst-filters	(c) 2021 Two Blue Cubes Ltd. All rights reserved.	1	tests/catch2/catch2.hpp
+src/groovebox/third_party/surge-xt/libs/sst/sst-filters	2017 Two Blue Cubes Ltd. All rights reserved.	1	tests/catch2/catch2.hpp
+src/groovebox/third_party/surge-xt/libs/sst/sst-filters	Catch2 Authors	1	tests/catch2/catch2.hpp
+src/groovebox/third_party/surge-xt/libs/sst/sst-filters	© 2013-2014 Filatov Vadim (justdat_@_e1.ru)	1	include/sst/filters/OBXDFilter.h
+src/groovebox/third_party/surge-xt/libs/sst/sst-plugininfra	(C) 2000, 2004 by Martin Pool <mbp sourcefrog net>	1	libs/strnatcmp/strnatcmp.cpp
+src/groovebox/third_party/surge-xt/libs/sst/sst-plugininfra	(c) 2021 Two Blue Cubes Ltd. All rights reserved.	1	tests/catch2/catch2.hpp
+src/groovebox/third_party/surge-xt/libs/sst/sst-plugininfra	2004-2021 by various individuals as described by the Git transaction log	1	libs/filesystem/src/ghc-filesystem.cpp
+src/groovebox/third_party/surge-xt/libs/sst/sst-plugininfra	2017 Two Blue Cubes Ltd. All rights reserved.	1	tests/catch2/catch2.hpp
+src/groovebox/third_party/surge-xt/libs/sst/sst-plugininfra	2018-2024, various authors, as described in the GitHub	16	include/sst/plugininfra.h
+src/groovebox/third_party/surge-xt/libs/sst/sst-plugininfra	Catch2 Authors	1	tests/catch2/catch2.hpp
+src/groovebox/third_party/surge-xt/libs/sst/sst-plugininfra/libs/filesystem/ghc-filesystem	(c) 2018 Two Blue Cubes Ltd. All rights reserved.	1	test/catch.hpp
+src/groovebox/third_party/surge-xt/libs/sst/sst-plugininfra/libs/filesystem/ghc-filesystem	(c) 2018, Steffen Schümann <s.schuemann@pobox.com>	9	include/ghc/filesystem.hpp
+src/groovebox/third_party/surge-xt/libs/sst/sst-plugininfra/libs/filesystem/ghc-filesystem	2017 Two Blue Cubes Ltd. All rights reserved.	1	test/catch.hpp
+src/groovebox/third_party/surge-xt/libs/sst/sst-plugininfra/libs/miniz	2010-2014 Rich Geldreich and Tenacious Software LLC	4	miniz.c
+src/groovebox/third_party/surge-xt/libs/sst/sst-plugininfra/libs/miniz	2013-2014 RAD Game Tools and Valve Software	4	miniz.c
+src/groovebox/third_party/surge-xt/libs/sst/sst-plugininfra/libs/miniz	2016 Martin Raiber	1	miniz_zip.c
+src/groovebox/third_party/surge-xt/libs/sst/sst-plugininfra/libs/miniz	2020 Google Inc.	1	tests/ossfuzz.sh
+src/groovebox/third_party/surge-xt/libs/sst/sst-plugininfra/libs/miniz	Catch2 Authors	2	tests/catch_amalgamated.cpp
+src/groovebox/third_party/surge-xt/libs/sst/sst-waveshapers	(c) 2021 Two Blue Cubes Ltd. All rights reserved.	1	tests/catch2/catch2.hpp
+src/groovebox/third_party/surge-xt/libs/sst/sst-waveshapers	2017 Two Blue Cubes Ltd. All rights reserved.	1	tests/catch2/catch2.hpp
+src/groovebox/third_party/surge-xt/libs/sst/sst-waveshapers	Catch2 Authors	1	tests/catch2/catch2.hpp
+src/groovebox/third_party/surge-xt/libs/tuning-library	(c) 2021 Two Blue Cubes Ltd. All rights reserved.	1	libs/catch2/catch2.hpp
+src/groovebox/third_party/surge-xt/libs/tuning-library	2017 Two Blue Cubes Ltd. All rights reserved.	1	libs/catch2/catch2.hpp
+src/groovebox/third_party/surge-xt/libs/tuning-library	2019-2020 Paul Walker	1	include/TuningsImpl.h
+src/groovebox/third_party/surge-xt/libs/tuning-library	Catch2 Authors	1	libs/catch2/catch2.hpp
+src/groovebox/third_party/surge-xt/libs/tuning-library	Paul Walker, 2019-2020	1	include/Tunings.h
+src/guitarix	"""(c)brummer 2008"""	2	trunk/ladspa/distortion.cpp
+src/guitarix	(C) 2000-2002 Richard W.E. Furse, Paul Barton-Davis,	1	trunk/src/headers/ladspa.h
+src/guitarix	(C) 2003 Jonathan Blandford <jrb@alum.mit.edu>	7	trunk/src/LV2/xputty/xdgmime/xdgmime.h
+src/guitarix	(C) 2003 Red Hat, Inc.	7	trunk/src/LV2/xputty/xdgmime/xdgmime.h
+src/guitarix	(C) 2003,2004 Jonathan Blandford <jrb@alum.mit.edu>	1	trunk/src/LV2/xputty/xdgmime/xdgmime.c
+src/guitarix	(C) 2003,2004 Red Hat, Inc.	1	trunk/src/LV2/xputty/xdgmime/xdgmime.c
+src/guitarix	(C) 2004 Matthias Clasen <mclasen@redhat.com>	2	trunk/src/LV2/xputty/xdgmime/xdgmimealias.c
+src/guitarix	(C) 2004 Red Hat, Inc.	4	trunk/src/LV2/xputty/xdgmime/xdgmimealias.c
+src/guitarix	(C) 2005 Matthias Clasen <mclasen@redhat.com>	2	trunk/src/LV2/xputty/xdgmime/xdgmimecache.c
+src/guitarix	(C) 2006-2011 Fons Adriaensen <fons@linuxaudio.org>	4	trunk/src/zita-convolver-ffmpeg/zita-convolver.cc
+src/guitarix	(C) 2006-2012 Fons Adriaensen <fons@linuxaudio.org>	12	trunk/src/zita-resampler-1.1.0/resampler-table.cc
+src/guitarix	(C) 2008 Red Hat, Inc.	2	trunk/src/LV2/xputty/xdgmime/xdgmimeicon.c
+src/guitarix	(C) 2008-2010 Ryan Billing	2	trunk/src/LV2/gx_vibe.lv2/vibe.cc
+src/guitarix	(C) 2009, 2010 Hermann Meyer, James Warden	4	trunk/src/gx_head/engine/gx_faust_plugins.cpp
+src/guitarix	(C) 2009, 2010 Hermann Meyer, James Warden, Andreas Degert	194	trunk/glade-gxw/glade-gxw.c
+src/guitarix	(C) 2009, 2010, 2013 Hermann Meyer, James Warden, Andreas Degert	2	trunk/src/gx_head/gui/gx_jconv_settings.cpp
+src/guitarix	(C) 2011 Hermann Meyer, Andreas Degert	2	trunk/tools/ampsim/DK/buildlv2/gx_sceleton.lv2/gui/gtkknob.cc
+src/guitarix	(C) 2011 Hermann Meyer, James Warden, Andreas Degert, Pete Shorthose	10	trunk/src/LV2/DSP/gx_mlock.cc
+src/guitarix	(C) 2011 Pete Shorthose	67	trunk/src/LV2/DSP/trany.h
+src/guitarix	(C) 2011 Pete Shorthose <http://guitarix.org/>	1	trunk/src/plugins/tamgamp/src/faust/amp_sim.lib
+src/guitarix	(C) 2011 Pete Shorthose, Andreas Degert	2	trunk/src/gx_head/engine/gx_faust_plugins.cpp
+src/guitarix	(C) 2011, 2012 Andreas Degert, Hermann Meyer	2	trunk/src/headers/gx_stackbox_builder.h
+src/guitarix	(C) 2011, 2013 Hermann Meyer, James Warden, Andreas Degert, Pete Shorthose	1	trunk/src/headers/gx_plugin.h
+src/guitarix	(C) 2012 Andreas Degert	2	trunk/src/gx_head/gui/liveplay.cpp
+src/guitarix	(C) 2012 Andreas Degert, Hermann Meyer	8	trunk/src/LV2/faust/clipping.h
+src/guitarix	(C) 2012 Hermann Meyer, Andreas Degert, Pete Shorthose	11	trunk/src/LV2/DSP/ampulse_former.h
+src/guitarix	(C) 2012 Hermann Meyer, Andreas Degert, Pete Shorthose, Steve Poskitt	157	trunk/src/LV2/DSP/cab_data.cc
+src/guitarix	(C) 2012 Jonathan Moore Liles	1	trunk/src/headers/nsm.h
+src/guitarix	(C) 2012, 2013 Andreas Degert, Hermann Meyer	1	trunk/src/headers/ladspaback.h
+src/guitarix	(C) 2013 Andreas Degert	17	trunk/src/gx_head/engine/avahi_register.cpp
+src/guitarix	(C) 2013 Hermann Meyer, Andreas Degert	4	trunk/src/LV2/gx_livelooper.lv2/livelooper.cc
+src/guitarix	(C) 2013, 2010 Hermann Meyer, Andreas Degert, Steve Poskitt	1	trunk/tools/gx_tube_transfer.py
+src/guitarix	(C) 2013, Hermann Meyer, Andreas Degert	2	trunk/src/LV2/DSP/beat.h
+src/guitarix	(C) 2014 Guitarix	2	trunk/src/LV2/gx_jcm800pre.lv2/gx_jcm800pre.ttl
+src/guitarix	(C) 2014 Guitarix project	4	trunk/src/LV2/gx_jcm800pre.lv2/gx_jcm800pre.cpp
+src/guitarix	(C) 2014 Guitarix project MOD project	93	trunk/src/LV2/gx_aclipper.lv2/gx_aclipper.cpp
+src/guitarix	(C) 2014 guitarix project MOD project	4	trunk/src/LV2/gx_digital_delay_st.lv2/gx_digital_delay_st.ttl
+src/guitarix	(C) 2015 Guitarix project	2	trunk/src/LV2/gx_jcm800pre.lv2/gx_presence.cc
+src/guitarix	(C) 2017 Hermann Meyer, Andreas Degert	2	trunk/src/gx_head/gui/gx_sequencer_settings.cpp
+src/guitarix	(C) 2019 Stefano D'Angelo	1	trunk/src/plugins/audition/vendor/chowdsp_wdf/math/omega.h
+src/guitarix	(C) 2020 Hermann Meyer, Andreas Degert	44	trunk/src/LV2/gx_aclipper.lv2/gx_aclipper_ui.cpp
+src/guitarix	(C) 2020 Hermann Meyer, Andreas Degert, Steve Poskitt	1	trunk/src/LV2/DSP/gx_bypass.cc
+src/guitarix	(C) 2022 Maxim Alexanian	2	trunk/src/gx_head/engine/gx_jack_wrapper.cpp
+src/guitarix	(C) 2024 Hermann Meyer	2	trunk/src/gx_head/engine/gx_neural_plugins.cpp
+src/guitarix	(C) 2024 brummer <brummer@web.de>	1	trunk/src/headers/ParallelThread.h
+src/guitarix	(C) 2025 Thomas Mandolini	1	trunk/src/faust/artemis_hysteresis.lib
+src/guitarix	(C) 2026 Artemis contributors. MIT.	2	trunk/src/faust/artemis_granular.lib
+src/guitarix	(C) 2026 Trinity Labs Engineering	7	trunk/src/headers/gx_harmoniser.h
+src/guitarix	(c) 2009-2013, Alexis Sellier	1	trunk/webui/less-1.3.3.min.js
+src/guitarix	(c) 2013 Thiago Avelino	1	trunk/tools/ampsim/DK/quik.py
+src/guitarix	(c) 2019 Hermann Meyer	82	trunk/src/LV2/xputty/dialogs/xfile-dialog.cpp
+src/guitarix	(c) 2026 TONE3000.	1	trunk/src/headers/gx_poly_pitch_shifter.h
+src/guitarix	1999-2009 Stephan M. Bernsee <smb [AT] dspdimension [DOT] com>	1	trunk/src/LV2/gx_detune.lv2/detune.cc
+src/guitarix	2003 Andrew W. Schmeder <andy@a2hd.com>	1	trunk/specmatch/pyjackx.c
+src/guitarix	2010 Filipe Coelho (aka 'falkTX') <falktx@gmail.com>	1	trunk/specmatch/pyjackx.c
+src/guitarix	2011 Antanas Bružas	1	trunk/src/plugins/abgate.cc
+src/guitarix	2011 Joel Martin	2	trunk/webui/websockify/websocket.py
+src/guitarix	2013 IOhannes m zmölnig <zmoelnig@iem.at>	1	trunk/specmatch/pyjackx.c
+src/guitarix	Faust author Artemis contributors	2	trunk/src/faust/granular_cloud.dsp
+src/guitarix	Faust author Bart Brouns; Artemis integration	3	trunk/src/faust/fet_compressor.dsp
+src/guitarix	Faust author Daniel Leonov; Artemis integration	1	trunk/src/faust/spring_reverb.dsp
+src/guitarix	Faust author David Braun; Artemis integration	2	trunk/src/faust/audition_ocd.dsp
+src/guitarix	Faust author David Braun; Dario Sanfilippo; Artemis integration	1	trunk/src/faust/wavefolder_synth.dsp
+src/guitarix	Faust author David Braun; Jatin Chowdhury; Artemis integration	1	trunk/src/faust/klon_centaur.dsp
+src/guitarix	Faust author Grame	2	trunk/src/LV2/faust/multifilter.dsp
+src/guitarix	Faust author Jakob Zerbian; Artemis integration	1	trunk/src/faust/plate_reverb.dsp
+src/guitarix	Faust author Julian Parker; Till Bovermann; Artemis integration	2	trunk/src/faust/ambient_reverb.dsp
+src/guitarix	Faust author Julius O. Smith; Fons Adriaensen; Artemis integration	1	trunk/src/faust/hall_reverb.dsp
+src/guitarix	Faust author Romain Michon	1	trunk/src/LV2/faust/uniBar.dsp
+src/guitarix	Faust author Thomas Mandolini	1	trunk/src/faust/artemis_hysteresis.lib
+src/guitarix	Faust author Thomas Mandolini; Bart Brouns; Artemis integration	1	trunk/src/faust/tape_saturation.dsp
+src/guitarix	Faust author Viacheslav Lotsmanov	1	trunk/src/faust/thick_distortion.dsp
+src/guitarix	Faust author Viacheslav Lotsmanov (unclechu)	1	trunk/src/faust/bitdowner.dsp
+src/guitarix	Faust author brummer	25	trunk/src/LV2/faust/distortion.dsp
+src/guitarix	Faust contributor Bart Brouns a.k.a magnetophon	1	trunk/src/faust/artemis_hysteresis.lib
+src/guitarix	Faust copyright (c) 2018  Viacheslav Lotsmanov	1	trunk/src/faust/thick_distortion.dsp
+src/guitarix	Faust copyright (c) Viacheslav Lotsmanov, 2015	1	trunk/src/faust/bitdowner.dsp
+src/guitarix	Faust copyright (c)GRAME 2006	7	trunk/src/LV2/faust/eq.dsp
+src/guitarix	Faust copyright (c)brummer 2008	22	trunk/src/LV2/faust/distortion.dsp
+src/guitarix	Faust copyright (c)brummer 2020	1	trunk/src/faust/dcblocker.dsp
+src/guitarix	Faust copyright Romain Michon (rmichon@ccrma.stanford.edu)	1	trunk/src/LV2/faust/uniBar.dsp
+src/guitarix	Faust licence STK-4.3	1	trunk/src/LV2/faust/uniBar.dsp
+src/guitarix	Faust license BSD	41	trunk/src/LV2/faust/distortion.dsp
+src/guitarix	Faust license BSD-3-Clause	1	trunk/src/faust/klon_centaur.dsp
+src/guitarix	Faust license GPL-3.0-only	3	trunk/src/faust/fet_compressor.dsp
+src/guitarix	Faust license GPL-3.0-or-later	1	trunk/src/faust/harmonic_tremolo.dsp
+src/guitarix	Faust license LGPL-2.1 with Faust exception	1	trunk/src/faust/tape_saturation.dsp
+src/guitarix	Faust license MIT	7	trunk/src/faust/ambient_reverb.dsp
+src/guitarix	Faust license STK-4.3	2	trunk/src/faust/hall_reverb.dsp
+src/guitarix	HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER	1	trunk/tools/ampsim/DK/quik.py
+src/guitarix	Jatin Chowdhury, GPL-3.0. See SOURCES.md.	1	trunk/src/plugins/audition/muff.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore	2008 - 2009 Björn Hoehrmann <bjoern@hoehrmann.de>	1	Dependencies/nlohmann/json.hpp
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore	2009 Florian Loitsch <https://florian.loitsch.com/>	1	Dependencies/nlohmann/json.hpp
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore	2013 - 2025 Niels Lohmann <https://nlohmann.me>	1	Dependencies/nlohmann/json.hpp
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore	2016 - 2021 Evan Nemerson <evan@nemerson.com>	1	Dependencies/nlohmann/json.hpp
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore	2018 The Abseil Authors	1	Dependencies/nlohmann/json.hpp
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore	= '2023-present Steven Atkinson'	1	docs/conf.py
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore	Copyright (c) 2008-2009 Bjoern Hoehrmann <bjoern@hoehrmann.de>	1	Dependencies/nlohmann/json.hpp
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools	(C) 2005 and later Cockos Incorporated	1	dsp/ResamplingContainer/Dependencies/WDL/heapbuf.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools	(C) 2005 and later, Cockos Incorporated	1	dsp/ResamplingContainer/Dependencies/WDL/ptrlist.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools	(c) 2013-2019 Niels Lohmann <http://nlohmann.me>.	1	Dependencies/nlohmann/json.hpp
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools	2023, various authors, as described in the GitHub	1	dsp/ResamplingContainer/Dependencies/LanczosResampler.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools	Copyright (c) 2008-2009 Bjoern Hoehrmann <bjoern@hoehrmann.de>	1	Dependencies/nlohmann/json.hpp
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 1997-2020 by Dimitri van Heesch	1	doc/eigen_navtree_hacks.js
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2001 Intel Corporation	1	Eigen/src/LU/arch/InverseSize4.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 20010-2011 Hauke Heibel <hauke.heibel@gmail.com>	3	unsupported/Eigen/src/Splines/Spline.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2006-2008 Benoit Jacob <jacob.benoit.1@gmail.com>	44	Eigen/src/Core/CommaInitializer.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2006-2008, 2010 Benoit Jacob <jacob.benoit.1@gmail.com>	1	Eigen/src/Core/Dot.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2006-2009 Benoit Jacob <jacob.benoit.1@gmail.com>	4	Eigen/src/Core/DenseStorage.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2006-2010 Benoit Jacob <jacob.benoit.1@gmail.com>	11	Eigen/src/Core/Assign.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2007 Julien Pommier	5	Eigen/src/Core/arch/AltiVec/MathFunctions.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2007 Michael Olbrich <michael.olbrich@gmx.net>	1	Eigen/src/Core/Assign.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2007-2009 Benoit Jacob <jacob.benoit.1@gmail.com>	5	Eigen/src/Core/Diagonal.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2007-2010 Benoit Jacob <jacob.benoit.1@gmail.com>	4	Eigen/src/Core/DenseBase.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2008 Benoit Jacob <jacob.benoit.1@gmail.com>	21	Eigen/src/Core/TriangularMatrix.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2008 Daniel Gomez Ferro <dgomezferro@gmail.com>	1	test/sparse_basic.cpp
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2008 Gael Guennebaud <g.gael@free.fr>	1	unsupported/test/forward_adolc.cpp
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2008 Gael Guennebaud <gael.guennebaud@inria.fr>	82	Eigen/src/Cholesky/LLT.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2008 Guillaume Saupin <guillaume.saupin@cea.fr>	1	unsupported/Eigen/src/Skyline/SkylineInplaceLU.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2008-2009 Benoit Jacob <jacob.benoit.1@gmail.com>	2	Eigen/src/Core/util/Memory.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2008-2009 Gael Guennebaud <gael.guennebaud@inria.fr>	35	Eigen/src/Core/Matrix.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2008-2009 Guillaume Saupin <guillaume.saupin@cea.fr>	4	unsupported/Eigen/src/Skyline/SkylineMatrix.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2008-2010 Benoit Jacob <jacob.benoit.1@gmail.com>	1	Eigen/src/LU/InverseImpl.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2008-2010 Gael Guennebaud <g.gael@free.fr>	1	unsupported/test/sparse_extra.cpp
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2008-2010 Gael Guennebaud <gael.guennebaud@inria.fr>	18	Eigen/src/CholmodSupport/CholmodSupport.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2008-2011 Gael Guennebaud <gael.guennebaud@inria.fr>	8	Eigen/src/Cholesky/LDLT.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2008-2012 Gael Guennebaud <gael.guennebaud@inria.fr>	4	Eigen/src/SparseCholesky/SimplicialCholesky.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2008-2014 Gael Guennebaud <gael.guennebaud@inria.fr>	16	Eigen/src/Core/CoreIterators.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2008-2015 Gael Guennebaud <gael.guennebaud@inria.fr>	14	Eigen/src/Core/util/Constants.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2008-2016 Gael Guennebaud <gael.guennebaud@inria.fr>	4	Eigen/src/Core/functors/NullaryFunctors.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2008-2016 Konstantinos Margaritis <markos@freevec.org>	1	Eigen/src/Core/arch/AltiVec/PacketMath.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2008-2017 Gael Guennebaud <gael.guennebaud@inria.fr>	1	Eigen/src/Core/Reshaped.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2008-2018 Gael Guennebaud <gael.guennebaud@inria.fr>	1	Eigen/src/Core/util/ConfigureVectorization.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2008-2019 Gael Guennebaud <gael.guennebaud@inria.fr>	1	Eigen/src/Core/VectorwiseOp.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2009 Benjamin Schindler <bschindler@inf.ethz.ch>	1	debug/gdb/printers.py
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2009 Benoit Jacob <jacob.benoit.1@gmail.com>	26	Eigen/src/Cholesky/LDLT.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2009 Claire Maurice	2	Eigen/src/Eigenvalues/ComplexEigenSolver.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2009 Gael Guennebaud <g.gael@free.fr>	2	unsupported/test/alignedvector3.cpp
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2009 Gael Guennebaud <gael.guennebaud@inria.fr>	39	Eigen/src/Core/Array.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2009 Guillaume Saupin <guillaume.saupin@cea.fr>	1	unsupported/Eigen/src/Skyline/SkylineUtil.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2009 Hauke Heibel <hauke.heibel@gmail.com>	3	Eigen/src/Geometry/Umeyama.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2009 Hauke Heibel <hauke.heibel@googlemail.com>	4	Eigen/src/StlSupport/StdDeque.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2009 Ilya Baran <ibaran@mit.edu>	3	unsupported/Eigen/src/BVH/BVAlgorithms.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2009 Jitse Niesen <jitse@maths.leeds.ac.uk>	1	unsupported/test/matrix_exponential.cpp
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2009 Keir Mierle <mierle@gmail.com>	2	Eigen/src/Cholesky/LDLT.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2009 Kenneth Riddile <kfriddile@yahoo.com>	1	Eigen/src/Core/util/Memory.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2009 Mark Borgerding mark a borgerding net	4	bench/benchFFT.cpp
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2009 Mathieu Gautier <mathieu.gautier@cea.fr>	2	Eigen/src/Geometry/Quaternion.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2009 Ricard Marxer <email@ricardmarxer.com>	2	Eigen/src/Core/Reverse.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2009 Rohit Garg <rpg.314@gmail.com>	2	Eigen/src/Geometry/arch/Geometry_SIMD.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2009 Thomas Capricelli <orzel@freehackers.org>	9	unsupported/Eigen/src/LevenbergMarquardt/LMonestep.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2009, 2010, 2013 Jitse Niesen <jitse@maths.leeds.ac.uk>	1	unsupported/Eigen/src/MatrixFunctions/MatrixExponential.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2009-2010 Benoit Jacob <jacob.benoit.1@gmail.com>	5	Eigen/src/Core/ReturnByValue.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2009-2010 Gael Guennebaud <gael.guennebaud@inria.fr>	19	Eigen/src/Core/ArrayWrapper.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2009-2011 Jitse Niesen <jitse@maths.leeds.ac.uk>	1	unsupported/test/matrix_functions.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2009-2011, 2013 Jitse Niesen <jitse@maths.leeds.ac.uk>	1	unsupported/Eigen/src/MatrixFunctions/MatrixFunction.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2009-2014 Gael Guennebaud <gael.guennebaud@inria.fr>	7	Eigen/src/Core/Transpose.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2009-2015 Gael Guennebaud <gael.guennebaud@inria.fr>	4	Eigen/src/Core/PermutationMatrix.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2009-2019 Gael Guennebaud <gael.guennebaud@inria.fr>	1	Eigen/src/Core/arch/Default/GenericPacketMathFunctions.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2010 Benoit Jacob <jacob.benoit.1@gmail.com>	8	Eigen/src/Core/GlobalFunctions.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2010 Daniel Lowengrub <lowdanie@gmail.com>	1	Eigen/src/SparseCore/SparseView.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2010 Gael Guennebaud <gael.guennebaud@inria.fr>	11	Eigen/src/Core/arch/AltiVec/Complex.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2010 Hauke Heibel <hauke.heibel@gmail.com>	8	Eigen/src/Core/util/Memory.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2010 Jitse Niesen <jitse@maths.leeds.ac.uk>	9	Eigen/src/Eigenvalues/GeneralizedSelfAdjointEigenSolver.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2010 Konstantinos Margaritis <markos@freevec.org>	2	Eigen/src/Core/arch/NEON/Complex.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2010 Manuel Yguel <manuel.yguel@gmail.com>	5	unsupported/Eigen/src/Polynomials/Companion.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2010 Thomas Capricelli <orzel@freehackers.org>	1	Eigen/src/Core/util/Memory.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2010 Vincent Lejeune	2	Eigen/src/Householder/BlockHouseholder.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2010, 2013 Jitse Niesen <jitse@maths.leeds.ac.uk>	1	unsupported/Eigen/src/MatrixFunctions/StemFunction.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2010,2012 Jitse Niesen <jitse@maths.leeds.ac.uk>	8	Eigen/src/Eigenvalues/ComplexEigenSolver.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2010-2011 Gael Guennebaud <gael.guennebaud@inria.fr>	3	Eigen/src/Core/Transpositions.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2010-2011 Hauke Heibel <heibel@gmail.com>	1	unsupported/test/splines.cpp
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2010-2011 Jitse Niesen <jitse@maths.leeds.ac.uk>	1	test/nullary.cpp
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2010-2013 Hauke Heibel <hauke.heibel@gmail.com>	1	Eigen/src/Core/DenseStorage.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2010-2014 Gael Guennebaud <gael.guennebaud@inria.fr>	1	lapack/lapack_common.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2010-2016 Gael Guennebaud <gael.guennebaud@inria.fr>	1	Eigen/src/Core/GlobalFunctions.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2010-2016 Konstantinos Margaritis <markos@freevec.org>	1	Eigen/src/Core/arch/AltiVec/Complex.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2010-2017 Gael Guennebaud <gael.guennebaud@inria.fr>	1	test/product_mmtr.cpp
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2011 Andreas Platen <andiplaten@gmx.de>	2	unsupported/Eigen/src/KroneckerProduct/KroneckerTensorProduct.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2011 Benoit Jacob <jacob.benoit.1@gmail.com>	7	Eigen/src/Core/AssignEvaluator.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2011 Chen-Pang He <jdh8@ms63.hinet.net>	1	unsupported/Eigen/src/MatrixFunctions/MatrixLogarithm.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2011 Gael Guennebaud <g.gael@free.fr>	15	test/bicgstab.cpp
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2011 Gael Guennebaud <gael.guennebaud@inria.fr>	6	blas/BandTriangularSolver.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2011 Jitse Niesen <jitse@maths.leeds.ac.uk>	2	Eigen/src/Core/ProductEvaluators.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2011 Kolja Brix <brix@igpm.rwth-aachen.de>	2	unsupported/Eigen/src/KroneckerProduct/KroneckerTensorProduct.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2011 Timothy E. Holy <tim.holy@gmail.com >	1	Eigen/src/Cholesky/LDLT.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2011, 2013 Chen-Pang He <jdh8@ms63.hinet.net>	1	unsupported/Eigen/src/MatrixFunctions/MatrixExponential.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2011, 2013 Jitse Niesen <jitse@maths.leeds.ac.uk>	2	unsupported/Eigen/src/MatrixFunctions/MatrixLogarithm.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2011-2012 Jitse Niesen <jitse@maths.leeds.ac.uk>	2	Eigen/src/Core/AssignEvaluator.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2011-2014 Gael Guennebaud <gael.guennebaud@inria.fr>	8	Eigen/src/Core/AssignEvaluator.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2011-2015 Gael Guennebaud <gael.guennebaud@inria.fr>	1	test/sparse_permutations.cpp
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2011-2018 Gael Guennebaud <gael.guennebaud@inria.fr>	2	Eigen/src/Core/PartialReduxEvaluator.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2012 Alexey Korepanov <kaikaikai@yandex.ru>	2	Eigen/src/Eigenvalues/RealQZ.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2012 Chen-Pang He <jdh8@ms63.hinet.net>	8	blas/GeneralRank1Update.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2012 David Harmon <dharmon@gmail.com>	1	unsupported/Eigen/src/Eigenvalues/ArpackSelfAdjointEigenSolver.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2012 Desire NUENTSA WAKAM <desire.nuentsa_wakam@inria.fr	1	unsupported/Eigen/src/IterativeSolvers/Scaling.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2012 Desire NUENTSA WAKAM <desire.nuentsa_wakam@inria.fr>	2	unsupported/Eigen/src/SparseExtra/MarketIO.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2012 Desire Nuentsa <desire.nuentsa_wakam@inria.fr>	5	Eigen/src/SPQRSupport/SuiteSparseQRSupport.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2012 Desire Nuentsa Wakam <desire.nuentsa_wakam@inria.fr>	3	Eigen/src/OrderingMethods/Eigen_Colamd.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2012 Désiré Nuentsa-Wakam <desire.nuentsa_wakam@inria.fr>	30	Eigen/src/IterativeLinearSolvers/BiCGSTAB.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2012 Gael Guennebaud <gael.guennebaud@inria.fr>	8	Eigen/src/Core/Ref.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2012 Giacomo Po <gpo@ucla.edu>	2	unsupported/Eigen/src/IterativeSolvers/MINRES.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2012 Keir Mierle <mierle@gmail.com>	1	scripts/relicense.py
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2012 Kolja Brix <brix@igpm.rwth-aaachen.de>	3	unsupported/test/bicgstabl.cpp
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2012 The Android Open Source Project	2	bench/tensors/benchmark.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2012 desire Nuentsa <desire.nuentsa_wakam@inria.fr	2	unsupported/test/dgmres.cpp
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2012, 2013 Chen-Pang He <jdh8@ms63.hinet.net>	2	unsupported/Eigen/src/MatrixFunctions/MatrixPower.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2012, 2014 Kolja Brix <brix@igpm.rwth-aaachen.de>	1	unsupported/Eigen/src/IterativeSolvers/GMRES.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2012-2013 Desire Nuentsa <desire.nuentsa_wakam@inria.fr>	1	Eigen/src/SparseQR/SparseQR.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2012-2014 Gael Guennebaud <gael.guennebaud@inria.fr>	2	Eigen/src/SparseLU/SparseLU.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2012-2016 Gael Guennebaud <gael.guennebaud@inria.fr>	2	Eigen/src/Eigenvalues/GeneralizedEigenSolver.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2013 Christian Seiler <christian@iwakd.de>	10	unsupported/Eigen/CXX11/src/Tensor/Tensor.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2013 Christoph Hertzberg <chtz@informatik.uni-bremen.de>	1	unsupported/test/autodiff_scalar.cpp
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2013 Desire Nuentsa <desire.nuentsa_wakam@inria.fr>	1	unsupported/Eigen/src/SparseExtra/BlockSparseMatrix.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2013 Désiré Nuentsa-Wakam <desire.nuentsa_wakam@inria.fr>	1	test/sparse_basic.cpp
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2013 Gael Guennebaud <gael.guennebaud@inria.fr>	3	test/ref.cpp
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2013 Gauthier Brun <brun.gauthier@gmail.com>	4	Eigen/src/SVD/BDCSVD.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2013 Hauke Heibel <hauke.heibel@gmail.com>	2	test/dense_storage.cpp
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2013 Jean Ceccato <jean.ceccato@ensimag.fr>	4	Eigen/src/SVD/BDCSVD.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2013 Jitse Niesen <jitse@maths.leeds.ac.uk>	1	Eigen/src/SVD/BDCSVD.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2013 Nicolas Carre <nicolas.carre@ensimag.fr>	4	Eigen/src/SVD/BDCSVD.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2013 Pavel Holoborodko <pavel@holoborodko.com>	1	Eigen/src/Core/util/Memory.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2013 Pierre Zoppitelli <pierre.zoppitelli@ensimag.fr>	4	Eigen/src/SVD/BDCSVD.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2013-2014 Gael Guennebaud <gael.guennebaud@inria.fr>	2	Eigen/src/SVD/JacobiSVD.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2013-2016 Gael Guennebaud <gael.guennebaud@inria.fr>	1	Eigen/src/misc/RealSvd2x2.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2014 Benoit Steiner (benoit.steiner.goog@gmail.com)	2	Eigen/src/Core/arch/AVX/Complex.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2014 Benoit Steiner <benoit.steiner.goog@gmail.com>	87	Eigen/src/Core/arch/GPU/Complex.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2014 Eric Martin <eric@ericmart.in>	1	unsupported/Eigen/CXX11/src/Tensor/TensorContractionGpu.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2014 Gael Guennebaud <gael.guennebaud@inria.fr>	10	Eigen/src/Core/Solve.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2014 Jianwei Cui <thucjw@gmail.com>	2	unsupported/test/cxx11_tensor_fft.cpp
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2014 Navdeep Jaitly <ndjaitly@google.com and	1	unsupported/test/cxx11_tensor_reverse.cpp
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2014 Navdeep Jaitly <ndjaitly@google.com>	1	unsupported/Eigen/CXX11/src/Tensor/TensorReverse.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2014 Pedro Gonnet (pedro.gonnet@gmail.com)	4	Eigen/src/Core/MathFunctionsImpl.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2014 yoco <peter.xiau@gmail.com>	2	Eigen/src/Core/Reshaped.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2014-2015 Benoit Steiner <benoit.steiner.goog@gmail.com>	3	unsupported/Eigen/CXX11/src/Tensor/TensorContractionGpu.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2014-2015 Gael Guennebaud <gael.guennebaud@inria.fr>	1	test/svd_fill.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2014-2017 Gael Guennebaud <gael.guennebaud@inria.fr>	1	Eigen/src/SVD/BDCSVD.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2014-2019 Gael Guennebaud <gael.guennebaud@inria.fr>	1	Eigen/src/Core/Inverse.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2015	2	unsupported/test/cxx11_tensor_reduction_sycl.cpp
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2015 Benoit Jacob <benoitjacob@google.com>	2	bench/analyze-blocking-sizes.cpp
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2015 Benoit Steiner <benoit.steiner.goog@gmail.com>	13	Eigen/src/Core/arch/AVX/TypeCasting.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2015 Eugene Brevdo <ebrevdo@gmail.com>	3	unsupported/Eigen/CXX11/src/Tensor/TensorArgMax.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2015 Eugene Brevdo <ebrevdo@google.com>	1	unsupported/test/cxx11_tensor_argmax.cpp
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2015 Gael Guennebaud <gael.guennebaud@inria.fr>	15	Eigen/src/Core/Assign_MKL.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2015 Jianwei Cui <thucjw@gmail.com>	1	unsupported/Eigen/CXX11/src/Tensor/TensorFFT.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2015 Ke Yang <yangke@gmail.com>	2	unsupported/Eigen/CXX11/src/Tensor/TensorInflation.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2015 Navdeep Jaitly <ndjaitly@google.com>	1	unsupported/Eigen/CXX11/src/Tensor/TensorContractionGpu.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2015 Tal Hadad <tal_hd@hotmail.com>	3	unsupported/Eigen/src/EulerAngles/EulerAngles.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2015 Vijay Vasudevan <vrv@google.com>	1	unsupported/test/cxx11_tensor_notification.cpp
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2015-2016 Gael Guennebaud <gael.guennebaud@inria.fr>	2	test/incomplete_cholesky.cpp
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2016	26	bench/tensors/tensor_contract_sycl_bench.cc
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2016 Benoit Steiner (benoit.steiner.goog@gmail.com)	1	Eigen/src/Core/arch/AVX512/PacketMath.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2016 Benoit Steiner <benoit.steiner.goog@gmail.com>	11	Eigen/src/Core/arch/GPU/TypeCasting.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2016 Dmitry Vyukov <dvyukov@google.com>	6	Eigen/src/ThreadPool/EventCount.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2016 Eugene Brevdo <ebrevdo@gmail.com>	5	Eigen/src/Core/CwiseTernaryOp.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2016 Gael Guennebaud <gael.guennebaud@inria.fr>	14	Eigen/src/Core/MathFunctionsImpl.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2016 Igor Babuschkin <igor@babuschk.in>	2	unsupported/Eigen/CXX11/src/Tensor/TensorScan.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2016 Konstantinos Margaritis <markos@freevec.org>	4	Eigen/src/Core/arch/AltiVec/MathFunctions.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2016 Mehdi Goli, Codeplay Software Ltd <eigen@codeplay.com>	1	unsupported/Eigen/CXX11/src/Tensor/TensorReduction.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2016 Pedro Gonnet (pedro.gonnet@gmail.com)	1	Eigen/src/Core/arch/AVX512/MathFunctions.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2016 Rasmus Munk Larsen (rmlarsen@google.com)	1	Eigen/src/Core/ConditionEstimator.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2016 Rasmus Munk Larsen <rmlarsen@google.com>	2	Eigen/src/QR/CompleteOrthogonalDecomposition.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2016 Tobias Wood <tobias@spinicist.org.uk>	1	Eigen/src/Eigenvalues/GeneralizedEigenSolver.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2017 Benoit Steiner <benoit.steiner.goog@gmail.com>	1	unsupported/Eigen/CXX11/src/Tensor/TensorTrace.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2017 Gael Guennebaud <gael.guennebaud@inria.fr>	13	Eigen/src/Core/ArithmeticSequence.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2017 Gagan Goel <gagan.nith@gmail.com>	2	unsupported/Eigen/CXX11/src/Tensor/TensorTrace.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2017 Kyle Macfarlan <kyle.macfarlan@gmail.com>	1	Eigen/src/KLUSupport/KLUSupport.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2017 Viktor Csomor <viktor.csomor@gmail.com>	1	unsupported/test/cxx11_tensor_move.cpp
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2018 Andy Davis <andydavis@google.com>	1	unsupported/test/cxx11_tensor_block_access.cpp
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2018 David Hyde <dabh@stanford.edu>	1	unsupported/Eigen/src/IterativeSolvers/MINRES.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2018 Deven Desai <deven.desai.amd@gmail.com>	2	unsupported/Eigen/CXX11/src/Tensor/TensorGpuHipCudaDefines.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2018 Eugene Zhulenev <ezhulenev@google.com>	2	unsupported/test/cxx11_tensor_block_access.cpp
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2018 Gael Guennebaud <gael.guennebaud@inria.fr>	3	Eigen/src/Core/StlIterators.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2018 Mehdi Goli <eigen@codeplay.com> Codeplay Software Ltd.	1	unsupported/Eigen/CXX11/src/Tensor/TensorRandom.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2018 Rasmus Munk Larsen <rmlarsen@google.com>	2	Eigen/src/Core/arch/NEON/TypeCasting.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2018 Wave Computing, Inc.	3	Eigen/src/Core/arch/MSA/Complex.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2018-2019 Gael Guennebaud <gael.guennebaud@inria.fr>	1	test/stl_iterators.cpp
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2019 David Tellenbach <david.tellenbach@tellnotes.org>	2	test/diagonal_matrix_variadic_ctor.cpp
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2019 Gael Guennebaud <gael.guennebaud@inria.fr>	3	Eigen/src/Core/arch/Default/GenericPacketMathFunctionsFwd.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2019 Joel Holdsworth <joel.holdsworth@vcatechnology.com>	1	test/io.cpp
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2019 Rasmus Munk Larsen <rmlarsen@google.com>	2	Eigen/src/Core/arch/AVX512/TypeCasting.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2020 Adithya Vijaykumar	2	unsupported/Eigen/src/IterativeSolvers/BiCGSTABL.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2020 Antonio Sanchez <cantonios@google.com>	1	Eigen/src/Core/arch/NEON/TypeCasting.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2020 C. Antonio Sanchez <cantonios@google.com>	1	test/random_without_cast_overflow.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2020 Chris Schoutrop <c.e.m.schoutrop@tue.nl>	3	unsupported/Eigen/src/IterativeSolvers/BiCGSTABL.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2020 Everton Constantino (everton.constantino@ibm.com)	2	Eigen/src/Core/arch/AltiVec/MatrixProduct.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2020 Everton Constantino <everton.constantino@ibm.com>	1	test/blasutil.cpp
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2020 Jan van Dijk <j.v.dijk@tue.nl>	3	unsupported/Eigen/src/IterativeSolvers/BiCGSTABL.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2020 Jens Wehner <j.wehner@esciencecenter.nl>	3	unsupported/Eigen/src/IterativeSolvers/BiCGSTABL.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2020 Lex Kuijpers <l.kuijpers@student.tue.nl>	1	unsupported/Eigen/src/IterativeSolvers/IDRSTABL.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2020 Mischa Senders <m.j.senders@student.tue.nl>	1	unsupported/Eigen/src/IterativeSolvers/IDRSTABL.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2020 Sebastien Boisvert <seb@boisvert.info>	2	bench/bench_move_semantics.cpp
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2020, Arm Limited and Contributors	5	Eigen/src/Core/arch/SVE/MathFunctions.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2021 Andrew Johnson <andrew.johnson@arjohnsonau.com>	1	test/unaryviewstride.cpp
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2021 C. Antonio Sanchez <cantonios@google.com>	1	Eigen/src/Core/arch/GPU/Complex.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2021 Chip Kerchner (chip.kerchner@ibm.com)	3	Eigen/src/Core/arch/AltiVec/MatrixProduct.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2021 Erik Schultheis <erik.schultheis@aalto.fi>	1	Eigen/src/misc/lapacke_helpers.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2021 Huang, Zhaoquan <zhaoquan2008@hotmail.com>	1	debug/lldb/eigenlldb.py
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2021 Kolja Brix <kolja.brix@rwth-aachen.de>	2	test/random_matrix.cpp
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2021 The Eigen Team	4	Eigen/src/Core/arch/GPU/Tuple.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2022 Alex Richardson <alexrichardson@google.com>	1	test/constexpr.cpp
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2022 Intel Corporation	3	Eigen/src/Core/arch/AVX512/GemmKernel.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2022 Julian Kent <jkflying@gmail.com>	1	unsupported/Eigen/src/SparseExtra/SparseInverse.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2022 Melven Roehrig-Zoellner <Melven.Roehrig-Zoellner@DLR.de>	1	Eigen/src/SVD/BDCSVD_LAPACKE.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2022, The Eigen authors.	1	Eigen/src/Core/util/Assert.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2023	2	test/sycl_basic.cpp
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2023 Chip Kerchner (chip.kerchner@ibm.com)	1	Eigen/src/Core/arch/AltiVec/TypeCasting.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) 2023 Juraj Oršulić, University of Zagreb <juraj.orsulic@fer.hr>	2	Eigen/src/Geometry/EulerAngles.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) EDF R&D, lun sep 30 14:23:15 CEST 2002	3	bench/btl/data/mean.cxx
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) EDF R&D, lun sep 30 14:23:23 CEST 2002	1	bench/btl/libs/STL/main.cpp
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) EDF R&D, lun sep 30 14:23:27 CEST 2002	1	bench/btl/libs/ublas/main.cpp
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) EDF R&D, lun sep 30 14:23:28 CEST 2002	1	bench/btl/libs/BLAS/main.cpp
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(C) EDF R&D, lun sep 30 14:23:30 CEST 2002	3	bench/btl/libs/blitz/btl_blitz.cpp
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(c) 1994 by Xerox Corporation. All rights reserved.	12	Eigen/src/SparseCore/SparseColEtree.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(c) 1998-2003 by the University of Florida.	1	Eigen/src/OrderingMethods/Eigen_Colamd.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(c) 1998-2010	1	bench/eig33.cpp
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(c) 2001 Intel Corporation.	1	Eigen/src/LU/arch/InverseSize4.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(c) 2006, 2007 Montel Laurent, <montel@kde.org>	4	bench/btl/cmake/FindBLAZE.cmake
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(c) 2006, Montel Laurent, <montel@kde.org>	1	bench/btl/cmake/FindBlitz.cmake
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(c) 2006, Timothy A. Davis.	1	Eigen/src/OrderingMethods/Amd.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(c) 2007, Alexander Neundorf, <neundorf@kde.org>	1	bench/btl/cmake/MacroOptionalAddSubdirectory.cmake
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(c) 2007, Allen Winter, <winter@kde.org>	1	bench/btl/cmake/FindBlitz.cmake
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(c) 2008, 2009 Gael Guennebaud, <g.gael@free.fr>	1	cmake/FindMPFR.cmake
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(c) 2009-2014 The University of Tennessee and The University	6	cmake/FindBLASEXT.cmake
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(c) 2010 Benoit Jacob <jacob.benoit.1@gmail.com>	1	cmake/FindStandardMathLibrary.cmake
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(c) 2010 Jitse Niesen, <jitse@maths.leeds.ac.uk>	1	cmake/FindMPFR.cmake
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(c) 2010, Intel Corp.	1	Eigen/src/misc/lapacke.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(c) 2011, Intel Corporation. All rights reserved.	20	Eigen/src/Cholesky/LLT_LAPACKE.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(c) 2011-2014, Willow Garage, Inc.	1	Eigen/src/Geometry/AlignedBox.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(c) 2012-2014 Bordeaux INP, CNRS (LaBRI UMR 5800), Inria, Univ. Bordeaux. All rights reserved.	6	cmake/FindBLASEXT.cmake
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(c) 2012-2014 Inria. All rights reserved.	4	cmake/FindHWLOC.cmake
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(c) 2012-2016 Inria. All rights reserved.	2	cmake/FindBLASEXT.cmake
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(c) 2014-2015, Open Source Robotics Foundation	1	Eigen/src/Geometry/AlignedBox.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(c) 2020 The Eigen Authors.	1	cmake/FindMPREAL.cmake
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(c) 2021, NVIDIA CORPORATION. All rights reserved.	1	Eigen/src/Core/MathFunctions.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	(c) Fabian Giesen, 2016	1	Eigen/src/Core/arch/Default/Half.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	1984, 1987, 1992, 2000 by Stephen L. Moshier	2	unsupported/Eigen/src/SpecialFunctions/BesselFunctionsImpl.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	1985, 1987, 1992 by Stephen L. Moshier	1	unsupported/Eigen/src/SpecialFunctions/SpecialFunctionsImpl.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	2003-2009 Mark Borgerding	1	unsupported/Eigen/src/FFT/ei_kissfft_impl.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	2009-2020 The VOTCA Development Team (http://www.votca.org)	1	cmake/FindCLANG_FORMAT.cmake
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	2012 Cedric Castagnede	6	cmake/FindBLASEXT.cmake
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	2012-2013 Emmanuel Agullo	6	cmake/FindBLASEXT.cmake
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	2012-2013 Inria	6	cmake/FindBLASEXT.cmake
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	2012-2013 Mathieu Faverge	6	cmake/FindBLASEXT.cmake
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	2013 Florent Pruvost	4	cmake/FindHWLOC.cmake
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	2013-2016 Florent Pruvost	2	cmake/FindBLASEXT.cmake
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	2016-2018 Codeplay Software Ltd.	1	cmake/FindComputeCpp.cmake
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	2017 The TensorFlow Authors. All Rights Reserved.	1	Eigen/src/Core/arch/Default/BFloat16.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	Burt Garbow - Argonne National Laboratory	5	unsupported/Eigen/src/LevenbergMarquardt/LMcovar.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	EDF 2001	1	bench/btl/generic_bench/utils/utilities.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	Jorge More - Argonne National Laboratory	5	unsupported/Eigen/src/LevenbergMarquardt/LMcovar.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	Ken Hillstrom - Argonne National Laboratory	5	unsupported/Eigen/src/LevenbergMarquardt/LMcovar.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/AudioDSPTools/Dependencies/eigen	OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT,	1	Eigen/src/Geometry/AlignedBox.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 1997-2020 by Dimitri van Heesch	1	doc/eigen_navtree_hacks.js
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2001 Intel Corporation	1	Eigen/src/LU/arch/InverseSize4.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 20010-2011 Hauke Heibel <hauke.heibel@gmail.com>	3	unsupported/Eigen/src/Splines/Spline.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2006-2008 Benoit Jacob <jacob.benoit.1@gmail.com>	43	Eigen/src/Core/CommaInitializer.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2006-2008, 2010 Benoit Jacob <jacob.benoit.1@gmail.com>	1	Eigen/src/Core/Dot.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2006-2009 Benoit Jacob <jacob.benoit.1@gmail.com>	4	Eigen/src/Core/DenseStorage.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2006-2010 Benoit Jacob <jacob.benoit.1@gmail.com>	11	Eigen/src/Core/Assign.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2007 Julien Pommier	5	Eigen/src/Core/arch/AltiVec/MathFunctions.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2007 Michael Olbrich <michael.olbrich@gmx.net>	1	Eigen/src/Core/Assign.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2007-2009 Benoit Jacob <jacob.benoit.1@gmail.com>	5	Eigen/src/Core/Diagonal.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2007-2010 Benoit Jacob <jacob.benoit.1@gmail.com>	4	Eigen/src/Core/DenseBase.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2008 Benoit Jacob <jacob.benoit.1@gmail.com>	21	Eigen/src/Core/TriangularMatrix.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2008 Daniel Gomez Ferro <dgomezferro@gmail.com>	1	test/sparse_basic.cpp
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2008 Gael Guennebaud <g.gael@free.fr>	1	unsupported/test/forward_adolc.cpp
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2008 Gael Guennebaud <gael.guennebaud@inria.fr>	82	Eigen/src/Cholesky/LLT.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2008 Guillaume Saupin <guillaume.saupin@cea.fr>	1	unsupported/Eigen/src/Skyline/SkylineInplaceLU.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2008-2009 Benoit Jacob <jacob.benoit.1@gmail.com>	2	Eigen/src/Core/util/Memory.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2008-2009 Gael Guennebaud <gael.guennebaud@inria.fr>	35	Eigen/src/Core/Matrix.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2008-2009 Guillaume Saupin <guillaume.saupin@cea.fr>	4	unsupported/Eigen/src/Skyline/SkylineMatrix.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2008-2010 Benoit Jacob <jacob.benoit.1@gmail.com>	1	Eigen/src/LU/InverseImpl.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2008-2010 Gael Guennebaud <g.gael@free.fr>	1	unsupported/test/sparse_extra.cpp
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2008-2010 Gael Guennebaud <gael.guennebaud@inria.fr>	18	Eigen/src/CholmodSupport/CholmodSupport.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2008-2011 Gael Guennebaud <gael.guennebaud@inria.fr>	8	Eigen/src/Cholesky/LDLT.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2008-2012 Gael Guennebaud <gael.guennebaud@inria.fr>	4	Eigen/src/SparseCholesky/SimplicialCholesky.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2008-2014 Gael Guennebaud <gael.guennebaud@inria.fr>	16	Eigen/src/Core/CoreIterators.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2008-2015 Gael Guennebaud <gael.guennebaud@inria.fr>	13	Eigen/src/Core/util/Constants.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2008-2016 Gael Guennebaud <gael.guennebaud@inria.fr>	4	Eigen/src/Core/functors/NullaryFunctors.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2008-2016 Konstantinos Margaritis <markos@freevec.org>	1	Eigen/src/Core/arch/AltiVec/PacketMath.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2008-2017 Gael Guennebaud <gael.guennebaud@inria.fr>	1	Eigen/src/Core/Reshaped.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2008-2018 Gael Guennebaud <gael.guennebaud@inria.fr>	1	Eigen/src/Core/util/ConfigureVectorization.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2008-2019 Gael Guennebaud <gael.guennebaud@inria.fr>	1	Eigen/src/Core/VectorwiseOp.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2009 Benjamin Schindler <bschindler@inf.ethz.ch>	1	debug/gdb/printers.py
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2009 Benoit Jacob <jacob.benoit.1@gmail.com>	26	Eigen/src/Cholesky/LDLT.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2009 Claire Maurice	2	Eigen/src/Eigenvalues/ComplexEigenSolver.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2009 Gael Guennebaud <g.gael@free.fr>	2	unsupported/test/alignedvector3.cpp
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2009 Gael Guennebaud <gael.guennebaud@inria.fr>	39	Eigen/src/Core/Array.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2009 Guillaume Saupin <guillaume.saupin@cea.fr>	1	unsupported/Eigen/src/Skyline/SkylineUtil.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2009 Hauke Heibel <hauke.heibel@gmail.com>	3	Eigen/src/Geometry/Umeyama.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2009 Hauke Heibel <hauke.heibel@googlemail.com>	4	Eigen/src/StlSupport/StdDeque.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2009 Ilya Baran <ibaran@mit.edu>	3	unsupported/Eigen/src/BVH/BVAlgorithms.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2009 Jitse Niesen <jitse@maths.leeds.ac.uk>	1	unsupported/test/matrix_exponential.cpp
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2009 Keir Mierle <mierle@gmail.com>	2	Eigen/src/Cholesky/LDLT.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2009 Kenneth Riddile <kfriddile@yahoo.com>	1	Eigen/src/Core/util/Memory.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2009 Mark Borgerding mark a borgerding net	4	bench/benchFFT.cpp
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2009 Mathieu Gautier <mathieu.gautier@cea.fr>	2	Eigen/src/Geometry/Quaternion.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2009 Ricard Marxer <email@ricardmarxer.com>	2	Eigen/src/Core/Reverse.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2009 Rohit Garg <rpg.314@gmail.com>	2	Eigen/src/Geometry/arch/Geometry_SIMD.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2009 Thomas Capricelli <orzel@freehackers.org>	9	unsupported/Eigen/src/LevenbergMarquardt/LMonestep.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2009, 2010, 2013 Jitse Niesen <jitse@maths.leeds.ac.uk>	1	unsupported/Eigen/src/MatrixFunctions/MatrixExponential.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2009-2010 Benoit Jacob <jacob.benoit.1@gmail.com>	5	Eigen/src/Core/ReturnByValue.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2009-2010 Gael Guennebaud <gael.guennebaud@inria.fr>	19	Eigen/src/Core/ArrayWrapper.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2009-2011 Jitse Niesen <jitse@maths.leeds.ac.uk>	1	unsupported/test/matrix_functions.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2009-2011, 2013 Jitse Niesen <jitse@maths.leeds.ac.uk>	1	unsupported/Eigen/src/MatrixFunctions/MatrixFunction.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2009-2014 Gael Guennebaud <gael.guennebaud@inria.fr>	7	Eigen/src/Core/Transpose.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2009-2015 Gael Guennebaud <gael.guennebaud@inria.fr>	4	Eigen/src/Core/PermutationMatrix.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2009-2019 Gael Guennebaud <gael.guennebaud@inria.fr>	1	Eigen/src/Core/arch/Default/GenericPacketMathFunctions.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2010 Benoit Jacob <jacob.benoit.1@gmail.com>	8	Eigen/src/Core/GlobalFunctions.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2010 Daniel Lowengrub <lowdanie@gmail.com>	1	Eigen/src/SparseCore/SparseView.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2010 Gael Guennebaud <gael.guennebaud@inria.fr>	11	Eigen/src/Core/arch/AltiVec/Complex.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2010 Hauke Heibel <hauke.heibel@gmail.com>	8	Eigen/src/Core/util/Memory.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2010 Jitse Niesen <jitse@maths.leeds.ac.uk>	9	Eigen/src/Eigenvalues/GeneralizedSelfAdjointEigenSolver.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2010 Konstantinos Margaritis <markos@freevec.org>	2	Eigen/src/Core/arch/NEON/Complex.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2010 Manuel Yguel <manuel.yguel@gmail.com>	5	unsupported/Eigen/src/Polynomials/Companion.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2010 Thomas Capricelli <orzel@freehackers.org>	1	Eigen/src/Core/util/Memory.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2010 Vincent Lejeune	2	Eigen/src/Householder/BlockHouseholder.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2010, 2013 Jitse Niesen <jitse@maths.leeds.ac.uk>	1	unsupported/Eigen/src/MatrixFunctions/StemFunction.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2010,2012 Jitse Niesen <jitse@maths.leeds.ac.uk>	8	Eigen/src/Eigenvalues/ComplexEigenSolver.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2010-2011 Gael Guennebaud <gael.guennebaud@inria.fr>	3	Eigen/src/Core/Transpositions.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2010-2011 Hauke Heibel <heibel@gmail.com>	1	unsupported/test/splines.cpp
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2010-2011 Jitse Niesen <jitse@maths.leeds.ac.uk>	1	test/nullary.cpp
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2010-2013 Hauke Heibel <hauke.heibel@gmail.com>	1	Eigen/src/Core/DenseStorage.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2010-2014 Gael Guennebaud <gael.guennebaud@inria.fr>	1	lapack/lapack_common.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2010-2016 Gael Guennebaud <gael.guennebaud@inria.fr>	1	Eigen/src/Core/GlobalFunctions.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2010-2016 Konstantinos Margaritis <markos@freevec.org>	1	Eigen/src/Core/arch/AltiVec/Complex.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2010-2017 Gael Guennebaud <gael.guennebaud@inria.fr>	1	test/product_mmtr.cpp
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2011 Andreas Platen <andiplaten@gmx.de>	2	unsupported/Eigen/src/KroneckerProduct/KroneckerTensorProduct.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2011 Benoit Jacob <jacob.benoit.1@gmail.com>	7	Eigen/src/Core/AssignEvaluator.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2011 Chen-Pang He <jdh8@ms63.hinet.net>	1	unsupported/Eigen/src/MatrixFunctions/MatrixLogarithm.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2011 Gael Guennebaud <g.gael@free.fr>	15	test/bicgstab.cpp
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2011 Gael Guennebaud <gael.guennebaud@inria.fr>	6	blas/BandTriangularSolver.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2011 Jitse Niesen <jitse@maths.leeds.ac.uk>	2	Eigen/src/Core/ProductEvaluators.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2011 Kolja Brix <brix@igpm.rwth-aachen.de>	2	unsupported/Eigen/src/KroneckerProduct/KroneckerTensorProduct.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2011 Timothy E. Holy <tim.holy@gmail.com >	1	Eigen/src/Cholesky/LDLT.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2011, 2013 Chen-Pang He <jdh8@ms63.hinet.net>	1	unsupported/Eigen/src/MatrixFunctions/MatrixExponential.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2011, 2013 Jitse Niesen <jitse@maths.leeds.ac.uk>	2	unsupported/Eigen/src/MatrixFunctions/MatrixLogarithm.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2011-2012 Jitse Niesen <jitse@maths.leeds.ac.uk>	2	Eigen/src/Core/AssignEvaluator.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2011-2014 Gael Guennebaud <gael.guennebaud@inria.fr>	8	Eigen/src/Core/AssignEvaluator.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2011-2015 Gael Guennebaud <gael.guennebaud@inria.fr>	1	test/sparse_permutations.cpp
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2011-2018 Gael Guennebaud <gael.guennebaud@inria.fr>	2	Eigen/src/Core/PartialReduxEvaluator.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2012 Alexey Korepanov <kaikaikai@yandex.ru>	2	Eigen/src/Eigenvalues/RealQZ.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2012 Chen-Pang He <jdh8@ms63.hinet.net>	8	blas/GeneralRank1Update.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2012 David Harmon <dharmon@gmail.com>	1	unsupported/Eigen/src/Eigenvalues/ArpackSelfAdjointEigenSolver.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2012 Desire NUENTSA WAKAM <desire.nuentsa_wakam@inria.fr	1	unsupported/Eigen/src/IterativeSolvers/Scaling.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2012 Desire NUENTSA WAKAM <desire.nuentsa_wakam@inria.fr>	2	unsupported/Eigen/src/SparseExtra/MarketIO.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2012 Desire Nuentsa <desire.nuentsa_wakam@inria.fr>	5	Eigen/src/SPQRSupport/SuiteSparseQRSupport.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2012 Desire Nuentsa Wakam <desire.nuentsa_wakam@inria.fr>	3	Eigen/src/OrderingMethods/Eigen_Colamd.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2012 Désiré Nuentsa-Wakam <desire.nuentsa_wakam@inria.fr>	30	Eigen/src/IterativeLinearSolvers/BiCGSTAB.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2012 Gael Guennebaud <gael.guennebaud@inria.fr>	8	Eigen/src/Core/Ref.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2012 Giacomo Po <gpo@ucla.edu>	2	unsupported/Eigen/src/IterativeSolvers/MINRES.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2012 Keir Mierle <mierle@gmail.com>	1	scripts/relicense.py
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2012 Kolja Brix <brix@igpm.rwth-aaachen.de>	3	unsupported/test/bicgstabl.cpp
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2012 The Android Open Source Project	2	bench/tensors/benchmark.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2012 desire Nuentsa <desire.nuentsa_wakam@inria.fr	2	unsupported/test/dgmres.cpp
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2012, 2013 Chen-Pang He <jdh8@ms63.hinet.net>	2	unsupported/Eigen/src/MatrixFunctions/MatrixPower.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2012, 2014 Kolja Brix <brix@igpm.rwth-aaachen.de>	1	unsupported/Eigen/src/IterativeSolvers/GMRES.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2012-2013 Desire Nuentsa <desire.nuentsa_wakam@inria.fr>	1	Eigen/src/SparseQR/SparseQR.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2012-2014 Gael Guennebaud <gael.guennebaud@inria.fr>	2	Eigen/src/SparseLU/SparseLU.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2012-2016 Gael Guennebaud <gael.guennebaud@inria.fr>	2	Eigen/src/Eigenvalues/GeneralizedEigenSolver.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2013 Christian Seiler <christian@iwakd.de>	11	unsupported/Eigen/CXX11/src/Tensor/Tensor.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2013 Christoph Hertzberg <chtz@informatik.uni-bremen.de>	1	unsupported/test/autodiff_scalar.cpp
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2013 Desire Nuentsa <desire.nuentsa_wakam@inria.fr>	1	unsupported/Eigen/src/SparseExtra/BlockSparseMatrix.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2013 Désiré Nuentsa-Wakam <desire.nuentsa_wakam@inria.fr>	1	test/sparse_basic.cpp
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2013 Gael Guennebaud <gael.guennebaud@inria.fr>	3	test/ref.cpp
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2013 Gauthier Brun <brun.gauthier@gmail.com>	4	Eigen/src/SVD/BDCSVD.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2013 Hauke Heibel <hauke.heibel@gmail.com>	2	test/dense_storage.cpp
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2013 Jean Ceccato <jean.ceccato@ensimag.fr>	4	Eigen/src/SVD/BDCSVD.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2013 Jitse Niesen <jitse@maths.leeds.ac.uk>	1	Eigen/src/SVD/BDCSVD.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2013 Nicolas Carre <nicolas.carre@ensimag.fr>	4	Eigen/src/SVD/BDCSVD.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2013 Pavel Holoborodko <pavel@holoborodko.com>	1	Eigen/src/Core/util/Memory.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2013 Pierre Zoppitelli <pierre.zoppitelli@ensimag.fr>	4	Eigen/src/SVD/BDCSVD.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2013-2014 Gael Guennebaud <gael.guennebaud@inria.fr>	2	Eigen/src/SVD/JacobiSVD.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2013-2016 Gael Guennebaud <gael.guennebaud@inria.fr>	1	Eigen/src/misc/RealSvd2x2.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2014 Benoit Steiner (benoit.steiner.goog@gmail.com)	2	Eigen/src/Core/arch/AVX/Complex.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2014 Benoit Steiner <benoit.steiner.goog@gmail.com>	87	Eigen/src/Core/arch/GPU/Complex.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2014 Eric Martin <eric@ericmart.in>	1	unsupported/Eigen/CXX11/src/Tensor/TensorContractionGpu.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2014 Gael Guennebaud <gael.guennebaud@inria.fr>	10	Eigen/src/Core/Solve.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2014 Jianwei Cui <thucjw@gmail.com>	2	unsupported/test/cxx11_tensor_fft.cpp
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2014 Navdeep Jaitly <ndjaitly@google.com and	1	unsupported/test/cxx11_tensor_reverse.cpp
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2014 Navdeep Jaitly <ndjaitly@google.com>	1	unsupported/Eigen/CXX11/src/Tensor/TensorReverse.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2014 Pedro Gonnet (pedro.gonnet@gmail.com)	4	Eigen/src/Core/MathFunctionsImpl.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2014 yoco <peter.xiau@gmail.com>	2	Eigen/src/Core/Reshaped.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2014-2015 Benoit Steiner <benoit.steiner.goog@gmail.com>	3	unsupported/Eigen/CXX11/src/Tensor/TensorContractionGpu.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2014-2015 Gael Guennebaud <gael.guennebaud@inria.fr>	1	test/svd_fill.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2014-2017 Gael Guennebaud <gael.guennebaud@inria.fr>	1	Eigen/src/SVD/BDCSVD.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2014-2019 Gael Guennebaud <gael.guennebaud@inria.fr>	1	Eigen/src/Core/Inverse.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2015	2	unsupported/test/cxx11_tensor_reduction_sycl.cpp
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2015 Benoit Jacob <benoitjacob@google.com>	2	bench/analyze-blocking-sizes.cpp
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2015 Benoit Steiner <benoit.steiner.goog@gmail.com>	13	Eigen/src/Core/arch/AVX/TypeCasting.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2015 Eugene Brevdo <ebrevdo@gmail.com>	3	unsupported/Eigen/CXX11/src/Tensor/TensorArgMax.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2015 Eugene Brevdo <ebrevdo@google.com>	1	unsupported/test/cxx11_tensor_argmax.cpp
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2015 Gael Guennebaud <gael.guennebaud@inria.fr>	15	Eigen/src/Core/Assign_MKL.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2015 Jianwei Cui <thucjw@gmail.com>	1	unsupported/Eigen/CXX11/src/Tensor/TensorFFT.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2015 Ke Yang <yangke@gmail.com>	2	unsupported/Eigen/CXX11/src/Tensor/TensorInflation.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2015 Navdeep Jaitly <ndjaitly@google.com>	1	unsupported/Eigen/CXX11/src/Tensor/TensorContractionGpu.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2015 Tal Hadad <tal_hd@hotmail.com>	3	unsupported/Eigen/src/EulerAngles/EulerAngles.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2015 Vijay Vasudevan <vrv@google.com>	1	unsupported/test/cxx11_tensor_notification.cpp
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2015-2016 Gael Guennebaud <gael.guennebaud@inria.fr>	1	test/incomplete_cholesky.cpp
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2016	26	bench/tensors/tensor_contract_sycl_bench.cc
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2016 Benoit Steiner (benoit.steiner.goog@gmail.com)	1	Eigen/src/Core/arch/AVX512/PacketMath.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2016 Benoit Steiner <benoit.steiner.goog@gmail.com>	12	Eigen/src/Core/arch/Default/TypeCasting.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2016 Dmitry Vyukov <dvyukov@google.com>	6	unsupported/Eigen/CXX11/src/ThreadPool/EventCount.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2016 Eugene Brevdo <ebrevdo@gmail.com>	5	Eigen/src/Core/CwiseTernaryOp.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2016 Gael Guennebaud <gael.guennebaud@inria.fr>	14	Eigen/src/Core/MathFunctionsImpl.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2016 Igor Babuschkin <igor@babuschk.in>	2	unsupported/Eigen/CXX11/src/Tensor/TensorScan.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2016 Konstantinos Margaritis <markos@freevec.org>	4	Eigen/src/Core/arch/AltiVec/MathFunctions.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2016 Mehdi Goli, Codeplay Software Ltd <eigen@codeplay.com>	1	unsupported/Eigen/CXX11/src/Tensor/TensorReduction.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2016 Pedro Gonnet (pedro.gonnet@gmail.com)	1	Eigen/src/Core/arch/AVX512/MathFunctions.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2016 Rasmus Munk Larsen (rmlarsen@google.com)	1	Eigen/src/Core/ConditionEstimator.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2016 Rasmus Munk Larsen <rmlarsen@google.com>	2	Eigen/src/QR/CompleteOrthogonalDecomposition.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2016 Tobias Wood <tobias@spinicist.org.uk>	1	Eigen/src/Eigenvalues/GeneralizedEigenSolver.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2017 Benoit Steiner <benoit.steiner.goog@gmail.com>	1	unsupported/Eigen/CXX11/src/Tensor/TensorTrace.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2017 Codeplay Software Limited	1	Eigen/src/Core/arch/SYCL/SyclMemoryModel.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2017 Gael Guennebaud <gael.guennebaud@inria.fr>	13	Eigen/src/Core/ArithmeticSequence.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2017 Gagan Goel <gagan.nith@gmail.com>	2	unsupported/Eigen/CXX11/src/Tensor/TensorTrace.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2017 Kyle Macfarlan <kyle.macfarlan@gmail.com>	1	Eigen/src/KLUSupport/KLUSupport.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2017 Viktor Csomor <viktor.csomor@gmail.com>	1	unsupported/test/cxx11_tensor_move.cpp
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2018 Andy Davis <andydavis@google.com>	1	unsupported/test/cxx11_tensor_block_access.cpp
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2018 David Hyde <dabh@stanford.edu>	1	unsupported/Eigen/src/IterativeSolvers/MINRES.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2018 Deven Desai <deven.desai.amd@gmail.com>	2	unsupported/Eigen/CXX11/src/Tensor/TensorGpuHipCudaDefines.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2018 Eugene Zhulenev <ezhulenev@google.com>	2	unsupported/test/cxx11_tensor_block_access.cpp
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2018 Gael Guennebaud <gael.guennebaud@inria.fr>	3	Eigen/src/Core/StlIterators.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2018 Mehdi Goli <eigen@codeplay.com> Codeplay Software Ltd.	1	unsupported/Eigen/CXX11/src/Tensor/TensorRandom.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2018 Rasmus Munk Larsen <rmlarsen@google.com>	2	Eigen/src/Core/arch/NEON/TypeCasting.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2018 Wave Computing, Inc.	3	Eigen/src/Core/arch/MSA/Complex.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2018-2019 Gael Guennebaud <gael.guennebaud@inria.fr>	1	test/stl_iterators.cpp
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2019 David Tellenbach <david.tellenbach@tellnotes.org>	2	test/diagonal_matrix_variadic_ctor.cpp
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2019 Gael Guennebaud <gael.guennebaud@inria.fr>	3	Eigen/src/Core/arch/Default/GenericPacketMathFunctionsFwd.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2019 Joel Holdsworth <joel.holdsworth@vcatechnology.com>	1	test/io.cpp
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2019 Rasmus Munk Larsen <rmlarsen@google.com>	2	Eigen/src/Core/arch/AVX512/TypeCasting.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2020 Adithya Vijaykumar	2	unsupported/Eigen/src/IterativeSolvers/BiCGSTABL.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2020 Antonio Sanchez <cantonios@google.com>	1	Eigen/src/Core/arch/NEON/TypeCasting.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2020 C. Antonio Sanchez <cantonios@google.com>	1	test/random_without_cast_overflow.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2020 Chris Schoutrop <c.e.m.schoutrop@tue.nl>	3	unsupported/Eigen/src/IterativeSolvers/BiCGSTABL.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2020 Everton Constantino (everton.constantino@ibm.com)	2	Eigen/src/Core/arch/AltiVec/MatrixProduct.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2020 Everton Constantino <everton.constantino@ibm.com>	1	test/blasutil.cpp
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2020 Jan van Dijk <j.v.dijk@tue.nl>	3	unsupported/Eigen/src/IterativeSolvers/BiCGSTABL.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2020 Jens Wehner <j.wehner@esciencecenter.nl>	3	unsupported/Eigen/src/IterativeSolvers/BiCGSTABL.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2020 Lex Kuijpers <l.kuijpers@student.tue.nl>	1	unsupported/Eigen/src/IterativeSolvers/IDRSTABL.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2020 Mischa Senders <m.j.senders@student.tue.nl>	1	unsupported/Eigen/src/IterativeSolvers/IDRSTABL.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2020 Sebastien Boisvert <seb@boisvert.info>	2	bench/bench_move_semantics.cpp
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2020, Arm Limited and Contributors	5	Eigen/src/Core/arch/SVE/MathFunctions.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2021 Andrew Johnson <andrew.johnson@arjohnsonau.com>	1	test/unaryviewstride.cpp
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2021 C. Antonio Sanchez <cantonios@google.com>	1	Eigen/src/Core/arch/GPU/Complex.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2021 Chip Kerchner (chip.kerchner@ibm.com)	3	Eigen/src/Core/arch/AltiVec/MatrixProduct.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2021 Erik Schultheis <erik.schultheis@aalto.fi>	1	Eigen/src/misc/lapacke_helpers.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2021 Huang, Zhaoquan <zhaoquan2008@hotmail.com>	1	debug/lldb/eigenlldb.py
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2021 Kolja Brix <kolja.brix@rwth-aachen.de>	2	test/random_matrix.cpp
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2021 The Eigen Team	4	Eigen/src/Core/arch/GPU/Tuple.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2022 Alex Richardson <alexrichardson@google.com>	1	test/constexpr.cpp
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2022 Intel Corporation	3	Eigen/src/Core/arch/AVX512/GemmKernel.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2022 Julian Kent <jkflying@gmail.com>	1	unsupported/Eigen/src/SparseExtra/SparseInverse.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2022 Melven Roehrig-Zoellner <Melven.Roehrig-Zoellner@DLR.de>	1	Eigen/src/SVD/BDCSVD_LAPACKE.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) 2022, The Eigen authors.	1	Eigen/src/Core/util/Assert.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) EDF R&D, lun sep 30 14:23:15 CEST 2002	3	bench/btl/data/mean.cxx
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) EDF R&D, lun sep 30 14:23:23 CEST 2002	1	bench/btl/libs/STL/main.cpp
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) EDF R&D, lun sep 30 14:23:27 CEST 2002	1	bench/btl/libs/ublas/main.cpp
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) EDF R&D, lun sep 30 14:23:28 CEST 2002	1	bench/btl/libs/BLAS/main.cpp
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(C) EDF R&D, lun sep 30 14:23:30 CEST 2002	3	bench/btl/libs/blitz/btl_blitz.cpp
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(c) 1994 by Xerox Corporation. All rights reserved.	12	Eigen/src/SparseCore/SparseColEtree.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(c) 1998-2003 by the University of Florida.	1	Eigen/src/OrderingMethods/Eigen_Colamd.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(c) 1998-2010	1	bench/eig33.cpp
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(c) 2001 Intel Corporation.	1	Eigen/src/LU/arch/InverseSize4.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(c) 2006, 2007 Montel Laurent, <montel@kde.org>	4	bench/btl/cmake/FindBLAZE.cmake
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(c) 2006, Montel Laurent, <montel@kde.org>	1	bench/btl/cmake/FindBlitz.cmake
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(c) 2006, Timothy A. Davis.	1	Eigen/src/OrderingMethods/Amd.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(c) 2007, Alexander Neundorf, <neundorf@kde.org>	1	bench/btl/cmake/MacroOptionalAddSubdirectory.cmake
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(c) 2007, Allen Winter, <winter@kde.org>	1	bench/btl/cmake/FindBlitz.cmake
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(c) 2008, 2009 Gael Guennebaud, <g.gael@free.fr>	1	cmake/FindMPFR.cmake
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(c) 2009-2014 The University of Tennessee and The University	6	cmake/FindBLASEXT.cmake
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(c) 2010 Benoit Jacob <jacob.benoit.1@gmail.com>	1	cmake/FindStandardMathLibrary.cmake
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(c) 2010 Jitse Niesen, <jitse@maths.leeds.ac.uk>	1	cmake/FindMPFR.cmake
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(c) 2010, Intel Corp.	1	Eigen/src/misc/lapacke.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(c) 2011, Intel Corporation. All rights reserved.	20	Eigen/src/Cholesky/LLT_LAPACKE.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(c) 2011-2014, Willow Garage, Inc.	1	Eigen/src/Geometry/AlignedBox.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(c) 2012-2014 Bordeaux INP, CNRS (LaBRI UMR 5800), Inria, Univ. Bordeaux. All rights reserved.	6	cmake/FindBLASEXT.cmake
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(c) 2012-2014 Inria. All rights reserved.	4	cmake/FindHWLOC.cmake
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(c) 2012-2016 Inria. All rights reserved.	2	cmake/FindBLASEXT.cmake
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(c) 2014-2015, Open Source Robotics Foundation	1	Eigen/src/Geometry/AlignedBox.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(c) 2020 The Eigen Authors.	1	cmake/FindMPREAL.cmake
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(c) 2021, NVIDIA CORPORATION. All rights reserved.	1	Eigen/src/Core/MathFunctions.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	(c) Fabian Giesen, 2016	1	Eigen/src/Core/arch/Default/Half.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	1984, 1987, 1992, 2000 by Stephen L. Moshier	2	unsupported/Eigen/src/SpecialFunctions/BesselFunctionsImpl.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	1985, 1987, 1992 by Stephen L. Moshier	1	unsupported/Eigen/src/SpecialFunctions/SpecialFunctionsImpl.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	2003-2009 Mark Borgerding	1	unsupported/Eigen/src/FFT/ei_kissfft_impl.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	2009-2020 The VOTCA Development Team (http://www.votca.org)	1	cmake/FindCLANG_FORMAT.cmake
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	2012 Cedric Castagnede	6	cmake/FindBLASEXT.cmake
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	2012-2013 Emmanuel Agullo	6	cmake/FindBLASEXT.cmake
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	2012-2013 Inria	6	cmake/FindBLASEXT.cmake
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	2012-2013 Mathieu Faverge	6	cmake/FindBLASEXT.cmake
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	2013 Florent Pruvost	4	cmake/FindHWLOC.cmake
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	2013-2016 Florent Pruvost	2	cmake/FindBLASEXT.cmake
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	2016-2018 Codeplay Software Ltd.	1	cmake/FindComputeCpp.cmake
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	2017 The TensorFlow Authors. All Rights Reserved.	1	Eigen/src/Core/arch/Default/BFloat16.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	Burt Garbow - Argonne National Laboratory	5	unsupported/Eigen/src/LevenbergMarquardt/LMcovar.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	EDF 2001	1	bench/btl/generic_bench/utils/utilities.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	Jorge More - Argonne National Laboratory	5	unsupported/Eigen/src/LevenbergMarquardt/LMcovar.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	Ken Hillstrom - Argonne National Laboratory	5	unsupported/Eigen/src/LevenbergMarquardt/LMcovar.h
+src/guitarix/trunk/src/NAM/NeuralAmpModelerCore/Dependencies/eigen	OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT,	1	Eigen/src/Geometry/AlignedBox.h
+src/guitarix/trunk/src/RTNeural/RTNeural	(C) 2001 Intel Corporation	1	modules/Eigen/Eigen/src/LU/arch/InverseSize4.h
+src/guitarix/trunk/src/RTNeural/RTNeural	(C) 2006-2008 Benoit Jacob <jacob.benoit.1@gmail.com>	27	modules/Eigen/Eigen/src/Core/CommaInitializer.h
+src/guitarix/trunk/src/RTNeural/RTNeural	(C) 2006-2008, 2010 Benoit Jacob <jacob.benoit.1@gmail.com>	1	modules/Eigen/Eigen/src/Core/Dot.h
+src/guitarix/trunk/src/RTNeural/RTNeural	(C) 2006-2009 Benoit Jacob <jacob.benoit.1@gmail.com>	4	modules/Eigen/Eigen/src/Core/DenseStorage.h
+src/guitarix/trunk/src/RTNeural/RTNeural	(C) 2006-2010 Benoit Jacob <jacob.benoit.1@gmail.com>	7	modules/Eigen/Eigen/src/Core/Assign.h
+src/guitarix/trunk/src/RTNeural/RTNeural	(C) 2007 Julien Pommier	5	modules/Eigen/Eigen/src/Core/arch/AltiVec/MathFunctions.h
+src/guitarix/trunk/src/RTNeural/RTNeural	(C) 2007 Michael Olbrich <michael.olbrich@gmx.net>	1	modules/Eigen/Eigen/src/Core/Assign.h
+src/guitarix/trunk/src/RTNeural/RTNeural	(C) 2007-2009 Benoit Jacob <jacob.benoit.1@gmail.com>	5	modules/Eigen/Eigen/src/Core/Diagonal.h
+src/guitarix/trunk/src/RTNeural/RTNeural	(C) 2007-2010 Benoit Jacob <jacob.benoit.1@gmail.com>	4	modules/Eigen/Eigen/src/Core/DenseBase.h
+src/guitarix/trunk/src/RTNeural/RTNeural	(C) 2008 Benoit Jacob <jacob.benoit.1@gmail.com>	5	modules/Eigen/Eigen/src/Core/TriangularMatrix.h
+src/guitarix/trunk/src/RTNeural/RTNeural	(C) 2008 Gael Guennebaud <gael.guennebaud@inria.fr>	35	modules/Eigen/Eigen/src/Cholesky/LLT.h
+src/guitarix/trunk/src/RTNeural/RTNeural	(C) 2008-2009 Benoit Jacob <jacob.benoit.1@gmail.com>	1	modules/Eigen/Eigen/src/Core/util/Memory.h
+src/guitarix/trunk/src/RTNeural/RTNeural	(C) 2008-2009 Gael Guennebaud <gael.guennebaud@inria.fr>	17	modules/Eigen/Eigen/src/Core/Matrix.h
+src/guitarix/trunk/src/RTNeural/RTNeural	(C) 2008-2010 Benoit Jacob <jacob.benoit.1@gmail.com>	1	modules/Eigen/Eigen/src/LU/InverseImpl.h
+src/guitarix/trunk/src/RTNeural/RTNeural	(C) 2008-2010 Gael Guennebaud <gael.guennebaud@inria.fr>	16	modules/Eigen/Eigen/src/CholmodSupport/CholmodSupport.h
+src/guitarix/trunk/src/RTNeural/RTNeural	(C) 2008-2011 Gael Guennebaud <gael.guennebaud@inria.fr>	4	modules/Eigen/Eigen/src/Cholesky/LDLT.h
+src/guitarix/trunk/src/RTNeural/RTNeural	(C) 2008-2012 Gael Guennebaud <gael.guennebaud@inria.fr>	2	modules/Eigen/Eigen/src/SparseCholesky/SimplicialCholesky.h
+src/guitarix/trunk/src/RTNeural/RTNeural	(C) 2008-2014 Gael Guennebaud <gael.guennebaud@inria.fr>	14	modules/Eigen/Eigen/src/Core/CoreIterators.h
+src/guitarix/trunk/src/RTNeural/RTNeural	(C) 2008-2015 Gael Guennebaud <gael.guennebaud@inria.fr>	12	modules/Eigen/Eigen/src/Core/util/Constants.h
+src/guitarix/trunk/src/RTNeural/RTNeural	(C) 2008-2016 Gael Guennebaud <gael.guennebaud@inria.fr>	4	modules/Eigen/Eigen/src/Core/functors/NullaryFunctors.h
+src/guitarix/trunk/src/RTNeural/RTNeural	(C) 2008-2016 Konstantinos Margaritis <markos@freevec.org>	1	modules/Eigen/Eigen/src/Core/arch/AltiVec/PacketMath.h
+src/guitarix/trunk/src/RTNeural/RTNeural	(C) 2008-2017 Gael Guennebaud <gael.guennebaud@inria.fr>	1	modules/Eigen/Eigen/src/Core/Reshaped.h
+src/guitarix/trunk/src/RTNeural/RTNeural	(C) 2008-2018 Gael Guennebaud <gael.guennebaud@inria.fr>	1	modules/Eigen/Eigen/src/Core/util/ConfigureVectorization.h
+src/guitarix/trunk/src/RTNeural/RTNeural	(C) 2008-2019 Gael Guennebaud <gael.guennebaud@inria.fr>	1	modules/Eigen/Eigen/src/Core/VectorwiseOp.h
+src/guitarix/trunk/src/RTNeural/RTNeural	(C) 2009 Benoit Jacob <jacob.benoit.1@gmail.com>	11	modules/Eigen/Eigen/src/Cholesky/LDLT.h
+src/guitarix/trunk/src/RTNeural/RTNeural	(C) 2009 Claire Maurice	2	modules/Eigen/Eigen/src/Eigenvalues/ComplexEigenSolver.h
+src/guitarix/trunk/src/RTNeural/RTNeural	(C) 2009 Gael Guennebaud <gael.guennebaud@inria.fr>	27	modules/Eigen/Eigen/src/Core/Array.h
+src/guitarix/trunk/src/RTNeural/RTNeural	(C) 2009 Hauke Heibel <hauke.heibel@gmail.com>	1	modules/Eigen/Eigen/src/Geometry/Umeyama.h
+src/guitarix/trunk/src/RTNeural/RTNeural	(C) 2009 Hauke Heibel <hauke.heibel@googlemail.com>	4	modules/Eigen/Eigen/src/StlSupport/StdDeque.h
+src/guitarix/trunk/src/RTNeural/RTNeural	(C) 2009 Keir Mierle <mierle@gmail.com>	1	modules/Eigen/Eigen/src/Cholesky/LDLT.h
+src/guitarix/trunk/src/RTNeural/RTNeural	(C) 2009 Kenneth Riddile <kfriddile@yahoo.com>	1	modules/Eigen/Eigen/src/Core/util/Memory.h
+src/guitarix/trunk/src/RTNeural/RTNeural	(C) 2009 Mathieu Gautier <mathieu.gautier@cea.fr>	1	modules/Eigen/Eigen/src/Geometry/Quaternion.h
+src/guitarix/trunk/src/RTNeural/RTNeural	(C) 2009 Ricard Marxer <email@ricardmarxer.com>	1	modules/Eigen/Eigen/src/Core/Reverse.h
+src/guitarix/trunk/src/RTNeural/RTNeural	(C) 2009 Rohit Garg <rpg.314@gmail.com>	1	modules/Eigen/Eigen/src/Geometry/arch/Geometry_SIMD.h
+src/guitarix/trunk/src/RTNeural/RTNeural	(C) 2009-2010 Benoit Jacob <jacob.benoit.1@gmail.com>	4	modules/Eigen/Eigen/src/Core/ReturnByValue.h
+src/guitarix/trunk/src/RTNeural/RTNeural	(C) 2009-2010 Gael Guennebaud <gael.guennebaud@inria.fr>	12	modules/Eigen/Eigen/src/Core/ArrayWrapper.h
+src/guitarix/trunk/src/RTNeural/RTNeural	(C) 2009-2014 Gael Guennebaud <gael.guennebaud@inria.fr>	2	modules/Eigen/Eigen/src/Core/Transpose.h
+src/guitarix/trunk/src/RTNeural/RTNeural	(C) 2009-2015 Gael Guennebaud <gael.guennebaud@inria.fr>	3	modules/Eigen/Eigen/src/Core/PermutationMatrix.h
+src/guitarix/trunk/src/RTNeural/RTNeural	(C) 2009-2019 Gael Guennebaud <gael.guennebaud@inria.fr>	1	modules/Eigen/Eigen/src/Core/arch/Default/GenericPacketMathFunctions.h
+src/guitarix/trunk/src/RTNeural/RTNeural	(C) 2010 Benoit Jacob <jacob.benoit.1@gmail.com>	5	modules/Eigen/Eigen/src/Core/GlobalFunctions.h
+src/guitarix/trunk/src/RTNeural/RTNeural	(C) 2010 Daniel Lowengrub <lowdanie@gmail.com>	1	modules/Eigen/Eigen/src/SparseCore/SparseView.h
+src/guitarix/trunk/src/RTNeural/RTNeural	(C) 2010 Gael Guennebaud <gael.guennebaud@inria.fr>	8	modules/Eigen/Eigen/src/Core/arch/AltiVec/Complex.h
+src/guitarix/trunk/src/RTNeural/RTNeural	(C) 2010 Hauke Heibel <hauke.heibel@gmail.com>	2	modules/Eigen/Eigen/src/Core/util/Memory.h
+src/guitarix/trunk/src/RTNeural/RTNeural	(C) 2010 Jitse Niesen <jitse@maths.leeds.ac.uk>	5	modules/Eigen/Eigen/src/Eigenvalues/GeneralizedSelfAdjointEigenSolver.h
+src/guitarix/trunk/src/RTNeural/RTNeural	(C) 2010 Konstantinos Margaritis <markos@freevec.org>	2	modules/Eigen/Eigen/src/Core/arch/NEON/Complex.h
+src/guitarix/trunk/src/RTNeural/RTNeural	(C) 2010 Thomas Capricelli <orzel@freehackers.org>	1	modules/Eigen/Eigen/src/Core/util/Memory.h
+src/guitarix/trunk/src/RTNeural/RTNeural	(C) 2010 Vincent Lejeune	2	modules/Eigen/Eigen/src/Householder/BlockHouseholder.h
+src/guitarix/trunk/src/RTNeural/RTNeural	(C) 2010,2012 Jitse Niesen <jitse@maths.leeds.ac.uk>	5	modules/Eigen/Eigen/src/Eigenvalues/ComplexEigenSolver.h
+src/guitarix/trunk/src/RTNeural/RTNeural	(C) 2010-2011 Gael Guennebaud <gael.guennebaud@inria.fr>	1	modules/Eigen/Eigen/src/Core/Transpositions.h
+src/guitarix/trunk/src/RTNeural/RTNeural	(C) 2010-2013 Hauke Heibel <hauke.heibel@gmail.com>	1	modules/Eigen/Eigen/src/Core/DenseStorage.h
+src/guitarix/trunk/src/RTNeural/RTNeural	(C) 2010-2016 Gael Guennebaud <gael.guennebaud@inria.fr>	1	modules/Eigen/Eigen/src/Core/GlobalFunctions.h
+src/guitarix/trunk/src/RTNeural/RTNeural	(C) 2010-2016 Konstantinos Margaritis <markos@freevec.org>	1	modules/Eigen/Eigen/src/Core/arch/AltiVec/Complex.h
+src/guitarix/trunk/src/RTNeural/RTNeural	(C) 2011 Benoit Jacob <jacob.benoit.1@gmail.com>	2	modules/Eigen/Eigen/src/Core/AssignEvaluator.h
+src/guitarix/trunk/src/RTNeural/RTNeural	(C) 2011 Jitse Niesen <jitse@maths.leeds.ac.uk>	1	modules/Eigen/Eigen/src/Core/ProductEvaluators.h
+src/guitarix/trunk/src/RTNeural/RTNeural	(C) 2011 Timothy E. Holy <tim.holy@gmail.com >	1	modules/Eigen/Eigen/src/Cholesky/LDLT.h
+src/guitarix/trunk/src/RTNeural/RTNeural	(C) 2011-2012 Jitse Niesen <jitse@maths.leeds.ac.uk>	2	modules/Eigen/Eigen/src/Core/AssignEvaluator.h
+src/guitarix/trunk/src/RTNeural/RTNeural	(C) 2011-2014 Gael Guennebaud <gael.guennebaud@inria.fr>	7	modules/Eigen/Eigen/src/Core/AssignEvaluator.h
+src/guitarix/trunk/src/RTNeural/RTNeural	(C) 2011-2018 Gael Guennebaud <gael.guennebaud@inria.fr>	1	modules/Eigen/Eigen/src/Core/PartialReduxEvaluator.h
+src/guitarix/trunk/src/RTNeural/RTNeural	(C) 2012 Alexey Korepanov <kaikaikai@yandex.ru>	1	modules/Eigen/Eigen/src/Eigenvalues/RealQZ.h
+src/guitarix/trunk/src/RTNeural/RTNeural	(C) 2012 Desire Nuentsa <desire.nuentsa_wakam@inria.fr>	1	modules/Eigen/Eigen/src/SPQRSupport/SuiteSparseQRSupport.h
+src/guitarix/trunk/src/RTNeural/RTNeural	(C) 2012 Desire Nuentsa Wakam <desire.nuentsa_wakam@inria.fr>	1	modules/Eigen/Eigen/src/OrderingMethods/Eigen_Colamd.h
+src/guitarix/trunk/src/RTNeural/RTNeural	(C) 2012 Désiré Nuentsa-Wakam <desire.nuentsa_wakam@inria.fr>	24	modules/Eigen/Eigen/src/IterativeLinearSolvers/BiCGSTAB.h
+src/guitarix/trunk/src/RTNeural/RTNeural	(C) 2012 Gael Guennebaud <gael.guennebaud@inria.fr>	6	modules/Eigen/Eigen/src/Core/Ref.h
+src/guitarix/trunk/src/RTNeural/RTNeural	(C) 2012-2013 Desire Nuentsa <desire.nuentsa_wakam@inria.fr>	1	modules/Eigen/Eigen/src/SparseQR/SparseQR.h
+src/guitarix/trunk/src/RTNeural/RTNeural	(C) 2012-2014 Gael Guennebaud <gael.guennebaud@inria.fr>	2	modules/Eigen/Eigen/src/SparseLU/SparseLU.h
+src/guitarix/trunk/src/RTNeural/RTNeural	(C) 2012-2016 Gael Guennebaud <gael.guennebaud@inria.fr>	1	modules/Eigen/Eigen/src/Eigenvalues/GeneralizedEigenSolver.h
+src/guitarix/trunk/src/RTNeural/RTNeural	(C) 2013 Gauthier Brun <brun.gauthier@gmail.com>	2	modules/Eigen/Eigen/src/SVD/BDCSVD.h
+src/guitarix/trunk/src/RTNeural/RTNeural	(C) 2013 Jean Ceccato <jean.ceccato@ensimag.fr>	2	modules/Eigen/Eigen/src/SVD/BDCSVD.h
+src/guitarix/trunk/src/RTNeural/RTNeural	(C) 2013 Jitse Niesen <jitse@maths.leeds.ac.uk>	1	modules/Eigen/Eigen/src/SVD/BDCSVD.h
+src/guitarix/trunk/src/RTNeural/RTNeural	(C) 2013 Nicolas Carre <nicolas.carre@ensimag.fr>	2	modules/Eigen/Eigen/src/SVD/BDCSVD.h
+src/guitarix/trunk/src/RTNeural/RTNeural	(C) 2013 Pavel Holoborodko <pavel@holoborodko.com>	1	modules/Eigen/Eigen/src/Core/util/Memory.h
+src/guitarix/trunk/src/RTNeural/RTNeural	(C) 2013 Pierre Zoppitelli <pierre.zoppitelli@ensimag.fr>	2	modules/Eigen/Eigen/src/SVD/BDCSVD.h
+src/guitarix/trunk/src/RTNeural/RTNeural	(C) 2013-2014 Gael Guennebaud <gael.guennebaud@inria.fr>	2	modules/Eigen/Eigen/src/SVD/JacobiSVD.h
+src/guitarix/trunk/src/RTNeural/RTNeural	(C) 2013-2016 Gael Guennebaud <gael.guennebaud@inria.fr>	1	modules/Eigen/Eigen/src/misc/RealSvd2x2.h
+src/guitarix/trunk/src/RTNeural/RTNeural	(C) 2014 Benoit Steiner (benoit.steiner.goog@gmail.com)	2	modules/Eigen/Eigen/src/Core/arch/AVX/Complex.h
+src/guitarix/trunk/src/RTNeural/RTNeural	(C) 2014 Benoit Steiner <benoit.steiner.goog@gmail.com>	7	modules/Eigen/Eigen/src/Core/arch/GPU/Complex.h
+src/guitarix/trunk/src/RTNeural/RTNeural	(C) 2014 Gael Guennebaud <gael.guennebaud@inria.fr>	7	modules/Eigen/Eigen/src/Core/Solve.h
+src/guitarix/trunk/src/RTNeural/RTNeural	(C) 2014 Pedro Gonnet (pedro.gonnet@gmail.com)	4	modules/Eigen/Eigen/src/Core/MathFunctionsImpl.h
+src/guitarix/trunk/src/RTNeural/RTNeural	(C) 2014 yoco <peter.xiau@gmail.com>	1	modules/Eigen/Eigen/src/Core/Reshaped.h
+src/guitarix/trunk/src/RTNeural/RTNeural	(C) 2014-2017 Gael Guennebaud <gael.guennebaud@inria.fr>	1	modules/Eigen/Eigen/src/SVD/BDCSVD.h
+src/guitarix/trunk/src/RTNeural/RTNeural	(C) 2014-2019 Gael Guennebaud <gael.guennebaud@inria.fr>	1	modules/Eigen/Eigen/src/Core/Inverse.h
+src/guitarix/trunk/src/RTNeural/RTNeural	(C) 2015 Benoit Steiner <benoit.steiner.goog@gmail.com>	2	modules/Eigen/Eigen/src/Core/arch/AVX/TypeCasting.h
+src/guitarix/trunk/src/RTNeural/RTNeural	(C) 2015 Gael Guennebaud <gael.guennebaud@inria.fr>	7	modules/Eigen/Eigen/src/Core/Assign_MKL.h
+src/guitarix/trunk/src/RTNeural/RTNeural	(C) 2016 Benoit Steiner (benoit.steiner.goog@gmail.com)	1	modules/Eigen/Eigen/src/Core/arch/AVX512/PacketMath.h
+src/guitarix/trunk/src/RTNeural/RTNeural	(C) 2016 Benoit Steiner <benoit.steiner.goog@gmail.com>	4	modules/Eigen/Eigen/src/Core/arch/GPU/TypeCasting.h
+src/guitarix/trunk/src/RTNeural/RTNeural	(C) 2016 Dmitry Vyukov <dvyukov@google.com>	3	modules/Eigen/Eigen/src/ThreadPool/EventCount.h
+src/guitarix/trunk/src/RTNeural/RTNeural	(C) 2016 Eugene Brevdo <ebrevdo@gmail.com>	2	modules/Eigen/Eigen/src/Core/CwiseTernaryOp.h
+src/guitarix/trunk/src/RTNeural/RTNeural	(C) 2016 Gael Guennebaud <gael.guennebaud@inria.fr>	2	modules/Eigen/Eigen/src/Core/MathFunctionsImpl.h
+src/guitarix/trunk/src/RTNeural/RTNeural	(C) 2016 Konstantinos Margaritis <markos@freevec.org>	4	modules/Eigen/Eigen/src/Core/arch/AltiVec/MathFunctions.h
+src/guitarix/trunk/src/RTNeural/RTNeural	(C) 2016 Pedro Gonnet (pedro.gonnet@gmail.com)	1	modules/Eigen/Eigen/src/Core/arch/AVX512/MathFunctions.h
+src/guitarix/trunk/src/RTNeural/RTNeural	(C) 2016 Rasmus Munk Larsen (rmlarsen@google.com)	1	modules/Eigen/Eigen/src/Core/ConditionEstimator.h
+src/guitarix/trunk/src/RTNeural/RTNeural	(C) 2016 Rasmus Munk Larsen <rmlarsen@google.com>	1	modules/Eigen/Eigen/src/QR/CompleteOrthogonalDecomposition.h
+src/guitarix/trunk/src/RTNeural/RTNeural	(C) 2016 Tobias Wood <tobias@spinicist.org.uk>	1	modules/Eigen/Eigen/src/Eigenvalues/GeneralizedEigenSolver.h
+src/guitarix/trunk/src/RTNeural/RTNeural	(C) 2017 Gael Guennebaud <gael.guennebaud@inria.fr>	8	modules/Eigen/Eigen/src/Core/ArithmeticSequence.h
+src/guitarix/trunk/src/RTNeural/RTNeural	(C) 2017 Kyle Macfarlan <kyle.macfarlan@gmail.com>	1	modules/Eigen/Eigen/src/KLUSupport/KLUSupport.h
+src/guitarix/trunk/src/RTNeural/RTNeural	(C) 2018 Gael Guennebaud <gael.guennebaud@inria.fr>	2	modules/Eigen/Eigen/src/Core/StlIterators.h
+src/guitarix/trunk/src/RTNeural/RTNeural	(C) 2018 Rasmus Munk Larsen <rmlarsen@google.com>	2	modules/Eigen/Eigen/src/Core/arch/NEON/TypeCasting.h
+src/guitarix/trunk/src/RTNeural/RTNeural	(C) 2018 Wave Computing, Inc.	3	modules/Eigen/Eigen/src/Core/arch/MSA/Complex.h
+src/guitarix/trunk/src/RTNeural/RTNeural	(C) 2019 Gael Guennebaud <gael.guennebaud@inria.fr>	1	modules/Eigen/Eigen/src/Core/arch/Default/GenericPacketMathFunctionsFwd.h
+src/guitarix/trunk/src/RTNeural/RTNeural	(C) 2019 Rasmus Munk Larsen <rmlarsen@google.com>	2	modules/Eigen/Eigen/src/Core/arch/AVX512/TypeCasting.h
+src/guitarix/trunk/src/RTNeural/RTNeural	(C) 2020 Antonio Sanchez <cantonios@google.com>	1	modules/Eigen/Eigen/src/Core/arch/NEON/TypeCasting.h
+src/guitarix/trunk/src/RTNeural/RTNeural	(C) 2020 Everton Constantino (everton.constantino@ibm.com)	2	modules/Eigen/Eigen/src/Core/arch/AltiVec/MatrixProduct.h
+src/guitarix/trunk/src/RTNeural/RTNeural	(C) 2020, Arm Limited and Contributors	5	modules/Eigen/Eigen/src/Core/arch/SVE/MathFunctions.h
+src/guitarix/trunk/src/RTNeural/RTNeural	(C) 2021 C. Antonio Sanchez <cantonios@google.com>	1	modules/Eigen/Eigen/src/Core/arch/GPU/Complex.h
+src/guitarix/trunk/src/RTNeural/RTNeural	(C) 2021 Chip Kerchner (chip.kerchner@ibm.com)	3	modules/Eigen/Eigen/src/Core/arch/AltiVec/MatrixProduct.h
+src/guitarix/trunk/src/RTNeural/RTNeural	(C) 2021 Erik Schultheis <erik.schultheis@aalto.fi>	1	modules/Eigen/Eigen/src/misc/lapacke_helpers.h
+src/guitarix/trunk/src/RTNeural/RTNeural	(C) 2021 The Eigen Team	2	modules/Eigen/Eigen/src/Core/arch/GPU/Tuple.h
+src/guitarix/trunk/src/RTNeural/RTNeural	(C) 2022 Intel Corporation	3	modules/Eigen/Eigen/src/Core/arch/AVX512/GemmKernel.h
+src/guitarix/trunk/src/RTNeural/RTNeural	(C) 2022 Melven Roehrig-Zoellner <Melven.Roehrig-Zoellner@DLR.de>	1	modules/Eigen/Eigen/src/SVD/BDCSVD_LAPACKE.h
+src/guitarix/trunk/src/RTNeural/RTNeural	(C) 2022, The Eigen authors.	1	modules/Eigen/Eigen/src/Core/util/Assert.h
+src/guitarix/trunk/src/RTNeural/RTNeural	(C) 2023 Chip Kerchner (chip.kerchner@ibm.com)	1	modules/Eigen/Eigen/src/Core/arch/AltiVec/TypeCasting.h
+src/guitarix/trunk/src/RTNeural/RTNeural	(C) 2023 Juraj Oršulić, University of Zagreb <juraj.orsulic@fer.hr>	1	modules/Eigen/Eigen/src/Geometry/EulerAngles.h
+src/guitarix/trunk/src/RTNeural/RTNeural	(c) 1994 by Xerox Corporation. All rights reserved.	12	modules/Eigen/Eigen/src/SparseCore/SparseColEtree.h
+src/guitarix/trunk/src/RTNeural/RTNeural	(c) 1998-2003 by the University of Florida.	1	modules/Eigen/Eigen/src/OrderingMethods/Eigen_Colamd.h
+src/guitarix/trunk/src/RTNeural/RTNeural	(c) 2001 Intel Corporation.	1	modules/Eigen/Eigen/src/LU/arch/InverseSize4.h
+src/guitarix/trunk/src/RTNeural/RTNeural	(c) 2006, Timothy A. Davis.	1	modules/Eigen/Eigen/src/OrderingMethods/Amd.h
+src/guitarix/trunk/src/RTNeural/RTNeural	(c) 2010, Intel Corp.	1	modules/Eigen/Eigen/src/misc/lapacke.h
+src/guitarix/trunk/src/RTNeural/RTNeural	(c) 2011, Intel Corporation. All rights reserved.	20	modules/Eigen/Eigen/src/Cholesky/LLT_LAPACKE.h
+src/guitarix/trunk/src/RTNeural/RTNeural	(c) 2011-2014, Willow Garage, Inc.	1	modules/Eigen/Eigen/src/Geometry/AlignedBox.h
+src/guitarix/trunk/src/RTNeural/RTNeural	(c) 2014-2015, Open Source Robotics Foundation	1	modules/Eigen/Eigen/src/Geometry/AlignedBox.h
+src/guitarix/trunk/src/RTNeural/RTNeural	(c) 2021, NVIDIA CORPORATION. All rights reserved.	1	modules/Eigen/Eigen/src/Core/MathFunctions.h
+src/guitarix/trunk/src/RTNeural/RTNeural	(c) Fabian Giesen, 2016	1	modules/Eigen/Eigen/src/Core/arch/Default/Half.h
+src/guitarix/trunk/src/RTNeural/RTNeural	(c) Johan Mabille, Sylvain Corlay, Wolf Vollprecht and	1	RTNeural/xsimd-legacy/algorithms/algorithms.hpp
+src/guitarix/trunk/src/RTNeural/RTNeural	(c) QuantStack	1	RTNeural/xsimd-legacy/algorithms/algorithms.hpp
+src/guitarix/trunk/src/RTNeural/RTNeural	(c) Serge Guelton	1	RTNeural/xsimd-legacy/algorithms/algorithms.hpp
+src/guitarix/trunk/src/RTNeural/RTNeural	2008-2009 Björn Hoehrmann <bjoern@hoehrmann.de>	1	modules/json/json.hpp
+src/guitarix/trunk/src/RTNeural/RTNeural	2009 Florian Loitsch <https://florian.loitsch.com/>	1	modules/json/json.hpp
+src/guitarix/trunk/src/RTNeural/RTNeural	2013-2022 Niels Lohmann <https://nlohmann.me>	1	modules/json/json.hpp
+src/guitarix/trunk/src/RTNeural/RTNeural	2016-2021 Evan Nemerson <evan@nemerson.com>	1	modules/json/json.hpp
+src/guitarix/trunk/src/RTNeural/RTNeural	2017 The TensorFlow Authors. All Rights Reserved.	1	modules/Eigen/Eigen/src/Core/arch/Default/BFloat16.h
+src/guitarix/trunk/src/RTNeural/RTNeural	2018 The Abseil Authors	1	modules/json/json.hpp
+src/guitarix/trunk/src/RTNeural/RTNeural	Copyright (c) 2008-2009 Bjoern Hoehrmann <bjoern@hoehrmann.de>	1	modules/json/json.hpp
+src/guitarix/trunk/src/RTNeural/RTNeural	Copyright (c) 2019-2023 Lars Melchior and contributors	1	cmake/CPM.cmake
+src/guitarix/trunk/src/RTNeural/RTNeural	OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT,	1	modules/Eigen/Eigen/src/Geometry/AlignedBox.h
+src/guitarix/trunk/src/RTNeural/RTNeural/modules/xsimd	(C) 1993 by Sun Microsystems, Inc. All rights reserved.	2	include/xsimd/arch/generic/xsimd_generic_math.hpp
+src/guitarix/trunk/src/RTNeural/RTNeural/modules/xsimd	(c) Johan Mabille, Sylvain Corlay, Wolf Vollprecht and	104	benchmark/main.cpp
+src/guitarix/trunk/src/RTNeural/RTNeural/modules/xsimd	(c) Johan Mabille, Sylvain Corlay, Wolf Vollprecht and #	4	CMakeLists.txt
+src/guitarix/trunk/src/RTNeural/RTNeural/modules/xsimd	(c) QuantStack	104	benchmark/main.cpp
+src/guitarix/trunk/src/RTNeural/RTNeural/modules/xsimd	(c) QuantStack #	4	CMakeLists.txt
+src/guitarix/trunk/src/RTNeural/RTNeural/modules/xsimd	(c) Serge Guelton	104	benchmark/main.cpp
+src/guitarix/trunk/src/RTNeural/RTNeural/modules/xsimd	(c) Serge Guelton #	4	CMakeLists.txt
+src/guitarix/trunk/src/RTNeural/RTNeural/modules/xsimd	(c) Yibo Cai	2	include/xsimd/arch/xsimd_sve.hpp
+src/guitarix/trunk/src/RTNeural/RTNeural/modules/xsimd	2016 NumScale SAS	4	include/xsimd/arch/generic/xsimd_generic_details.hpp
+src/guitarix/trunk/src/RTNeural/RTNeural/modules/xsimd	2020 Jan Tojnar	1	cmake/JoinPaths.cmake
+src/guitarix/trunk/src/RTNeural/RTNeural/modules/xsimd	= '2016, Johan Mabille and Sylvain Corlay'	1	docs/source/conf.py
+src/guitarix/trunk/webui/bootplate	Copyright (C) 2004-2010 Alex Gorbatchev.	1	api/build/app.css
+src/guitarix/trunk/webui/bootplate/enyo	(c) 2006-2009 Hampton Catlin, Nathan Weizenbaum, and Chris Eppstein	1	tools/minifier/node_modules/less/lib/less/functions.js
+src/guitarix/trunk/webui/bootplate/enyo	(c) 2009-2011, Alexis Sellier	1	tools/minifier/node_modules/less/build/header.js
+src/guitarix/trunk/webui/bootplate/enyo	(c) 2010 Ryan McGrath	1	tools/node_modules/shelljs/shell.js
+src/guitarix/trunk/webui/bootplate/enyo	(c) 2011 Yahoo! Inc. All rights reserved.	1	tools/minifier/node_modules/less/node_modules/ycssmin/cssmin.js
+src/guitarix/trunk/webui/bootplate/enyo	(c) 2012 Artur Adib	1	tools/node_modules/shelljs/shell.js
+src/guitarix/trunk/webui/bootplate/enyo	2009-2011 Mozilla Foundation and contributors	1	tools/minifier/node_modules/uglify-js/node_modules/source-map/lib/source-map.js
+src/guitarix/trunk/webui/bootplate/enyo	2010 Francois de Metz	1	source/ajax/formdata.js
+src/guitarix/trunk/webui/bootplate/enyo	2011 Mozilla Foundation and contributors	21	tools/minifier/node_modules/uglify-js/node_modules/source-map/Makefile.dryice.js
+src/guitarix/trunk/webui/bootplate/enyo	2011 The Closure Compiler Authors. All rights reserved.	1	tools/minifier/node_modules/uglify-js/node_modules/source-map/lib/source-map/base64-vlq.js
+src/guitarix/trunk/webui/bootplate/enyo	2012 (c) Mihai Bazon <mihai.bazon@gmail.com>	9	tools/minifier/node_modules/uglify-js/lib/ast.js
+src/guitarix/trunk/webui/bootplate/enyo	2012 Mozilla Foundation and contributors	1	tools/minifier/node_modules/uglify-js/node_modules/source-map/test/source-map/test-api.js
+src/guitarix/trunk/webui/bootplate/enyo	Joyent, Inc. and other Node contributors.	1	tools/minifier/path-relative-shim.js
+src/juce	(C) 1991-1994, Thomas G. Lane.	1	modules/juce_graphics/image_formats/jpglib/jinclude.h
+src/juce	(C) 1991-1996, Thomas G. Lane.	7	modules/juce_graphics/image_formats/jpglib/jccolor.c
+src/juce	(C) 1991-1997, Thomas G. Lane.	12	modules/juce_graphics/image_formats/jpglib/jchuff.c
+src/juce	(C) 1991-1998, Thomas G. Lane.	7	modules/juce_graphics/image_formats/jpglib/jcmarker.c
+src/juce	(C) 1992-1996, Thomas G. Lane.	1	modules/juce_graphics/image_formats/jpglib/jmemnobs.c
+src/juce	(C) 1992-1997, Thomas G. Lane.	1	modules/juce_graphics/image_formats/jpglib/jmemsys.h
+src/juce	(C) 1994-1996, Thomas G. Lane.	13	modules/juce_graphics/image_formats/jpglib/jcapistd.c
+src/juce	(C) 1994-1997, Thomas G. Lane.	5	modules/juce_graphics/image_formats/jpglib/cderror.h
+src/juce	(C) 1994-1998, Thomas G. Lane.	5	modules/juce_graphics/image_formats/jpglib/jcapimin.c
+src/juce	(C) 1995-1997, Thomas G. Lane.	3	modules/juce_graphics/image_formats/jpglib/jcphuff.c
+src/juce	(C) 1995-1998, Thomas G. Lane.	1	modules/juce_graphics/image_formats/jpglib/jctrans.c
+src/juce	(C) 1995-2003 Jean-loup Gailly.	2	modules/juce_core/zip/zlib/compress.c
+src/juce	(C) 1995-2003 Mark Adler	1	modules/juce_core/zip/zlib/inffast.h
+src/juce	(C) 1995-2004 Jean-loup Gailly	1	modules/juce_core/zip/zlib/deflate.h
+src/juce	(C) 1995-2004 Mark Adler	3	modules/juce_core/zip/zlib/adler32.c
+src/juce	(C) 1995-2005 Jean-loup Gailly	1	modules/juce_core/zip/zlib/trees.c
+src/juce	(C) 1995-2005 Jean-loup Gailly and Mark Adler	1	modules/juce_core/zip/zlib/zlib.h
+src/juce	(C) 1995-2005 Jean-loup Gailly.	5	modules/juce_core/zip/zlib/deflate.c
+src/juce	(C) 1995-2005 Mark Adler	5	modules/juce_core/zip/zlib/crc32.c
+src/juce	(C) 1997, Thomas G. Lane.	2	modules/juce_graphics/image_formats/jpglib/transupp.c
+src/juce	(C) 1999-2007 Brian Paul All Rights Reserved.	1	modules/juce_opengl/opengl/juce_gl.h
+src/juce	(C) 2000-2009 Josh Coalson	25	modules/juce_audio_formats/codecs/flac/all.h
+src/juce	(C) 2001-2009 Josh Coalson	9	modules/juce_audio_formats/codecs/flac/assert.h
+src/juce	(C) 2002, Lev Povalahev	1	modules/juce_opengl/opengl/juce_gl.h
+src/juce	(C) 2002-2007, Marcelo E. Magallon <mmagallo[]debian org>	1	modules/juce_opengl/opengl/juce_gl.h
+src/juce	(C) 2002-2007, Milan Ikits <milan ikits[]ieee org>	1	modules/juce_opengl/opengl/juce_gl.h
+src/juce	(C) 2004-2009 Josh Coalson	3	modules/juce_audio_formats/codecs/flac/callback.h
+src/juce	(C) 2006-2009 Josh Coalson	2	modules/juce_audio_formats/codecs/flac/libFLAC/include/private/window.h
+src/juce	(C) 2007-2009 Josh Coalson	1	modules/juce_audio_formats/codecs/flac/alloc.h
+src/juce	(C) 2011-2023 Xiph.Org Foundation	40	modules/juce_audio_formats/codecs/flac/all.h
+src/juce	(C) 2012-2023 Xiph.Org Foundation	2	modules/juce_audio_formats/codecs/flac/compat.h
+src/juce	(C) 2013-2023 Xiph.Org Foundation	1	modules/juce_audio_formats/codecs/flac/private.h
+src/juce	(C) 2015 The Android Open Source Project	1	modules/juce_audio_devices/native/oboe/src/common/OboeDebug.h
+src/juce	(C) 2016 The Android Open Source Project	6	modules/juce_audio_devices/native/oboe/include/oboe/AudioStreamCallback.h
+src/juce	(C) 2017 The Android Open Source Project	6	modules/juce_audio_devices/native/oboe/src/common/FixedBlockAdapter.cpp
+src/juce	(C) 2018 The Android Open Source Project	2	modules/juce_audio_devices/native/oboe/include/oboe/ResultWithValue.h
+src/juce	(C) 2019 The Android Open Source Project	2	modules/juce_audio_devices/native/oboe/src/common/DataConversionFlowGraph.cpp
+src/juce	(C) 2022 The Android Open Source Project	1	modules/juce_audio_devices/native/oboe/src/common/OboeExtensions.cpp
+src/juce	(c) 1995-1996 Guy Eric Schalnat, Group 42, Inc.	20	modules/juce_graphics/image_formats/pnglib/png.c
+src/juce	(c) 1995-2019 The PNG Reference Library Authors.	1	modules/juce_graphics/image_formats/pnglib/png.h
+src/juce	(c) 1996-1997 Andreas Dilger	20	modules/juce_graphics/image_formats/pnglib/png.c
+src/juce	(c) 1996-1997 Andreas Dilger, are derived from libpng-0.88,	1	modules/juce_graphics/image_formats/pnglib/png.h
+src/juce	(c) 1996-1997 Andreas Dilger.	1	modules/juce_graphics/image_formats/pnglib/png.h
+src/juce	(c) 1998-2000 Glenn Randers-Pehrson, are derived from	1	modules/juce_graphics/image_formats/pnglib/png.h
+src/juce	(c) 1998-2002,2004,2006-2013 Glenn Randers-Pehrson	1	modules/juce_graphics/image_formats/pnglib/pngdebug.h
+src/juce	(c) 1998-2002,2004,2006-2013,2018 Glenn Randers-Pehrson	1	modules/juce_graphics/image_formats/pnglib/pnginfo.h
+src/juce	(c) 1998-2002,2004,2006-2014,2016 Glenn Randers-Pehrson	1	modules/juce_graphics/image_formats/pnglib/pngmem.c
+src/juce	(c) 1998-2002,2004,2006-2014,2016,2018 Glenn Randers-Pehrson	1	modules/juce_graphics/image_formats/pnglib/pngwio.c
+src/juce	(c) 1998-2002,2004,2006-2016,2018 Glenn Randers-Pehrson	3	modules/juce_graphics/image_formats/pnglib/pngconf.h
+src/juce	(c) 1998-2002,2004,2006-2017 Glenn Randers-Pehrson	1	modules/juce_graphics/image_formats/pnglib/pngerror.c
+src/juce	(c) 1998-2002,2004,2006-2018 Glenn Randers-Pehrson	11	modules/juce_graphics/image_formats/pnglib/png.c
+src/juce	(c) 1998-2013 Glenn Randers-Pehrson	1	modules/juce_graphics/image_formats/pnglib/pngrtran.c
+src/juce	(c) 1998-2018 Glenn Randers-Pehrson	1	modules/juce_graphics/image_formats/pnglib/pngset.c
+src/juce	(c) 2000-2002, 2004, 2006-2018 Glenn Randers-Pehrson, are	1	modules/juce_graphics/image_formats/pnglib/png.h
+src/juce	(c) 2000-2002, 2004, 2006-2018 Glenn Randers-Pehrson.	1	modules/juce_graphics/image_formats/pnglib/png.h
+src/juce	(c) 2006-2007 Erin Catto http://www.box2d.org	8	modules/juce_box2d/box2d/Dynamics/Joints/b2DistanceJoint.h
+src/juce	(c) 2006-2009 Erin Catto http://www.box2d.org	120	examples/Assets/Box2DTests/ApplyForce.h
+src/juce	(c) 2006-2010 Erin Catto http://www.box2d.org	23	examples/Assets/Box2DTests/CharacterCollision.h
+src/juce	(c) 2006-2011 Erin Catto http://www.box2d.org	24	examples/Assets/Box2DTests/Cantilever.h
+src/juce	(c) 2007 Erin Catto http://www.box2d.org	1	modules/juce_box2d/box2d/Dynamics/Joints/b2PulleyJoint.cpp
+src/juce	(c) 2007 The Khronos Group Inc.	1	modules/juce_opengl/opengl/juce_gl.h
+src/juce	(c) 2007-2009 Erin Catto http://www.box2d.org	12	examples/Assets/Box2DTests/Gears.h
+src/juce	(c) 2007-2011 Erin Catto http://www.box2d.org	2	modules/juce_box2d/box2d/Dynamics/Joints/b2GearJoint.cpp
+src/juce	(c) 2008-2009 Erin Catto http://www.box2d.org	12	examples/Assets/Box2DTests/Breakable.h
+src/juce	(c) 2008-2018 The Khronos Group Inc.	1	modules/juce_opengl/opengl/juce_khrplatform.h
+src/juce	(c) 2009 Erin Catto http://www.box2d.org	8	examples/Assets/Box2DTests/Confined.h
+src/juce	(c) 2010 Erin Catto http://www.box2d.org	1	modules/juce_box2d/box2d/Common/b2GrowableStack.h
+src/juce	(c) 2011 Erin Catto http://box2d.org	8	examples/Assets/Box2DTests/Rope.h
+src/juce	(c) 2011 Erin Catto http://www.box2d.org	7	examples/Assets/Box2DTests/DumpShell.h
+src/juce	(c) 2018 Cosmin Truta	13	modules/juce_graphics/image_formats/pnglib/pngdebug.h
+src/juce	(c) 2018-2019 Cosmin Truta	7	modules/juce_graphics/image_formats/pnglib/png.c
+src/juce	(c) 2018-2019 Cosmin Truta.	1	modules/juce_graphics/image_formats/pnglib/png.h
+src/juce	(c) 2020 - Raw Material Software Limited	1	modules/juce_audio_processors/format_types/LV2_SDK/generate_lv2_bundle_sources.py
+src/juce	(c) 2020 - Raw Material Software Limited.	2	extras/Projucer/Source/BinaryData/Templates/jucer_ComponentTemplate.cpp
+src/juce	(c) 2022 - Raw Material Software Limited	1848	CMakeLists.txt
+src/juce	1992, 1993, 1994 by Jutta Degener and Carsten Bormann,	1	modules/juce_audio_formats/codecs/oggvorbis/libvorbis-1.3.7/lib/lpc.c
+src/juce	2006-2007 Lars Luthman <lars.luthman@gmail.com>	1	modules/juce_audio_processors/format_types/LV2_SDK/lv2/lv2/event/event.h
+src/juce	2006-2011 Lars Luthman <lars.luthman@gmail.com>	1	modules/juce_audio_processors/format_types/LV2_SDK/lv2/lv2/ui/ui.h
+src/juce	2007-2012 Steve Harris, David Robillard.	1	modules/juce_audio_processors/format_types/LV2_SDK/lv2/lv2/core/lv2.h
+src/juce	2007-2016 David Robillard <d@drobilla.net>	2	modules/juce_audio_processors/format_types/LV2_SDK/lv2/lv2/buf-size/buf-size.h
+src/juce	2007-2017 David Robillard <d@drobilla.net>	1	modules/juce_audio_processors/format_types/LV2_SDK/lilv/lilv/lilvmm.hpp
+src/juce	2007-2019 David Robillard <d@drobilla.net>	13	modules/juce_audio_processors/format_types/LV2_SDK/lilv/lilv/lilv.h
+src/juce	2007-2020 David Robillard <d@drobilla.net>	1	modules/juce_audio_processors/format_types/LV2_SDK/lilv/src/filesystem.h
+src/juce	2007-2021 David Robillard <d@drobilla.net>	1	modules/juce_audio_processors/format_types/LV2_SDK/lilv/src/filesystem.c
+src/juce	2008-2011 Stefano D'Angelo <zanga.mail@gmail.com>	1	modules/juce_audio_processors/format_types/LV2_SDK/lv2/lv2/dynmanifest/dynmanifest.h
+src/juce	2008-2015 David Robillard <d@drobilla.net>	2	modules/juce_audio_processors/format_types/LV2_SDK/lv2/lv2/atom/util.h
+src/juce	2008-2016 David Robillard <d@drobilla.net>	7	modules/juce_audio_processors/format_types/LV2_SDK/lv2/lv2/atom/atom.h
+src/juce	2008-2019 David Robillard <d@drobilla.net>	1	modules/juce_audio_processors/format_types/LV2_SDK/lilv/src/collections.c
+src/juce	2009-2016 David Robillard <d@drobilla.net>	1	modules/juce_audio_processors/format_types/LV2_SDK/lv2/lv2/ui/ui.h
+src/juce	2010 Leonard Ritter <paniq@paniq.org>	1	modules/juce_audio_processors/format_types/LV2_SDK/lv2/lv2/state/state.h
+src/juce	2010-2016 David Robillard <d@drobilla.net>	1	modules/juce_audio_processors/format_types/LV2_SDK/lv2/lv2/state/state.h
+src/juce	2011 David Robillard <d@drobilla.net>	1	modules/juce_audio_processors/format_types/LV2_SDK/sord/src/sordmm_test.cpp
+src/juce	2011 Gabriel M. Beddingfield <gabrbedd@gmail.com>	1	modules/juce_audio_processors/format_types/LV2_SDK/lv2/lv2/urid/urid.h
+src/juce	2011-2013 David Robillard <d@drobilla.net>	1	modules/juce_audio_processors/format_types/LV2_SDK/sord/sord/sordmm.hpp
+src/juce	2011-2015 David Robillard <d@drobilla.net>	2	modules/juce_audio_processors/format_types/LV2_SDK/sord/src/sord_internal.h
+src/juce	2011-2016 David Robillard <d@drobilla.net>	5	modules/juce_audio_processors/format_types/LV2_SDK/lv2/lv2/time/time.h
+src/juce	2011-2020 David Robillard <d@drobilla.net>	28	modules/juce_audio_processors/format_types/LV2_SDK/lilv/src/zix/tree.c
+src/juce	2012-2015 David Robillard <d@drobilla.net>	1	modules/juce_audio_processors/format_types/LV2_SDK/lv2/lv2/atom/atom-test.c
+src/juce	2012-2016 David Robillard <d@drobilla.net>	12	modules/juce_audio_processors/format_types/LV2_SDK/lv2/lv2/log/log.h
+src/juce	2012-2018 David Robillard <d@drobilla.net>	1	modules/juce_audio_processors/format_types/LV2_SDK/lv2/lv2/atom/atom-test-utils.c
+src/juce	2012-2019 David Robillard <d@drobilla.net>	1	modules/juce_audio_processors/format_types/LV2_SDK/lilv/src/lib.c
+src/juce	2012-2020 David Robillard <d@drobilla.net>	2	modules/juce_audio_processors/format_types/LV2_SDK/sord/src/zix/digest.c
+src/juce	2012-2021 David Robillard <d@drobilla.net>	3	modules/juce_audio_processors/format_types/LV2_SDK/sord/src/sord_validate.c
+src/juce	2015 The Android Open Source Project	23	modules/juce_audio_devices/native/oboe/include/oboe/AudioStreamBase.h
+src/juce	2016 David Robillard <d@drobilla.net>	1	modules/juce_audio_processors/format_types/LV2_SDK/lv2/lv2/core/lv2_util.h
+src/juce	2016 The Android Open Source Project	11	modules/juce_audio_devices/native/oboe/include/oboe/AudioStream.h
+src/juce	2016-2020 David Robillard <d@drobilla.net>	2	modules/juce_audio_processors/format_types/LV2_SDK/lilv/src/zix/common.h
+src/juce	2017 The Android Open Source Project	13	modules/juce_audio_devices/native/oboe/include/oboe/LatencyTuner.h
+src/juce	2018 David Robillard <d@drobilla.net>	1	modules/juce_audio_processors/format_types/LV2_SDK/lv2/lv2/core/attributes.h
+src/juce	2018 The Android Open Source Project	18	modules/juce_audio_devices/native/oboe/include/oboe/StabilizedCallback.h
+src/juce	2019 David Robillard <d@drobilla.net>	1	modules/juce_audio_processors/format_types/LV2_SDK/lv2/lv2/atom/forge-overflow-test.c
+src/juce	2019 The Android Open Source Project	36	modules/juce_audio_devices/native/oboe/src/aaudio/AAudioExtensions.h
+src/juce	2019-2020 David Robillard <d@drobilla.net>	1	modules/juce_audio_processors/format_types/LV2_SDK/serd/src/attributes.h
+src/juce	2020 The Android Open Source Project	4	modules/juce_audio_devices/native/oboe/src/flowgraph/FlowgraphUtilities.h
+src/juce	2021 David Robillard <d@drobilla.net>	2	modules/juce_audio_processors/format_types/LV2_SDK/serd/src/serd_config.h
+src/juce	2021 The Android Open Source Project	6	modules/juce_audio_devices/native/oboe/src/common/AdpfWrapper.cpp
+src/juce	2022 The Android Open Source Project	4	modules/juce_audio_devices/native/oboe/include/oboe/OboeExtensions.h
+src/juce	2022, Steinberg Media Technologies GmbH, All Rights Reserved	1	modules/juce_audio_processors/format_types/VST3_SDK/pluginterfaces/vst/ivsttestplugprovider.h
+src/juce	2023 The Android Open Source Project	1	modules/juce_audio_devices/native/oboe/include/oboe/FullDuplexStream.h
+src/juce	2023, Steinberg Media Technologies GmbH, All Rights Reserved	56	modules/juce_audio_processors/format_types/VST3_SDK/base/source/baseiids.cpp
+src/juce	Label.setBounds (getLocalBounds().removeFromBottom (50));	1	extras/Projucer/Source/Application/Windows/jucer_AboutWindowComponent.h
+src/juce	Label.setJustificationType (Justification::centred);	1	extras/Projucer/Source/Application/Windows/jucer_AboutWindowComponent.h
+src/juce	© 2000-2021 Apple Inc. All rights reserved.	27	modules/juce_audio_plugin_client/AU/AudioUnitSDK/AUBase.cpp
+src/launchpad/appman/nnn	(C) 2014-2016, Dimitris Papastamos <sin@2f30.org>	3	src/dbg.h
+src/launchpad/appman/nnn	(C) 2014-2016, Lazaros Koromilas <lostd@2f30.org>	3	src/dbg.h
+src/launchpad/appman/nnn	(C) 2016-2026, Arun Prakash Jana <engineerarun@gmail.com>	3	src/dbg.h
+src/launchpad/appman/nnn	(c) 2013, 2017 Alexey Tourbin	1	src/qsort.h
