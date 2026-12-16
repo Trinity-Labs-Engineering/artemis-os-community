@@ -11,4 +11,10 @@ The terminal and Launchpad wizard require the installed, root-owned source polic
 3. The wizard shallow-clones `dev` from `Trinity-Labs-Engineering/artemis-os-community` into the existing `artemis-os` installation path, prepares firmware and Launchpad dependencies and builds both UIs in a hidden sibling folder. Each command rechecks the installation. A successful Linux directory exchange leaves the previous tree in the reported `.artemis-stage-*` directory. Reboot separately.
 4. On failure keep both trees and the conversion log in `/data/artemis/settings/appman`. Check the cause before retrying. An interrupted clone can leave a partial directory. Do not delete the active checkout for space. Use fresh development media if there is insufficient headroom. Verify launch, recovery, Git and local edits before manually archiving an old tree.
 
+## Community Sources
+
+Prod to Dev uses the registered SSH key for the OS and Trinity submodules, including nested AppMan and artwork checkouts. The wizard ignores inherited Git URL rewrites during conversion. It leaves the player’s Git settings intact. The community repositories require read access while private.
+
+The bootstrap step checks each runtime repository against its expected community destination before fetching. The firmware repository is `artemis-fw-runtime-community`. The Files dependency uses Trinity’s `nnn` fork and the MIDI library uses OpenMIDI. If a destination is unexpected, the conversion stops before replacing the installed system.
+
 This is a development workflow. The remote must contain all pinned revisions before an end-to-end clone can succeed. Use a separately prepared development card for manual SSH work as well.

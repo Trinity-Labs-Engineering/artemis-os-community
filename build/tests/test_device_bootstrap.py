@@ -148,6 +148,41 @@ elif a[:1] != ['submodule']:
         calls = [json.loads(line) for line in log.read_text().splitlines()] if log.exists() else []
         return repository, result, calls
 
+    def test_conversion_rejects_an_unexpected_origin_before_network_access(self):
+        repository = self.artwork()
+        self.git(repository, "remote", "add", "origin", "https://example.invalid/other.git")
+        result = subprocess.run(["bash", str(BOOTSTRAP), "--community", "--source-only"],
+                                cwd=repository, text=True, capture_output=True)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("Unexpected Prod to Dev repository for .", result.stderr)
+
+    def test_conversion_checks_nested_urls_before_cloning(self):
+        root = self.artwork()
+        org = "https://github.com/Trinity-Labs-Engineering/"
+        self.git(root, "remote", "add", "origin", org + "artemis-os-community.git")
+        (root / ".gitmodules").write_text(
+            '[submodule "runtime"]\n path = src/artemis-fw\n url = ' + org + 'artemis-fw.git\n')
+        result = subprocess.run(["bash", str(BOOTSTRAP), "--community", "--source-only"],
+                                cwd=root, text=True, capture_output=True,
+                                env={**os.environ, "GIT_ALLOW_PROTOCOL": "file"})
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("Unexpected Prod to Dev repository for src/artemis-fw", result.stderr)
+        self.assertNotIn("Cloning into", result.stderr)
+
+    def test_conversion_source_policy_covers_community_projects_and_public_dependencies(self):
+        paths = {
+            ".": "artemis-os-community", "src/artemis-fw": "artemis-fw-runtime-community",
+            "src/launchpad/appman": "appman-community", "src/launchpad/appman/nnn": "nnn",
+            "src/houston/ui/src/assets/artemis-ui-assets": "artemis-ui-assets-community",
+            "src/groovebox/plugins/recorder8": "recorder8-community",
+        }
+        for path, name in paths.items():
+            for prefix in ("git@github.com:", "https://github.com/"):
+                with self.subTest(path=path, prefix=prefix):
+                    url = prefix + "Trinity-Labs-Engineering/" + name + ".git"
+                    subprocess.run(["bash", "-ec", 'source "$1"; require_community_source "$2" "$3"',
+                                    "fixture", str(DEVICE_GIT), path, url], check=True)
+
     def test_source_only_clones_are_shallow_filtered_and_exclude_build_dependencies(self):
         repository, result, calls = self.fixture_bootstrap("--source-only")
         self.assertEqual(result.returncode, 0, result.stderr)

@@ -34,3 +34,20 @@ configure_device_git() {
       fetch --depth=1 --filter=blob:none --no-tags origin
   fi
 }
+
+# Prod to Dev installs only the runtime tree. Check each declared destination
+# before contacting it, including nested projects with different local names.
+require_community_source() {
+  local path="$1" url="$2" project
+  case "$path" in
+    .) project=Trinity-Labs-Engineering/artemis-os-community ;;
+    src/artemis-fw) project=Trinity-Labs-Engineering/artemis-fw-runtime-community ;;
+    src/launchpad/appman/nnn) project=Trinity-Labs-Engineering/nnn ;;
+    src/midi-library) project=Morningstar-Engineering/openmidi ;;
+    *) project="Trinity-Labs-Engineering/${path##*/}-community" ;;
+  esac
+  if [[ "$url" != "https://github.com/$project.git" && "$url" != "git@github.com:$project.git" ]]; then
+    printf 'Unexpected Prod to Dev repository for %s. Expected %s.\n' "$path" "$project" >&2
+    return 1
+  fi
+}

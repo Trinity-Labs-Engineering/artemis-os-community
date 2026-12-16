@@ -26,4 +26,4 @@ Launchpad 1.1
 - Wi-Fi Updates checks for newer versions for your model. Use USB to reinstall the same version.
 - Bluetooth MIDI has been retired. Use wired MIDI instead. Older wireless mappings remain inactive.
 - In Launchpad, open Packages to install apps on SD models. Files, btop and VNC work offline. Steam needs a writable standard card.
-- Prod to Dev requires the standard bundle with a writable root on a separate development card.
+- Use Prod to Dev on a separate, writable standard card. Register your device’s SSH key on GitHub to download the community projects.

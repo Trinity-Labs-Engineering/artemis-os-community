@@ -11,11 +11,13 @@ source "$SCRIPT_DIR/lib/device-assets.sh"
 source "$SCRIPT_DIR/lib/device-git.sh"
 
 SOURCE_ONLY=0
+COMMUNITY=0
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --source-only) SOURCE_ONLY=1 ;;
+    --community) COMMUNITY=1 ;;
     -h|--help)
-      printf 'Usage: %s [--source-only]\n\nInitialise pinned runtime sources with shallow, blob-filtered clones.\n--source-only skips firmware Python environment installation. No system build is run.\n' "$0"
+      printf 'Usage: %s [--source-only] [--community]\n\nInitialise pinned runtime sources with shallow, blob-filtered clones.\n--source-only skips firmware Python environment installation. No system build is run.\n--community checks Prod to Dev repository destinations before fetching.\n' "$0"
       exit 0 ;;
     *) printf 'Unknown option: %s\n' "$1" >&2; exit 2 ;;
   esac
@@ -27,6 +29,9 @@ JOBS="${ARTEMIS_BOOTSTRAP_JOBS:-2}"
 
 ROOT="$(git rev-parse --show-toplevel)"
 cd "$ROOT"
+if (( COMMUNITY )); then
+  require_community_source . "$(git remote get-url origin)"
+fi
 
 excluded_modules=(
   guitarix
@@ -51,7 +56,7 @@ echo "Initialising device source tree (excluding build-heavy submodules)..."
 
 update_submodules() {
   local repo="$1"
-  local key path
+  local key path url relative
 
   [[ -f "$repo/.gitmodules" ]] || return 0
 
@@ -67,12 +72,26 @@ update_submodules() {
       continue
     fi
 
+    if (( COMMUNITY )); then
+      relative="$repo/$path"
+      relative="${relative#"$ROOT"/}"
+      url="$(git -C "$repo" config -f .gitmodules --get "${key%.path}.url")"
+      require_community_source "$relative" "$url"
+      if [[ -e "$repo/$path/.git" ]]; then
+        # A retry may find an existing checkout. Check it before any fetch.
+        require_community_source "$relative" "$(git -C "$repo/$path" remote get-url origin)"
+      fi
+    fi
+
     # The device needs the pinned tree, not every historical binary/artwork
     # revision. Prevent a caller's recursive setting from bypassing exclusions.
     artemis_submodule_git -c submodule.recurse=false -c fetch.recurseSubmodules=false \
       -C "$repo" submodule update --init --depth=1 --filter=blob:none \
       --jobs "$JOBS" -- "$path"
     configure_device_git "$repo/$path"
+    if (( COMMUNITY )); then
+      require_community_source "$relative" "$(git -C "$repo/$path" remote get-url origin)"
+    fi
     if [[ "$path" == ui/src/assets/artemis-ui-assets ]]; then
       configure_device_assets "$repo/$path"
     fi
