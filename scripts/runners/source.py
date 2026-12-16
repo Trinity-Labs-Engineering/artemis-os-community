@@ -16,6 +16,7 @@ PUBLIC_FORKS = {
     "src/guitarix",
     "src/guitarix/trunk/src/NAM/NeuralAmpModelerCore",
     "src/groovebox/third_party/surge-xt",
+    "src/launchpad/appman/nnn",
 }
 
 

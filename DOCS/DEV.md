@@ -12,6 +12,8 @@ Designated Trinity maintainers may push directly to main and dev. Everyone else 
 
 Use `trinity-dev` for routine Guitarix work and `trinity-main` for stable fixes.
 Surge XT and NeuralAmpModelerCore use `trinity-main` for Artemis changes.
+AppMan pins the [Trinity nnn fork](https://github.com/Trinity-Labs-Engineering/nnn/tree/artemis)
+on `artemis`. Start Files changes there and update AppMan's gitlink after review.
 Check the **base repository** and **base branch** when opening a PR on
 a fork of a third-party project.
 Select the Trinity fork even if GitHub suggests the original project.

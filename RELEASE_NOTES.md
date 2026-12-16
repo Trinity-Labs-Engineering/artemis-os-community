@@ -5,6 +5,10 @@ Launchpad 1.1
 
 # Changes
 
+## Jam Help and Feedback
+
+- In Houston, open Jam Help and choose Submit Bug Report or Submit Feature Request. Scan the QR code with your phone to open the corresponding GitHub form.
+
 ## Storage, Updates and MIDI
 
 ![Tap Enable Transfer to share files over USB.](release-note-images/usb.png#64.8,64.6,30.8,18.1)

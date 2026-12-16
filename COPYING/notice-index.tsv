@@ -6,11 +6,12 @@ COPYING/Faust-effects.txt	0644e6eb3c2778e4b13722a82b911e101d893a08	see component
 COPYING/GPL-3.0.txt	f288702d2fa16d3cdf0035b15a9fcbc552cd88e7	see component file
 COPYING/README.md	4c1a028888348f1e01894e10289aa4ba131490da	see component file
 COPYING/Surge-JUCE-LICENSE.md	9cf154811f1028b914a145c4cd4af1c02284d17c	see component file
-COPYING/acknowledgements.md	ae4890dd276ce0075a4fb2c24c42d2266f77293d	see component file
+COPYING/acknowledgements.md	246e438b1abb68f4df06fd2914bb77a226338c7d	see component file
 COPYING/btop.copyright	2af161582549f5435216c6c8b271b7066d8b97fb	see component file
 COPYING/wayvnc.copyright	62f64fdb31ceca20befd875c272e69ef1a25ce38	see component file
-src/artemis-fw/COPYING/COMMUNITY.md	1d2aeeed9d7fe23f2022f941e207b4035f01e51e	see component file
+src/artemis-fw/COPYING/COMMUNITY.md	c5899d69a56580fde38917cc018211bd859e8c65	see component file
 src/artemis-fw/COPYING/GPL-3.0.txt	f288702d2fa16d3cdf0035b15a9fcbc552cd88e7	see component file
+src/artemis-fw/COPYING/LICENCE.txt	4c5b3694fb04b94578c4dc15e0519ab3b016e3cd	see component file
 src/cpp-httplib/LICENSE	3e5ed359a2bb16f52c383745c25f14bb7a81c9e4	upstream-notices.txt
 src/groovebox/COPYING/COMMUNITY.md	af855da7dbde9611d1cb04de21001dc185f1aeaa	see component file
 src/groovebox/COPYING/GPL-2.0.txt	9efa6fbc962836e243e20f7f23db062e2c077d28	see component file
