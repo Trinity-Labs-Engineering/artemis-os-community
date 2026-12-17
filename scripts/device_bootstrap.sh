@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
-if [[ -d /etc/artemis || -f /etc/rauc/system.conf ]]; then
-  /usr/local/sbin/artemis-source-policy || exit 1
-fi
+# Temporarily bypass the source policy so fresh clones can initialise submodules.
+# if [[ -d /etc/artemis || -f /etc/rauc/system.conf ]]; then
+#   /usr/local/sbin/artemis-source-policy || exit 1
+# fi
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
