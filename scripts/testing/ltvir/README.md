@@ -78,3 +78,36 @@ export PYTHONPATH="$PWD/src/houston/bin/capture"
 Compare `validation_db`, `test_db` and `guitar_db` in each generated
 `scores.json` with `hx5-carrier` and `hx4-echo` respectively. Keep scratch
 results separate from the device gallery.
+
+## Replaying the Rotary, Chorus and Reel Measurements
+
+The [Set 3 study](../../../DOCS/ltvir/SET3.md) uses two ordinary Detail banks
+and three experiments. Use the environment variables from the first example.
+The three experimental acquisitions deliberately stopped after recording.
+Their source takes are under `failures`, and each derived bank identifies its
+source by ID. The commands below write new directories in scratch space.
+
+```bash
+root=/run/media/booky/Ramanujan/Artemis-HX-20261217-Set3
+work=$(mktemp -d)
+export PYTHONPATH="$PWD/src/houston/bin/capture"
+for tag in hx1-rotor hx2-rotor; do
+  mkdir "$work/$tag"
+  cp "$root/$tag"/{session.json,pilot-return.wav,loop-send.wav,loop-return.wav,take-return.wav} "$work/$tag/"
+  for action in schedule fit; do
+    "$py" "$PYTHONPATH/modulation_worker.py" "$action" "$work/$tag" "$ltvir/data/audition/dry-guitar.wav" "$render"
+  done
+done
+"$py" "$tools/lab/set3.py" rotary "$root/failures/hx3-probe-1797510380" "$render" "$work/rotary.vir"
+"$py" "$tools/lab/set3.py" chorus "$root/failures/hx4-probe-1797510697" "$render" "$work/chorus.vir"
+"$py" "$tools/lab/set3.py" reel "$root/failures/hx5-probe-1797510911" "$render" "$work/reel.vir"
+"$py" "$tools/lab/reel_repeat.py" "$root/failures/hx5-probe-repeat-1797511417" "$root"/hx5-lab/*.vir "$render"
+```
+
+Compare the two `scores.json` files and three `replay.json` files against
+the corresponding ready rows in `set3.csv`. For the repeat test, use the
+archived bank with its analysis metadata. The script derives a single phase
+from the separate pilot sections, then reports median errors for real pairs,
+the aligned bank and three arbitrary starting phases. The lab fits use the
+probe schedules, delay ranges and frequency estimates from these particular
+recordings. They are unsuitable as automatic detectors.
