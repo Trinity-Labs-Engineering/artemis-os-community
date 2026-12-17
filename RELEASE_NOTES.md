@@ -5,7 +5,7 @@ Launchpad 1.1
 
 # Changes
 
-- In Houston, choose Capture → Modulation Capture to record a steady tremolo or other repeating effect offline. Choose 1K, 2K or 4K, then tap Calibrate & Record. Find your sound under Modulation in either virtual loop.
+- In Houston, choose Capture → Modulation Capture to record a steady tremolo or other repeating effect offline. Choose a profile from Quick to Long, then tap Calibrate & Record. Find your sound under Modulation in either virtual loop.
 
 ## Jam Help and Feedback
 
