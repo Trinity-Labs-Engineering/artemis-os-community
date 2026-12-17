@@ -5,7 +5,7 @@ Launchpad 1.1
 
 # Changes
 
-- In Houston, choose Capture → Modulation Capture to record a steady tremolo or other repeating effect offline. Choose a profile from Quick to Long, then tap Calibrate & Record. Find your sound under Modulation in either virtual loop.
+- In Houston, choose Capture → Modulation Capture to record a steady tremolo or other repeating effect offline. Tap Calibrate & Record, then check the error in Details. In either virtual loop or Bank mode, open My Captures and tap Add to Chain. Tap Manual on the LTVIR pedal to switch from Rate to Position.
 
 ## Jam Help and Feedback
 
