@@ -19,7 +19,7 @@ def trusted(path):
     return info.st_ino, info.st_mtime_ns
 
 
-def check():
+def check(*, mode='live'):
     profile = Path('/etc/artemis/build-profile')
     owner = Path('/etc/artemis/development-user')
     identity = [trusted(profile), trusted(owner)]
@@ -42,17 +42,53 @@ def check():
                          point.startswith((str(repo) + '/', str(home / '.artemis-stage-')))))
     require(set(mounts) == {'/', '/data'})
     identity.extend([mounts['/'], mounts['/data']])
-    for path in (home, repo, repo / 'src', repo / 'src/houston/ui', repo / 'src/launchpad/ui'):
+
+    def directory(path):
         require(path.resolve(strict=True) == path and path.is_dir()
                 and path.stat().st_dev == home.stat().st_dev == os.stat('/').st_dev
                 and not os.statvfs(path).f_flag & os.ST_RDONLY and os.access(path, os.W_OK | os.X_OK))
-    for path in (repo / 'main.sh', repo / 'src/launchpad/appman/bin/prod_to_dev.py'):
-        require(path.is_file() and path.resolve() == path)
+
+    directory(home)
+    if mode == 'before-clone':
+        require(not os.path.lexists(repo))
+        return
+
+    directory(repo)
+    directory(repo / 'src')
+    require((repo / 'main.sh').is_file() and (repo / 'main.sh').resolve() == repo / 'main.sh')
+    target = Path.cwd() if mode == 'bootstrap' else repo
+    # Only a checkout at the live path can be missing its pinned applications.
+    # An empty wizard stage still needs a complete, valid live installation.
+    if mode != 'bootstrap' or target != repo:
+        directory(repo / 'src/houston/ui')
+        directory(repo / 'src/launchpad/ui')
+        wizard = repo / 'src/launchpad/appman/bin/prod_to_dev.py'
+        require(wizard.is_file() and wizard.resolve() == wizard)
+
+    if mode == 'bootstrap':
+        require(target == repo or (target.parent == home and target.name.startswith('.artemis-stage-')))
+        for path in (target, target / '.git', target / 'scripts', target / 'src'):
+            directory(path)
+        for path in (target / '.git/config', target / '.gitmodules', target / 'scripts/device_bootstrap.sh'):
+            require(path.is_file() and path.resolve() == path)
+        for subdir in ('.git/modules', '.git/objects', '.git/refs'):
+            if os.path.lexists(target / subdir):
+                directory(target / subdir)
+        for name in ('houston', 'launchpad', 'artemis-fw', 'groovebox', 'onscreen-keyboard',
+                     'waveforms', 'midi-library', 'houston/ui', 'launchpad/ui', 'launchpad/appman',
+                     'houston/plugins', 'houston/plugins/meter', 'houston/plugins/yin-tuner',
+                     'houston/ui/src', 'houston/ui/src/assets', 'houston/ui/src/assets/artemis-ui-assets',
+                     'launchpad/appman/nnn', 'groovebox/plugins', 'groovebox/plugins/recorder8',
+                     'groovebox/plugins/sequencer8'):
+            path = target / 'src' / name
+            if os.path.lexists(path):
+                directory(path)
     return (*identity, home.stat().st_ino, repo.stat().st_ino)
 
 
 if __name__ == '__main__':
     try:
-        check()
+        modes = {(): 'live', ('--bootstrap',): 'bootstrap', ('--before-clone',): 'before-clone'}
+        check(mode=modes[tuple(sys.argv[1:])])
     except (OSError, KeyError, ValueError, RuntimeError, IndexError):
         sys.exit('Source changes unavailable. Use a separate development card.')

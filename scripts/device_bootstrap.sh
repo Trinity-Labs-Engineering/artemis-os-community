@@ -1,17 +1,21 @@
 #!/usr/bin/env bash
-if [[ -d /etc/artemis || -f /etc/rauc/system.conf ]]; then
-  /usr/local/sbin/artemis-source-policy || exit 1
-fi
 set -euo pipefail
 
+COMMUNITY=0
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
+if [[ -e /usr/local/sbin/artemis-source-policy || -d /etc/artemis || -f /etc/rauc/system.conf ]]; then
+  [[ "$(pwd -P)/scripts" == "$SCRIPT_DIR" ]] || exit 1
+  /usr/local/sbin/artemis-source-policy --bootstrap || exit 1
+  [[ "$(git rev-parse --show-toplevel)" == "$(pwd -P)" ]] || exit 1
+  [[ "$(git rev-parse --absolute-git-dir)" == "$(pwd -P)/.git" ]] || exit 1
+  COMMUNITY=1
+fi
 # shellcheck source=scripts/lib/device-assets.sh
 source "$SCRIPT_DIR/lib/device-assets.sh"
 # shellcheck source=scripts/lib/device-git.sh
 source "$SCRIPT_DIR/lib/device-git.sh"
 
 SOURCE_ONLY=0
-COMMUNITY=0
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --source-only) SOURCE_ONLY=1 ;;
@@ -60,8 +64,6 @@ update_submodules() {
 
   [[ -f "$repo/.gitmodules" ]] || return 0
 
-  git -C "$repo" submodule sync
-
   # Update one level at a time.  This is deliberately explicit instead of
   # using --recursive: nested repositories can use different submodule names
   # (for example third_party/surge-xt), which cannot be excluded reliably by
@@ -85,6 +87,7 @@ update_submodules() {
 
     # The device needs the pinned tree, not every historical binary/artwork
     # revision. Prevent a caller's recursive setting from bypassing exclusions.
+    git -C "$repo" submodule sync -- "$path"
     artemis_submodule_git -c submodule.recurse=false -c fetch.recurseSubmodules=false \
       -C "$repo" submodule update --init --depth=1 --filter=blob:none \
       --jobs "$JOBS" -- "$path"
