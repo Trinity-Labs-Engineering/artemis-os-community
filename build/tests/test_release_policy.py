@@ -15,26 +15,48 @@ import storage
 
 
 class SignedProfiles(unittest.TestCase):
-    def test_signed_and_local_checks(self):
-        checker = runpy.run_path(str(BUILD / 'rootfs/usr/lib/rauc/artemis-profile-check'))['check']
-        with tempfile.TemporaryDirectory() as root:
-            directory = Path(root)
-            record = directory / 'artemis-profile'
-            environment = dict(RAUC_SYSTEM_COMPATIBLE='artemis-cm5', RAUC_MF_COMPATIBLE='artemis-cm5',
-                               RAUC_BUNDLE_MOUNT_POINT=root)
-            for args in (['pre-install'], ['hook', 'install-check']):
-                for active in ('standard\n', 'sd-production\n', 'unknown\n'):
-                    with (patch.dict(os.environ, environment), patch.object(sys, 'argv', args),
-                          patch.dict(checker.__globals__, running=lambda: active, __file__=str(directory / 'hook'))):
-                        for incoming in ('standard\n', 'sd-production\n', 'unknown\n', ''):
-                            record.write_text(incoming)
-                            self.assertEqual(checker(), incoming == active and active != 'unknown\n')
-                        record.unlink()
-                        with self.assertRaises(FileNotFoundError):
-                            checker()
-                        if len(args) > 1:
-                            os.environ['RAUC_MF_COMPATIBLE'] = 'another-board'
-                            self.assertFalse(checker())
+    def setUp(self):
+        checker = BUILD / 'rootfs/usr/lib/rauc/artemis-profile-check'
+        self.check = runpy.run_path(str(checker))['check']
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.bundle = Path(tmp.name)
+        self.record = self.bundle / 'artemis-profile'
+        self.env = dict(RAUC_SYSTEM_COMPATIBLE='artemis-cm5', RAUC_MF_COMPATIBLE='artemis-cm5',
+                        RAUC_BUNDLE_MOUNT_POINT=tmp.name)
+
+    def invoke(self, signed):
+        args = ['hook', 'install-check'] if signed else ['pre-install']
+        with (patch.dict(os.environ, self.env, clear=True), patch.object(sys, 'argv', args),
+              patch.dict(self.check.__globals__, __file__=str(self.bundle / 'hook'))):
+            return self.check()
+
+    def test_upgrades_do_not_require_installed_profile_or_release_notes(self):
+        # A legacy slot may have neither file. Even on a marked slot the
+        # installed profile must not constrain the signed target profile.
+        for signed in (True, False):
+            for target in ('standard\n', 'sd-production\n'):
+                with self.subTest(signed=signed, target=target):
+                    self.record.write_text(target)
+                    with patch.object(Path, 'read_text', autospec=True, side_effect=Path.read_text) as read:
+                        self.assertTrue(self.invoke(signed))
+                        read.assert_called_once_with(self.record)
+
+    def test_reject_invalid_or_missing_bundle_profile(self):
+        for signed in (True, False):
+            for invalid in ('unknown\n', '', 'standard\nsd-production\n'):
+                self.record.write_text(invalid)
+                self.assertFalse(self.invoke(signed))
+            self.record.unlink()
+            with self.assertRaises(FileNotFoundError):
+                self.invoke(signed)
+
+    def test_signed_hook_requires_matching_hardware(self):
+        for target in ('standard\n', 'sd-production\n'):
+            self.record.write_text(target)
+            for system, candidate in (('artemis-cm5', 'another-board'), ('', ''), ('artemis-cm5', '')):
+                self.env.update(RAUC_SYSTEM_COMPATIBLE=system, RAUC_MF_COMPATIBLE=candidate)
+                self.assertFalse(self.invoke(True))
 
 
 class Storage(unittest.TestCase):

@@ -4,28 +4,8 @@ import json
 import os
 from pathlib import Path
 import re
-import stat
 import sys
 import tempfile
-
-
-def read(path):
-    info = path.lstat()
-    if not stat.S_ISREG(info.st_mode) or info.st_uid != 0 or info.st_mode & 0o022:
-        raise ValueError("Untrusted release record")
-    return path.read_text()
-
-
-def running():
-    try:
-        return read(Path('/etc/artemis/build-profile'))
-    except FileNotFoundError:
-        # The shipping writable standard slot predates the profile file.
-        record = json.loads(read(Path('/usr/share/artemis/release-notes.json')))
-        if (re.fullmatch(r'artemis_os_standard_V[0-9]+(?:\.[0-9]+){2}', record['version'])
-                and not os.statvfs('/').f_flag & os.ST_RDONLY):
-            return 'standard\n'
-        raise ValueError("Unknown legacy image")
 
 
 def check():
@@ -36,16 +16,18 @@ def check():
         bundle = Path(__file__).parent
     else:
         bundle = Path(os.environ['RAUC_BUNDLE_MOUNT_POINT'])
+    # A full update supplies both boot and root. The signed target sets the
+    # new storage policy, including on legacy slots with no profile metadata.
     candidate = (bundle / 'artemis-profile').read_text()
-    return candidate in ('standard\n', 'sd-production\n') and candidate == running()
+    return candidate in ('standard\n', 'sd-production\n')
 
 
 ATTEMPT = Path('/data/rauc/artemis-attempt.json')
 
 
 def record_attempt():
-    # The signed hook also runs on pre-1.1.2 installers. Only a compatible,
-    # matching bundle may leave evidence, before RAUC starts writing images.
+    # The signed hook also runs on pre-1.1.2 installers. Only a compatible
+    # bundle may leave evidence, before RAUC starts writing images.
     signed_version = Path(__file__).with_name('artemis-version')
     version = os.environ.get('RAUC_MF_VERSION') or (signed_version.read_text().strip() if signed_version.is_file() else '')
     if sys.argv[1:] != ['install-check'] or not version or not os.path.ismount('/data'):
@@ -78,5 +60,5 @@ if __name__ == '__main__':
             sys.exit(0)
     except (OSError, KeyError, TypeError, ValueError):
         pass
-    print('This bundle does not match the installed Artemis profile or hardware.', file=sys.stderr)
+    print('Invalid Artemis bundle profile or incompatible hardware.', file=sys.stderr)
     sys.exit(10)
