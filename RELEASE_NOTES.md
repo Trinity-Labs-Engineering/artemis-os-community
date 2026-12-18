@@ -18,7 +18,6 @@ Launchpad 1.1
 ## Tone3000
 
 - If you used the built-in TONE3000 connection, go to Houston → Settings → TONE3000 and connect once more. Your models, presets and captures stay on the device.
-- This means that you will need to connect your account again.
 
 ## Expression Calibration
 
@@ -26,7 +25,7 @@ Launchpad 1.1
 - Calibrate again when you change pedals. 
 - Reset Calibration restores the selected jack to 0–127. Houston remembers the pedal position when you finish or cancel, even if you hold it still.
 
-## 64gb and 128gb SD Card Support
+## 64 GB and 128 GB SD Card Support
 - You can now flash a 1.1.2 image to a new SD card, and have it grow to fit the available space.
 - This means that a single image handles 32, 64, and 128 gigabyte cards.
 - Updating an existing Artemis keeps your files and both storage sizes unchanged.
@@ -36,7 +35,7 @@ Launchpad 1.1
 
 - The code is now open source!
 - Use Prod to Dev on a separate, writable standard card. Register your device’s SSH key on GitHub to download the community projects.
-- You will need a seperate SD, dev image, and seperate dev bundles to update a dev machine.
+- You will need a separate SD, dev image, and separate dev bundles to update a dev machine.
 - Newly flashed cards use any extra space for internal storage and the USB transfer drive.
 - If Storage Setup Failed appears, photograph the message before switching off.
 
