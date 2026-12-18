@@ -22,7 +22,7 @@ df -h / /data
 du -sh ~/artemis-os ~/.vscodium-server 2>/dev/null
 # Only for a NEW checkout; omit this command if ~/artemis-os already exists.
 git clone --depth=1 --filter=blob:none --branch dev \
-  git@github.com:Trinity-Labs-Engineering/artemis-os.git ~/artemis-os
+  git@github.com:Trinity-Labs-Engineering/artemis-os-community.git ~/artemis-os
 ```
 - NOTE - You will need to type the word 'yes' when prompted during the above
        - Also, right click on artemis-os to close then re-open the repo for the source tree to update!
