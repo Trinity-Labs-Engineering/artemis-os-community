@@ -2,7 +2,7 @@
 
 ## Use the Launchpad Wizard First
 
-Keep the original card and an off-device backup. Flash a **separate development card** with the writable standard image. Apply only signed standard updates to that card. SD production keeps its root read-only and refuses conversion. Never remount it, change a profile marker or delete the working installation.
+Keep the original card and an off-device backup. Flash a **separate development card** with the writable standard image. Use signed standard updates to keep that card writable. An SD production update makes the system read-only and disables Prod to Dev. Never remount it, change a profile marker or delete the working installation.
 
 1. Start from a fresh boot. Stay in Launchpad throughout setup. Switching between Houston and Launchpad before the environments and both UIs are ready can interrupt startup. Close VSCodium and connect to Wi-Fi.
 2. Check space on **root**, independently of the transfer volume and card capacity. Opening needs 3 GiB free and the build reserves 512 MiB. Allow extra space for dependencies and the previous installation.

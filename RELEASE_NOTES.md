@@ -35,7 +35,7 @@ Launchpad 1.1
 
 - The code is now open source!
 - Use Prod to Dev on a separate, writable standard card. Register your device’s SSH key on GitHub to download the community projects.
-- You will need a separate SD, dev image, and separate dev bundles to update a dev machine.
+- In Updates → USB, choose the standard bundle for a writable system or the SD production bundle for a read-only system.
 - Newly flashed cards use any extra space for internal storage and the USB transfer drive.
 - If Storage Setup Failed appears, photograph the message before switching off.
 

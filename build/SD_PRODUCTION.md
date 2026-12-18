@@ -3,7 +3,8 @@
 Select `sd-production` for new CM5 Lite SD images. This is a storage policy,
 not a claim of completed hardware qualification or immunity to sudden power loss.
 The existing development build remains the default. Use a fresh locked base
-image; this does not migrate an already deployed writable image in place.
+image for factory builds. A signed full update can also switch profiles on a
+compatible A/B installation without repartitioning the card.
 
 ## Build
 
@@ -39,7 +40,9 @@ the selected storage profile:
 | SD production | `artemis-cm5-lite-sd-production.img` | `artemis_os_sd_V1.1.2.raucb` |
 | Standard (default) | `artemis-a76-guitarix-rt-kernel-standard.img` | `artemis_os_standard_V1.1.2.raucb` |
 
-Use the signed bundle matching the installed profile. To run
+Choose the target profile deliberately in **Updates → USB**. The SD bundle
+makes the system read-only. The standard bundle makes it writable. See the
+[update policy](README.md#112-update-and-radio-policy) for older builds. To run
 [Prod To Dev](../DOCS/PROD_TO_DEV.md), keep the production card and flash
 the standard image onto separate media. On an existing writable standard
 installation, use the standard update. Check that root has at least 3 GiB
@@ -151,8 +154,7 @@ the running bundle. Other supported apps still need an Internet connection.
 AppMan runs the SD install, update and remove helpers as the kiosk user with
 privilege escalation disabled. Keep new packages off the data-only list until
 all three operations work without changing system packages. Steam requires
-a writable standard card. The source replacement and RAUC profile checks
-still apply.
+a writable standard card. Prod to Dev stays disabled while the SD profile is running.
 
 ## Remaining work before release
 
