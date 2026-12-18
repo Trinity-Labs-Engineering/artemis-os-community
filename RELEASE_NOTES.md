@@ -5,7 +5,11 @@ Launchpad 1.1
 
 # Changes
 
-- In Houston, choose Capture → Modulation Capture to record a repeating effect. Use Detail for rotary speakers and hold the speed steady so Houston can measure the bass and treble rotors separately. Calibrate & Record checks the bass response, level and polarity. Check the error in Details, then open My Captures and tap Add to Chain in either virtual loop or Bank mode. Tap Manual on the LTVIR pedal to switch from Rate to Position. Existing captures keep their original sound.
+- On systems with the dual player, open My Captures and tap Dual Capture. Choose A, then tap Choose Capture on B. Play them in either order, or select Parallel and turn Bias to blend them. Open Link to lock their rates, tap a tempo or try Cross-Mod.
+
+- My Captures supports compact HX banks on systems with the matching Guitarix player. For HX delays, turn Rate × above 1 to shorten repeats or below 1 to lengthen them. Set Mix to 100% to hear the captured balance.
+
+- In Houston, choose Capture → Modulation Capture to record a repeating effect. Choose Fast for a quick check, Detail for general use and rotary speakers, or Extended for longer modulation tails. The time shown includes calibration and Enhanced fitting. To reduce dropouts, Houston uses 256 frames while recording NAM and modulation captures, then restores your usual buffer size even if you cancel. Standard uses a shorter recording. With the paired audio pack, Enhanced checks the fit on bass and guitar, and Refined saves a playable Standard capture with audio for desktop training. Hold the speed steady through both passes. Check the error in Details, then open My Captures and tap Add to Chain in either virtual loop or Bank mode. Tap Manual on the LTVIR pedal to switch from Rate to Position. Existing captures keep their original sound.
 
 ## Jam Help and Feedback
 
