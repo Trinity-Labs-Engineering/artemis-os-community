@@ -62,6 +62,19 @@ run_resident_audio_configuration() {
     ARTEMIS_USB_TRANSFER_SIZE=0 \
     "$CONFIGURE_KIOSK" "$ROOT_DIR"
 
+  python3 - "$ROOT_DIR" <<'PY'
+import json
+import pathlib
+import sys
+
+root = pathlib.Path(sys.argv[1])
+for directory in ("etc/chromium/policies/managed", "etc/opt/chrome/policies/managed"):
+    policy = json.loads((root / directory / "artemis.json").read_text())
+    assert policy["PasswordManagerEnabled"] is False
+    assert policy["PromotionalTabsEnabled"] is False
+    assert policy["PromotionsEnabled"] is False
+PY
+
   test "$(readlink "$ROOT_DIR/etc/systemd/system/systemd-networkd-wait-online.service")" = /dev/null
   for audio_unit in artemis-jack.service artemis-guitarix@.service; do
     if grep -Eq '^Before=.*artemis-kiosk[.]service' "$ROOT_DIR/etc/systemd/system/$audio_unit"; then

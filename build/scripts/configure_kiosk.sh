@@ -95,6 +95,9 @@ fi
 
 log "installing kiosk payload"
 rsync -a --no-owner --no-group --no-perms "$PAYLOAD_ROOT/" "$ROOT_DIR/"
+# Google Chrome uses a separate policy directory when selected as a fallback.
+install -D -m 0644 "$PAYLOAD_ROOT/etc/chromium/policies/managed/artemis.json" \
+  "$ROOT_DIR/etc/opt/chrome/policies/managed/artemis.json"
 chown root:root \
   "$ROOT_DIR/etc" \
   "$ROOT_DIR/etc/artemis" \

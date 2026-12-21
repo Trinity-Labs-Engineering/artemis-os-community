@@ -830,6 +830,11 @@ check_file_contains "$ROOT_DIR/usr/share/artemis/release-notes.json" '"changes":
 check test -f "$ROOT_DIR/etc/rauc/system.conf"
 check test -f "$ROOT_DIR/etc/modules-load.d/artemis-rauc.conf"
 check test -f "$ROOT_DIR/etc/systemd/system/artemis-kiosk.service"
+for policy in "$ROOT_DIR/etc/chromium/policies/managed/artemis.json" "$ROOT_DIR/etc/opt/chrome/policies/managed/artemis.json"; do
+  check_file_contains "$policy" '"PasswordManagerEnabled": false'
+  check_file_contains "$policy" '"PromotionalTabsEnabled": false'
+  check_file_contains "$policy" '"PromotionsEnabled": false'
+done
 check test -f "$ROOT_DIR/etc/systemd/system/artemis-splash-handoff.service"
 check test -f "$ROOT_DIR/etc/systemd/system/artemis-audio-codec-init.service"
 check test -f "$ROOT_DIR/etc/systemd/system/artemis-audio-irq-audit.service"

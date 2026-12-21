@@ -5,6 +5,10 @@ Launchpad 1.2
 
 # Changes
 
+- Browser password save prompts and update promotions are disabled throughout the device, including when changing the SSH password.
+- In Pedalboard, choose White, Black or a shade of Grey when adding or customising a pedal.
+- In Houston Preferences, choose Keyboard Layout to change the letter order throughout Houston and Launchpad. Screen Brightness is also saved with your device preferences.
+
 ## Jam Help and Feedback
 
 - In Houston, open Jam Help and choose Submit Bug Report or Submit Feature Request. Scan the QR code with your phone to open the corresponding GitHub form.
