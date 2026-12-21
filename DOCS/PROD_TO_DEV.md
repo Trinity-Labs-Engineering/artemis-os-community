@@ -1,95 +1,113 @@
-# Prod to Dev
+# Convert a production pedal to a development checkout
+NOTE - While completing Prod to Dev, you should NOT move between houston and launchpad, as this will crash the device unless you have completed Step 7.
 
-## Use the Launchpad Wizard First
+    IT IS ADVISED THAT YOU REMAIN IN LAUNCHPAD FROM A FRESH BOOT DURING THIS DEV SETUP
 
-Keep the original card and an off-device backup. Flash a **separate development card** with the writable standard image. Use signed standard updates to keep that card writable. An SD production update makes the system read-only and disables Prod to Dev. Never remount it, change a profile marker or delete the working installation.
+# Bringup Steps From Prod
+1. SSH in
+2. Make sure you have an SSH key on the device for Git
 
-1. Start from a fresh boot. Stay in Launchpad throughout setup. Switching between Houston and Launchpad before the environments and both UIs are ready can interrupt startup. Close VSCodium and connect to Wi-Fi.
-2. Check space on **root**, independently of the transfer volume and card capacity. Opening needs 3 GiB free and the build reserves 512 MiB. Allow extra space for dependencies and the previous installation.
-3. Choose **Prod To Dev** in recovery or tap a non-network Launchpad title ten times. Enter your Git identity and register the displayed **public** SSH key with GitHub. While the repositories are private the account needs read access to all of them.
-4. Confirm replacement. The wizard clones `dev` from `Trinity-Labs-Engineering/artemis-os-community` into a hidden sibling. It uses the registered SSH key, isolates Git URL rewrites, verifies community destinations and initialises pinned runtime dependencies. It prepares the firmware and Launchpad environments and builds both UIs. It checks the live installation before exchanging the two directories atomically.
-5. Wait for success, then reboot. Keep the reported `.artemis-stage-*` folder until launch, recovery, Git and local edits have been checked. If interrupted, preserve both folders and the log in `/data/artemis/settings/appman`. Check the failed command and available space before retrying. Use another development card if necessary.
+```bash
+ssh-keygen -t ed25519 -C "YOUR_EMAIL_HERE"
+cat ~/.ssh/id_ed25519.pub
+```
 
-A factory installation can already contain `~/artemis-os` without Git metadata. **Use the wizard for that installation.** A supported card needs a trusted source policy, standard profile, explicit development user and writable ext4 root and data partitions. Use a matching signed standard update to bring an older development card up to date.
+- Copy this result and set up a new Git ssh key via https://github.com/
 
-## Manual Setup Over SSH
+3. Check space before cloning. Reuse an existing development checkout; preserve
+   local edits and do not delete the running application's source tree.
 
-Use the configured development account. First inspect the installation.
-
-~~~bash
+```bash
 df -h / /data
 du -sh ~/artemis-os ~/.vscodium-server 2>/dev/null
-ls -ld ~/artemis-os ~/artemis-os/.git 2>/dev/null
-~~~
+# Only for a NEW checkout; omit this command if ~/artemis-os already exists.
+git clone --depth=1 --filter=blob:none --branch dev \
+  git@github.com:Trinity-Labs-Engineering/artemis-os.git ~/artemis-os
+```
+- NOTE - You will need to type the word 'yes' when prompted during the above
+       - Also, right click on artemis-os to close then re-open the repo for the source tree to update!
 
-Use your registered key. If you have no key pair, run `ssh-keygen -t ed25519` and choose an unused filename. Never overwrite either half of a key pair. For the default key, display only `cat ~/.ssh/id_ed25519.pub` and register it in [GitHub SSH settings](https://github.com/settings/keys). Check GitHub's published host fingerprint before accepting a new host key. Keep private keys on the device.
+4. Switch to the development branch of artemis-os (dev), and:
 
-### Fresh Clone Only When the Installation Path Is Absent
-
-Use this route only on a prepared standard development card with no installation at the target. An installed tree, a symlink or an unrecognised policy is a reason to stop.
-
-~~~bash
-(
-  set -eu
-  cd "$HOME"
-  test ! -e artemis-os && test ! -L artemis-os || exit 1
-  /usr/local/sbin/artemis-source-policy --before-clone
-  export GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1
-  git clone --depth=1 --filter=blob:none --branch dev \
-    git@github.com:Trinity-Labs-Engineering/artemis-os-community.git artemis-os
-  cd artemis-os
-  ARTEMIS_GIT_TRANSPORT=ssh ./scripts/device_bootstrap.sh --community
-)
-~~~
-
-### Existing Development Checkout
-
-Use this only for an existing Git working tree. If any check fails, stop and inspect your edits, checkout and origin. A factory tree without `.git` belongs in the wizard.
-
-~~~bash
-(
-  set -eu
-  cd "$HOME/artemis-os"
-  export GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1
-  /usr/local/sbin/artemis-source-policy --bootstrap
-  test -d .git
-  test "$(git rev-parse --is-inside-work-tree)" = true
-  test "$(git rev-parse --show-toplevel)" = "$HOME/artemis-os"
-  test "$(git remote get-url origin)" = git@github.com:Trinity-Labs-Engineering/artemis-os-community.git
-  test -z "$(git status --porcelain --ignore-submodules=none)"
-  git switch dev
-  git pull --ff-only --no-recurse-submodules origin dev
-  ARTEMIS_GIT_TRANSPORT=ssh ./scripts/device_bootstrap.sh --community
-)
-~~~
-
-The device uses shallow, blob-filtered checkouts of pinned runtime sources. The firmware comes from `artemis-fw-runtime-community`, artwork uses the runtime pin, Files uses Trinity’s `nnn` fork and the MIDI library uses OpenMIDI. Reference photos and build-only dependencies are omitted. Use `--source-only` only to skip firmware environment setup. Reserve `scripts/bootstrap.sh` and `scripts/init.sh` for build hosts. Avoid a blanket recursive submodule update on the device.
-
-### Complete a Manual Setup
-
-Check the selected revisions. Create a branch in the specific module you intend to edit. Reopen the repository in your editor after setup if the tree looks stale.
-
-~~~bash
+```bash
 cd ~/artemis-os
+git switch dev
+git pull --ff-only --no-recurse-submodules origin dev
+./scripts/device_bootstrap.sh
+```
+
+The device bootstrap checks out pinned commits with shallow, blob-filtered
+submodule clones, excludes build-only dependencies, and omits artwork reference
+images while keeping the runtime artwork and Markdown instructions. It does not
+build the system. Use `--source-only` to skip firmware Python environment setup.
+This is the device entrypoint; `scripts/bootstrap.sh` and `scripts/init.sh` are
+for the full build-host source tree. Do not use a blanket recursive submodule
+update on the pedal. Existing full Git histories are not automatically removed.
+Shallow modules are configured to discover all remote branches. Private Trinity
+repositories use the device's existing GitHub SSH key.
+
+If the root partition fills during bootstrap, close VSCodium and clear the
+rebuildable caches from the checkout root. Check the free space and retry.
+
+```bash
+cd ~/artemis-os
+./scripts/utilities/CLEAR_SPACE.sh
+df -h / /data
+./scripts/device_bootstrap.sh
+```
+
+5. Inspect the actual source revisions on the pedal. The bootstrap selects the
+   parent repository's pins. Keep them for a matching build, or create a branch
+   in the individual module you intend to edit.
+
+```bash
 ./main.sh source
 cat DOCS/FINGERPRINT.tsv
-git config --global user.name "YOUR_NAME"
-git config --global user.email "YOUR_EMAIL"
-~~~
+```
 
-For space, install needed VSCodium extensions first and close the editor. If necessary use `./scripts/utilities/MOVE_CODIUM_EXTENSIONS_TO_DATA.sh --reuse-existing` to relocate extensions and `./scripts/utilities/CLEAR_SPACE.sh` to remove rebuildable download caches. Inspect any `~/.vscodium-server/extensions.backup` directories separately. Preserve unique files and verify any backup moved to `/data` with `rsync -anc`. You can install `btop` with `sudo apt install btop` if useful.
+6. Clear rebuildable download caches. This keeps installed extensions, source,
+   presets, recordings, firmware identities, and deployed binaries.
 
-Prepare the isolated motherboard reset tools and the recovery terminal's GTK, VTE and layer-shell dependencies. Repeat the firmware step after changing firmware branches and the Launchpad step after recovery runtime changes. Stop on any failure.
+    NOTE - Install any dev extension used by vscode / codium you need before running this next step
 
-~~~bash
-(
-  set -eu
-  cd ~/artemis-os
-  ARTEMIS_SKIP_PIP_UPGRADE=1 ./main.sh -f init
-  ARTEMIS_SKIP_PIP_UPGRADE=1 ./main.sh -l init
-  ./main.sh -h build
-  ./main.sh -l build
-)
-~~~
+```bash
+cd ~/artemis-os
+./scripts/utilities/MOVE_CODIUM_EXTENSIONS_TO_DATA.sh --reuse-existing # Moves codium extensions to the data partition
+sudo apt install btop # Recommended dev tool
+./scripts/utilities/CLEAR_SPACE.sh
+```
 
-After all steps succeed, reboot with `sudo reboot`. Check both applications and the recovery terminal before resuming development. See the [developer guide](DEV.md) for individual builds and tests.
+If the root partition is full but `/data` has space, inspect old
+`~/.vscodium-server/extensions.backup` directories separately. Keep installed or
+unique extension contents; relocate a needed backup to `/data`, verify it with
+`rsync -anc --delete`, and only then remove the verified original. The cleanup
+script removes VSIX installer caches, including their `.backup` cache folders,
+but does not remove extension installations or backups of those installations.
+
+Configure the Git identity for commits you create on this device:
+```bash
+git config --global user.email "YOUR_EMAIL_HERE"
+git config --global user.name "YOUR_USERNAME_HERE"
+```
+
+7. Build houston and launchpad
+
+```bash
+cd ~/artemis-os
+# Re-run this after selecting the artemis-fw branch. It installs the isolated
+# Python runtime used to reset the motherboard when Houston starts.
+ARTEMIS_SKIP_PIP_UPGRADE=1 ./main.sh -f init
+# Installs the native recovery terminal's GTK/VTE/layer-shell runtime as well
+# as Launchpad's existing dependencies. Re-run after recovery runtime changes.
+ARTEMIS_SKIP_PIP_UPGRADE=1 ./main.sh -l init
+./main.sh -h build
+./main.sh -l build
+```
+
+8. Reboot
+
+```bash
+sudo reboot
+```
+
+After reboot, use the [developer guide](DEV.md) for editing, individual app builds, tests and comparing the pedal with a workstation.
