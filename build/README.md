@@ -1102,9 +1102,13 @@ requires an image with the matching helper and PAM configuration.
 
 ### 1.1.2 Update and Radio Policy
 
-Full factory builds populate both root and boot slots after configuration. The second root retains its own ext4 identity. Only the factory data partition receives the pending record. Both profiles include a signed profile file and install-check hook that checks compatibility and the running profile before installation. The installed RAUC pre-install handler also rejects unmarked candidates. This includes earlier bundles. Use slot rollback for recovery. A writable unmarked legacy standard system can accept a marked standard update when its installed OS record identifies the standard build. Conversion still requires the explicit development marker described in [Prod to Dev](../DOCS/PROD_TO_DEV.md).
+Full factory builds populate both root and boot slots after configuration. The second root retains its own ext4 identity. Only the factory data partition receives the pending record.
 
-Keep the standard feed at `manifest/manifest.json` and stage the SD feed separately at `manifest/manifest-sd.json`. Both require a matching profile. Matching build IDs and equal numeric versions suppress downloads. Explicit matching-profile USB reinstalls are allowed. Shipping 1.1.1 clients share a feed and lack the new parser. Hold publication pending client and hardware tests. Use controlled USB trials for an existing 1.1.2 test build.
+On compatible A/B installations, choose **Updates → USB** to install a trusted full update of either profile. The signed bundle sets the new storage policy. The install-check verifies hardware compatibility and accepts only a standard or SD production target. Neither the signed check nor the installed pre-install handler needs a profile marker or a particular release label on the running system. Unmarked incoming bundles are still rejected by the installed handler. Use slot rollback for recovery.
+
+Earlier 1.1.2 test images have a local handler that requires the same profile. Install a revised update for the current profile and boot it successfully before switching profiles. Back up files and any local source changes first. Switching to SD production makes the system read-only and disables Prod to Dev. A writable standard installation still needs the development marker described in [Prod to Dev](../DOCS/PROD_TO_DEV.md).
+
+Keep the standard feed at `manifest/manifest.json` and the SD feed at `manifest/manifest-sd.json`. Wi-Fi offers stay within the installed profile. Matching build IDs and equal numeric versions suppress downloads. Use USB for a deliberate profile switch or reinstall. Shipping 1.1.1 clients share a feed and lack the new parser. Check delivery on those clients before publication.
 
 The 1.1.2 images mask BlueZ, its D-Bus service and controller helper units. Keep shared UART, Wi-Fi, rfkill state and audio libraries. Provisioning drops only the old receiver opt-in on a normal boot. Reset clears legacy pairing and receiver data. An older fallback slot can restore the previous software capabilities. Do not enable the receiver there.
 

@@ -51,4 +51,4 @@ src/guitarix/trunk/webui/bootplate/lib/layout	1ba8f591ceedcca87ff461f35397478bf2
 src/guitarix/trunk/webui/bootplate/lib/onyx	7ff3005b5b5e59bc0f9f3b3bd738c6019c12a83e	onyx	Apache-2.0, Enyo project.	LICENSE-2.0.txt
 src/juce	4f43011b96eb0636104cb3e433894cda98243626	juce	JUCE 7.0.12. See individual module grants and third-party notices.	LICENSE.md
 src/launchpad/appman/nnn	b0733a4c66dbbef20f6a450443888586ed2d9f08	nnn	BSD-2-Clause, Lazaros Koromilas, Dimitris Papastamos, Arun Prakash Jana and contributors.	LICENSE
-src/midi-library	fb5992c88cb454db98682e00ef3252353260a503	midi-library	Apache-2.0, OpenMIDI contributors, hosted by Morningstar Engineering. See contributor list.	LICENSE
+src/midi-library	7f5899229718c1affda761c85d84ddb709d24beb	midi-library	Apache-2.0, OpenMIDI contributors, hosted by Morningstar Engineering. See contributor list.	LICENSE
