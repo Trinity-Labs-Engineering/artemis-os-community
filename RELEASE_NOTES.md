@@ -1,7 +1,7 @@
 # Version Number
-Artemis-OS 1.1.2
-Houston Armstrong 1.2
-Launchpad 1.1
+Artemis-OS 1.1.3
+Houston Armstrong 1.3
+Launchpad 1.2
 
 # Changes
 
