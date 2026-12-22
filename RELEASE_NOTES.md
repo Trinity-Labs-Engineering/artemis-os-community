@@ -5,6 +5,8 @@ Launchpad 1.2
 
 # Changes
 
+- In Jam, open Song BPM to switch Bypass Amp and Bypass Cab independently across songs. Bypass Amp covers amp heads and amp NAM captures.
+
 - In Jam’s Stompbox Mode, hold FS5 for Bus B and Virtual Loops. Tap a loop to toggle it, hold to edit it, or drag V1 or V2 along either path. Tap the circles at each end to change inputs and outputs.
 - In Launchpad, open System to see both versions, audio settings, firmware status, CPU temperature and IP address. Tap the Artemis-OS version to show or hide the build hash, or tap the IP address to refresh it.
 - In Jam, copy a preset to multiple slots and use the tick on any selected slot to confirm, or its X to remove that slot from the selection.
