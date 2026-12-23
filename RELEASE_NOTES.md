@@ -5,6 +5,20 @@ Launchpad 1.2
 
 # Changes
 
+- In tag and artist fields, swipe through saved choices from Presets, Songs, Setlists and Banks, and tap to add or remove them. In Jam, preset tags update after you save and long tags scroll across their slots.
+
+- In Presets, Songs and Setlists, confirm before deleting and check where a Preset or Song is used. Opening an item with missing dependencies explains what is missing and lets you continue or go back.
+
+- In Presets, Songs and Setlists, coloured tile summaries show key details such as loop positions, song tempo and the first and last songs.
+
+- In Presets, Songs and Setlists, tap a missing-item warning to see the tile details, then tap the details to return to the warning.
+
+- In Houston, Home confirmations for leaving a screen, Return to Launchpad, Restart and Shut Down are easier to read and use their action colours.
+
+- In Launchpad, Create Archive stays above the keyboard so you can name and create your archive.
+
+- CPU Temperature Warning is easier to read, shows the current temperature and has a QR code to email support.
+
 - In Jam, open Song BPM to switch Bypass Amp and Bypass Cab independently across songs. Bypass Amp covers amp heads and amp NAM captures.
 
 - In Jam’s Stompbox Mode, hold FS5 for Bus B and Virtual Loops. Tap a loop to toggle it, hold to edit it, or drag V1 or V2 along either path. Tap the circles at each end to change inputs and outputs.
