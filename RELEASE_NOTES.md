@@ -5,6 +5,8 @@ Launchpad 1.2
 
 # Changes
 
+- In Launchpad, select an LED on Calibrate LEDs to light only that LED while adjusting its colour or hardware mix.
+
 - In tag and artist fields, swipe through saved choices from Presets, Songs, Setlists and Banks, and tap to add or remove them. In Jam, preset tags update after you save and long tags scroll across their slots.
 
 - In Presets, Songs and Setlists, confirm before deleting and check where a Preset or Song is used. Opening an item with missing dependencies explains what is missing and lets you continue or go back.
