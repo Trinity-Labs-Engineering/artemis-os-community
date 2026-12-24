@@ -9,7 +9,7 @@ import struct
 import subprocess
 import time
 
-from storage import (DATA, PROOF, STATE, allocation, boot_disk, check_data, ext_size,
+from storage import (DATA, PROOF, STATE, allocation, boot_disk, check_data, ext_size, factory_plan,
                      log, output, proof, protected, read_state, require, sysnum)
 
 USB = DATA / 'artemis/usb'
@@ -213,7 +213,7 @@ def retire_receiver(data):
 
 
 def run():
-    _, node = boot_disk()
+    disk, node = boot_disk()
     require(DATA.is_mount() and DATA.stat().st_dev == node.stat().st_rdev
             and output('findmnt', '-no', 'FSROOT', '--mountpoint', DATA) == '/', 'incorrect /data mount')
     require(not os.statvfs(DATA).f_flag & os.ST_RDONLY, 'read-only data')
@@ -226,6 +226,10 @@ def run():
     if state['phase'] != 'complete':
         require(PROOF.read_text() == proof(node, state['policy'], size) and size == ext_size(node),
                 'missing initramfs verification')
+        # The fast path proves size without inspecting the other slot.
+        # Check the full factory layout before starting or resuming allocation.
+        _, _, target, writes = factory_plan(disk, node, state['policy'])
+        require(not writes and target == size, 'incomplete factory growth')
     LOCK.parent.mkdir(exist_ok=True)
     with LOCK.open('a') as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)

@@ -145,10 +145,20 @@ It runs the packaged filesystem tools on a temporary copy at epoch + 9 s.
 
 Inspect `/run/artemis-storage.log`, `journalctl -b -u artemis-storage -u artemis-usb-transfer`
 and the phase on p7. Disconnect conflicting storage and retry a normal boot
-after resolving a busy owner or stale partition view. The early probe uses
-`ro,noload`. A recognized pending filesystem can recover its journal during
-offline `e2fsck -fp`. A torn sector, unreadable record, failed filesystem
-check or changed identity requires service inspection. Preserve a whole-card
+after resolving a busy owner or stale partition view.
+
+The initramfs skips mounting p7 when ext4 fills the final partition at the
+aligned device end or the factory data UUID differs (typical after an update).
+The normal /data filesystem check (fstab pass 2) handles recovery. Inspect
+`journalctl -b -u 'systemd-fsck@*' -u data.mount` for those boots.
+If growth may still be needed, the initramfs verifies the factory layout
+and runs offline `e2fsck -fp` before mounting read-only to inspect the record.
+Only exits 0 and 1 allow that mount. Never suppress journal replay on this
+probe. The mounted service rechecks the layout and size before resuming any
+incomplete USB transaction. See [recovery tests](tests/STORAGE_RECOVERY.md).
+
+A torn sector, unreadable record, failed filesystem check or changed identity
+requires service inspection. Preserve a whole-card
 copy before offline repair. Verify the DOS chain and UUIDs against the factory
 layout, recover data on a copy, and restore from backup if needed. Never
 delete the record, recreate the partition table, format a final image or

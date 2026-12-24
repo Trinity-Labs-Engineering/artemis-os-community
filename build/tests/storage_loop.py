@@ -100,7 +100,10 @@ def exercise(work):
                 run('blockdev', '--rereadpt', disk)
                 run('udevadm', 'settle')
             s.early()
-            with patch.object(s, 'edit', side_effect=AssertionError):
+            # A fresh boot loses /run even if the USB transaction is pending.
+            assert s.PROOF.read_text() == s.proof(node, policy, 320*s.MIB)
+            s.PROOF.unlink()
+            with patch.object(s, 'grow', side_effect=AssertionError):
                 s.early()
         assert contents(disk) == before
         with disk.open('rb') as f:
@@ -112,6 +115,9 @@ def exercise(work):
         s.check_data(node, policy['uuid'])
         run('mount', node, data)
         assert (data/'sentinel').read_bytes() == b'protected'
+        # The mounted service rechecks the DOS chain and slot identities.
+        _, _, target, writes = s.factory_plan(disk, node, policy)
+        assert not writes and target == 320*s.MIB
     finally:
         if data.is_mount():
             run('umount', data)

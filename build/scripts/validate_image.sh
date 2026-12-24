@@ -629,6 +629,8 @@ check test ! -e "$ROOT_DIR$APP_ROOT/.git/modules/src/guitarix"
 check test ! -e "$ROOT_DIR/tmp/artemis-guitarix.deb"
 if [ "${ARTEMIS_AUTO_STORAGE:-0}" = 1 ]; then
   check python3 -B "$SCRIPT_DIR/../storage/factory.py" validate "$ROOT_DIR" "$ARTEMIS_FACTORY_DISK"
+  # Fully sized and legacy cards rely on the normal pre-mount filesystem check.
+  check awk '$1 == "LABEL=ARTEMIS-DATA" && $2 == "/data" && $3 == "ext4" && $6 == 2 { ok=1 } END { exit !ok }' "$ROOT_DIR/etc/fstab"
   check test -x "$ROOT_DIR/usr/local/lib/artemis/provision.py"
   check test -x "$ROOT_DIR/etc/initramfs-tools/scripts/local-premount/artemis-storage"
   check_symlink_target "$ROOT_DIR/etc/systemd/system/multi-user.target.wants/artemis-storage.service" "../artemis-storage.service"

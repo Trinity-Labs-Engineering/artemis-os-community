@@ -308,9 +308,12 @@ Both normal builds use `--auto-storage`. One 29 GiB image per profile fits
 **fresh full-image flash**, the builder's pending record on p7 authorizes
 one expansion to the measured device end, rounded down to a MiB. The selector,
 boot and root slots, disk ID, partition starts and PARTUUIDs stay fixed.
-The initramfs checks the boot PARTUUID, slot, DOS chain and filesystem UUIDs
-before touching the disk. With the disk idle it extends p4, the EBR link to
-p7 and p7 itself, rereads the table, checks ext4 and runs `resize2fs`.
+The initramfs checks the boot PARTUUID and slot. When growth is needed it
+verifies the DOS chain and filesystem UUIDs, checks ext4 offline on the idle
+disk, then reads the recovered factory record. Only a pending record can
+authorize extending p4, the EBR link and p7. After rereading the table it
+runs `resize2fs`. Fully sized cards skip the early mount and use the normal
+pre-mount check for /data. See the [power-cut tests](tests/STORAGE_RECOVERY.md).
 After /data mounts, `artemis-storage.service` completes the USB transaction
 before local mounting and kiosk startup.
 

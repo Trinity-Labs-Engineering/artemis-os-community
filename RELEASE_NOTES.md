@@ -5,6 +5,8 @@ Launchpad 1.2
 
 # Changes
 
+- After a power cut, Artemis checks the SD card for errors before reading storage settings. Startup may take longer while it recovers.
+
 - In Launchpad, select an LED on Calibrate LEDs to light only that LED while adjusting its colour or hardware mix.
 
 - In tag and artist fields, swipe through saved choices from Presets, Songs, Setlists and Banks, and tap to add or remove them. In Jam, preset tags update after you save and long tags scroll across their slots.

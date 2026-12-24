@@ -71,6 +71,88 @@ class ClockTests(unittest.TestCase):
             self.assertEqual(run.call_args.args[0], 'e2fsck')
 
 
+class RecoveryTests(unittest.TestCase):
+    def setUp(self):
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        self.node = Path(directory.name) / 'p7'
+        self.node.touch()
+        self.proof = self.node.with_name('proof')
+        self.policy = dict(original=8*s.MIB, uuid='factory')
+        self.enterContext(patch.object(s, 'PROOF', self.proof))
+        self.enterContext(patch.object(s, 'boot_disk', return_value=('disk', self.node)))
+        self.enterContext(patch.object(s, 'read_json', return_value=self.policy))
+        self.enterContext(patch.object(s, 'filesystem', return_value={'UUID': 'factory'}))
+        self.enterContext(patch.object(s, 'capacity', return_value=32*2048+1))
+        self.enterContext(patch.object(s, 'sysnum', side_effect=lambda _, key: self.geometry[key]))
+        self.geometry = {'start': 20*2048, 'size': 12*2048}
+
+    def test_sized_data_never_mounted_before_normal_fsck(self):
+        with (patch.object(s, 'ext_size', return_value=12*s.MIB),
+              patch.object(s, 'grow', side_effect=AssertionError),
+              patch.object(s, 'probe', side_effect=AssertionError)):
+            s.early()
+            self.assertEqual(self.proof.read_text(), s.proof(self.node, self.policy, 12*s.MIB))
+            self.proof.unlink()
+            with patch.object(s, 'capacity', return_value=64*2048):
+                s.early()
+            self.assertFalse(self.proof.exists())
+
+    def test_recover_before_first_probe_and_respect_recovered_state(self):
+        # p7 length is durable but resize2fs has not run yet.
+        events = []
+
+        def check(name, node, env):
+            events.append(name)
+            return 8*s.MIB, 1, 1, 1
+
+        def probe(node):
+            events.append('probe')
+            return state
+
+        with (patch.object(s, 'ext_size', return_value=8*s.MIB),
+              patch.object(s, 'factory_plan', return_value=(0, [(0, 12*2048)]*7, 12*s.MIB, [])),
+              patch.object(s, 'report_ext', return_value=(8*s.MIB, 1, 1, 1)),
+              patch.object(s, 'idle'), patch.object(s, 'check_data'), patch.object(s, 'tool_environment'),
+              patch.object(s, 'run_tool', side_effect=check),
+              patch.object(s, 'probe', side_effect=probe),
+              patch.object(s, 'edit', side_effect=AssertionError)):
+            for state in (None, {'phase': 'complete'}):
+                events.clear()
+                s.early()
+                self.assertEqual(events, ['e2fsck', 'probe'])
+                self.assertFalse(self.proof.exists())
+            with patch.object(s, 'run_tool', side_effect=ValueError('check failed')):
+                events.clear()
+                with self.assertRaisesRegex(ValueError, 'check failed'):
+                    s.early()
+                self.assertEqual(events, [])
+
+    def test_size_proof_alone_cannot_authorize_allocation(self):
+        state = dict(phase='pending', policy=self.policy)
+        with (patch.object(p, 'boot_disk', return_value=('disk', self.node)),
+              patch.object(p, 'DATA', self.node.parent), patch.object(p, 'PROOF', self.proof),
+              patch.object(Path, 'is_mount', return_value=True),
+              patch.object(p, 'output', return_value='/'), patch.object(p, 'retire_receiver'),
+              patch.object(p, 'read_state', return_value=state), patch.object(p, 'check_data'),
+              patch.object(p, 'sysnum', return_value=12*2048),
+              patch.object(p, 'ext_size', return_value=12*s.MIB),
+              patch.object(p, 'factory_plan', return_value=(0, [], 12*s.MIB, [1])),
+              patch.object(p, 'provision', side_effect=AssertionError),
+              patch.object(Path, 'stat', return_value=Mock(st_dev=1, st_rdev=1))):
+            self.proof.write_text(s.proof(self.node, self.policy, 12*s.MIB))
+            with self.assertRaisesRegex(ValueError, 'incomplete factory growth'):
+                p.run()
+
+    def test_probe_allows_journal_replay(self):
+        with (patch.object(Path, 'mkdir'), patch.object(Path, 'stat', return_value=Mock(st_dev=1, st_rdev=1)),
+              patch.object(s, 'read_state'), patch.object(s.subprocess, 'run') as run):
+            s.probe(self.node)
+            mount, umount = run.call_args_list
+            self.assertEqual(mount.args[0][4], 'ro,nosuid,nodev,noexec')
+            self.assertEqual(umount.args[0][0], 'umount')
+
+
 class PolicyTests(unittest.TestCase):
     def test_examples(self):
         for capacity, data, usb, protected in (
@@ -105,14 +187,15 @@ class PolicyTests(unittest.TestCase):
             node = data / 'node'
             node.touch()
             with (patch.object(s, 'boot_disk', return_value=(None, node)),
-                  patch.object(s, 'probe', side_effect=lambda _: s.read_state(data)),
+                  patch.object(s, 'filesystem', return_value={'UUID': 'legacy'}),
+                  patch.object(s, 'probe', side_effect=AssertionError),
                   patch.object(s, 'grow', side_effect=AssertionError),
                   patch.object(p, 'boot_disk', return_value=(None, node)),
                   patch.object(p, 'DATA', data),
                   patch.object(Path, 'is_mount', return_value=True),
                   patch.object(p, 'output', return_value='/'),
                   patch.object(p, 'provision', side_effect=AssertionError),
-                  patch.object(s, 'read_json', side_effect=AssertionError)):
+                  patch.object(s, 'read_json', return_value={'uuid': 'factory'})):
                 with patch.object(Path, 'stat', return_value=Mock(st_dev=1, st_rdev=1)):
                     with patch.object(Path, 'lstat', side_effect=FileNotFoundError):
                         s.early()

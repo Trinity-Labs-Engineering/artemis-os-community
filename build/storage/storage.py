@@ -202,12 +202,16 @@ def signature(sectors):
     return [[lba, b.hex()] for (lba, _), b in zip(sectors, normalized)]
 
 
+def aligned_end(total):
+    return total // (MIB // SECTOR) * (MIB // SECTOR)
+
+
 def plan(fd, policy, total):
     sectors, parts = table(fd)
     require(signature(sectors) == policy['layout'], 'foreign partition table')
     start = parts[6][0]
     original_end = start + policy['original'] // SECTOR
-    end = total // (MIB // SECTOR) * (MIB // SECTOR)
+    end = aligned_end(total)
     require(original_end <= end < 1 << 32, 'undersized or unsupported device')
     writes = []
     for (index, offset), origin in zip(LENGTHS, (parts[3][0], sectors[3][0], start)):
@@ -316,7 +320,7 @@ def check_data(node, uuid):
 def probe(node):
     path = Path('/run/artemis-storage-probe')
     path.mkdir(mode=0o700, exist_ok=True)
-    subprocess.run(['mount', '-t', 'ext4', '-o', 'ro,noload,nosuid,nodev,noexec', node, path], check=True)
+    subprocess.run(['mount', '-t', 'ext4', '-o', 'ro,nosuid,nodev,noexec', node, path], check=True)
     try:
         require(path.stat().st_dev == node.stat().st_rdev, 'probe mounted wrong device')
         return read_state(path)
@@ -324,7 +328,7 @@ def probe(node):
         subprocess.run(['umount', path], check=True)
 
 
-def grow(disk, node, policy):
+def factory_plan(disk, node, policy):
     log('stage geometry and identity')
     total = capacity(disk)
     with disk.open('rb', buffering=0) as f:
@@ -335,18 +339,25 @@ def grow(disk, node, policy):
     for n in (5, 6):
         require(filesystem(nodes[n])['UUID'] == policy[f'root{n}'], 'root identity changed')
     check_data(node, policy['uuid'])
+    return total, parts, target, writes
+
+
+def grow(disk, node, policy):
+    total, parts, target, writes = factory_plan(disk, node, policy)
     require(policy['original'] <= report_ext(node)[0] <= parts[6][1] * SECTOR, 'unexpected ext4 size')
+    # A read-only mount can still clean up orphans. Recover offline before
+    # the first mount, then require the recovered record to authorize growth.
     idle(disk)
-    # ro,noload may have observed an older transaction. Replay and check
-    # eligibility before touching even the first DOS length.
     log('stage build clock')
     env = tool_environment()
     size, mounted, _, checked = run_tool('e2fsck', node, env)
+    require(policy['original'] <= size <= parts[6][1] * SECTOR, 'unexpected recovered ext4 size')
+    check_data(node, policy['uuid'])
     log('stage eligibility after journal replay')
     current = probe(node)
-    require(current and current['policy'] == policy, 'eligibility changed after journal replay')
-    if current['phase'] == 'complete':
+    if not current or current['phase'] == 'complete':
         return
+    require(current['policy'] == policy, 'factory policy changed after journal replay')
     # Do not lengthen the partition if resize2fs would reject this check.
     if size < target:
         log('stage last check vs last mount')
@@ -393,10 +404,26 @@ def proof(node, policy, size):
 def early():
     log('stage boot disk', 'clock', int(time.time()), 'uptime', round(time.monotonic(), 2))
     disk, node = boot_disk()
-    log('stage read-only probe')
-    state = probe(node)
-    if state and state['phase'] != 'complete':
-        grow(disk, node, state['policy'])
+    # Only the original factory image can authorize sizing. Legacy and
+    # updated installations use the normal /data check and mounted service.
+    policy = read_json(POLICY)
+    if filesystem(node)['UUID'] != policy['uuid']:
+        log('different factory data UUID, deferring to /data without growth proof')
+        return
+    # Leave a fully sized filesystem to the normal /data fsck. The size
+    # proof also lets USB provisioning resume after a cut following resize2fs.
+    sectors = sysnum(node, 'size')
+    size = sectors * SECTOR
+    if ext_size(node) == size:
+        if sysnum(node, 'start') + sectors == aligned_end(capacity(disk)):
+            log('already sized, deferring recovery and state to /data')
+            PROOF.write_text(proof(node, policy, size))
+            return
+        if size != policy['original']:
+            # For example, a provisioned image copied to larger media.
+            log('non-factory size, deferring to /data without growth proof')
+            return
+    grow(disk, node, policy)
 
 
 if __name__ == '__main__':
