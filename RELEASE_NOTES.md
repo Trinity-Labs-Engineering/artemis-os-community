@@ -19,6 +19,8 @@ Launchpad 1.2
 
 - CPU Temperature Warning is easier to read, shows the current temperature and has a QR code to email support.
 
+- In Modulation, add Rotary to set the drum and horn speeds independently, adjust Drive and Crossover, and blend the rotating speaker sound with Mix.
+
 - In Jam, open Song BPM to switch Bypass Amp and Bypass Cab independently across songs. Bypass Amp covers amp heads and amp NAM captures.
 
 - In Jam’s Stompbox Mode, hold FS5 for Bus B and Virtual Loops. Tap a loop to toggle it, hold to edit it, or drag V1 or V2 along either path. Tap the circles at each end to change inputs and outputs.
