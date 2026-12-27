@@ -583,9 +583,34 @@ reboot_command() {
   exec systemctl reboot
 }
 
+rollback_command() {
+  require_root
+  load_config
+  exec 9>"$LOCK_FILE"
+  flock -n 9 || die "An update or USB transfer is running."
+  usb_mode_active && die "Eject and disconnect USB transfer first."
+  exec 8>"$FIRMWARE_LOCK_FILE"
+  flock -n 8 || die "A firmware update is running."
+  # Recheck under the install lock. Never activate an untried factory
+  # slot, a partially installed update, or a caller-selected arbitrary slot.
+  rauc status --detailed --output-format=json | python3 -I -c '
+import json, sys
+data = json.load(sys.stdin)
+other = {"rootfs.0": "rootfs.1", "rootfs.1": "rootfs.0"}.get(data.get("booted"))
+slots = {k: v for item in data["slots"] for k, v in item.items()}
+target = slots.get(other, {})
+if (other != sys.argv[1] or target.get("class") != "rootfs"
+        or target.get("boot_status") != "good"
+        or (target.get("slot_status") or {}).get("status") == "failed"):
+    sys.exit("No verified alternate system is available.")
+' "$1"
+  rauc status mark-active "$1" || die "RAUC could not select the previous system."
+  reboot_command
+}
+
 usage() {
   cat <<'EOF'
-Usage: artemis-usb-transfer status|enable|disable|install-update ABSOLUTE.raucb|flash-firmware|flash-firmware-bin SHA256|flash-firmware-elf SHA256|update-status|rauc-slot-status|storage-status|reboot
+Usage: artemis-usb-transfer status|enable|disable|install-update ABSOLUTE.raucb|flash-firmware|flash-firmware-bin SHA256|flash-firmware-elf SHA256|update-status|rollback rootfs.N|rauc-slot-status|storage-status|reboot
 EOF
 }
 
@@ -621,6 +646,10 @@ case "${1:-}" in
   update-status)
     [ "$#" -eq 1 ] || { usage >&2; exit 2; }
     update_status_command
+    ;;
+  rollback)
+    [ "$#" -eq 2 ] || exit 2
+    rollback_command "$2"
     ;;
   rauc-slot-status)
     [ "$#" -eq 1 ] || { usage >&2; exit 2; }

@@ -186,6 +186,7 @@ for required_package in \
   npm \
   plymouth \
   swaybg \
+  python3-tk \
   xwayland
 do
   printf '%s\n' "$installed_packages" | grep -qxF "$required_package" ||

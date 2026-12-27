@@ -177,6 +177,7 @@ packages=(
   xauth
   xvfb
   xwayland
+  python3-tk
 )
 
 NODE_SETUP_CHROOT_PATH="/tmp/artemis-node-setup.sh"

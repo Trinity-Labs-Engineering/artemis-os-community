@@ -113,7 +113,12 @@ short_exits=0
 while true; do
   started_at=$SECONDS
   missing_assets=""
-  if [ ! -f "$LAUNCHPAD_DIR/ui/dist/index.html" ]; then
+  repair_root="${XDG_RUNTIME_DIR:-/run/user/$UID}/artemis-repair"
+  if [[ -f "$repair_root/current/ui/dist/index.html" ]]; then
+    export LAUNCHPAD_UI_DIST="$repair_root/current/ui/dist"
+    export LAUNCHPAD_EXTENSION_DIR="$repair_root/current/webkiosk/dismiss_extension"
+  fi
+  if [ ! -f "${LAUNCHPAD_UI_DIST:-$LAUNCHPAD_DIR/ui/dist}/index.html" ]; then
     missing_assets="$LAUNCHPAD_DIR/ui/dist/index.html"
   elif [ ! -f "$HOUSTON_DIR/ui/dist/index.html" ]; then
     missing_assets="$HOUSTON_DIR/ui/dist/index.html"
@@ -147,6 +152,12 @@ while true; do
       log_kiosk 'native recovery entrypoint unavailable'
       stop_kiosk 1
     else
+      export ARTEMIS_KIOSK_FAILURE="Launchpad exited with status $status."
+      if [[ -n $missing_assets ]]; then
+        export ARTEMIS_KIOSK_FAILURE="Missing file: $missing_assets"
+      elif (( short_exits >= 3 )); then
+        export ARTEMIS_KIOSK_FAILURE="Launchpad stopped three times during startup."
+      fi
       log_kiosk 'starting native recovery terminal'
       if "$LAUNCHPAD_DIR/start_recovery_terminal.sh" >> "$STATE_DIR/recovery-terminal.log" 2>&1; then
         short_exits=0

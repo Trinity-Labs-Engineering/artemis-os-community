@@ -1457,6 +1457,13 @@ else
   "$SCRIPT_DIR/scripts/initialise_apps.sh" "$ROOT_DIR"
 fi
 
+# Independent offline repair payload for read-only cards.
+launchpad_root="$ROOT_DIR/home/$ARTEMIS_IMAGE_USER/artemis-os/src/launchpad"
+if [[ -f "$launchpad_root/ui/dist/index.html" ]]; then
+  install -d "$ROOT_DIR/usr/share/artemis" "$ROOT_DIR/usr/share/fonts/opentype/artemis"
+  install -m644 "$launchpad_root/ui/src/assets/fonts/CreatoDisplay-Black.otf" "$ROOT_DIR/usr/share/fonts/opentype/artemis/"
+  tar -C "$launchpad_root" -czf "$ROOT_DIR/usr/share/artemis/launchpad.tar.gz" ui/dist webkiosk/dismiss_extension
+fi
 "$SCRIPT_DIR/scripts/configure_readonly_root.sh" "$ROOT_DIR"
 "$SCRIPT_DIR/scripts/configure_release_notes.py" "$ROOT_DIR"
 "$SCRIPT_DIR/scripts/configure_rauc.sh" "$ROOT_DIR"

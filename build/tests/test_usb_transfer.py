@@ -60,6 +60,33 @@ class USBTransferTests(unittest.TestCase):
             events = trace.read_text().splitlines() if trace.exists() else []
             return result, events
 
+    def test_rollback_only_reboots_after_selecting_good_alternate(self):
+        scenario = r"""
+LOCK_FILE="$2/transfer.lock"
+FIRMWARE_LOCK_FILE="$2/firmware.lock"
+rauc() {
+  if [[ $2 == mark-active ]]; then
+    event "select $3"
+    return "$MARK_RESULT"
+  fi
+  printf '{"booted":"rootfs.0","slots":[{"rootfs.1":{"class":"rootfs","boot_status":"%s","slot_status":{"status":"%s"}}}]}\n' "$STATE" "$INSTALL"
+}
+reboot_command() { event reboot; }
+STATE=good INSTALL=ok MARK_RESULT=0
+"""
+        for overrides, slot, expected in [
+            ("", "rootfs.1", ["select rootfs.1", "reboot"]),
+            ("", "rootfs.0", []),
+            ("STATE=bad", "rootfs.1", []),
+            ("INSTALL=failed", "rootfs.1", []),
+            ("USB_ACTIVE=1", "rootfs.1", []),
+            ("MARK_RESULT=1", "rootfs.1", ["select rootfs.1"]),
+        ]:
+            with self.subTest(overrides=overrides, slot=slot):
+                result, events = self.run_helper(scenario + overrides + "\nrollback_command " + slot)
+                self.assertEqual(events, expected, result.stderr)
+                self.assertEqual(result.returncode == 0, "reboot" in expected)
+
     def test_enable_flushes_both_filesystems_and_checks_before_export(self):
         result, events = self.run_helper('MOUNTED=1\nenable_command')
         self.assertEqual(result.returncode, 0, result.stderr)

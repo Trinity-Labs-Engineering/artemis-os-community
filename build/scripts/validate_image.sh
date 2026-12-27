@@ -674,7 +674,7 @@ check test -x "$ROOT_DIR/usr/bin/vcmailbox"
 check test -x "$ROOT_DIR/usr/bin/apulse"
 check test -x "$ROOT_DIR/usr/bin/wtype"
 check "$CHROOT" "$ROOT_DIR" /usr/bin/python3 -c \
-  'import gi; gi.require_version("Gtk", "3.0"); gi.require_version("GtkLayerShell", "0.1"); gi.require_version("Vte", "2.91"); from gi.repository import Gtk, GtkLayerShell, Vte'
+  'import tkinter, gi; gi.require_version("Gtk", "3.0"); gi.require_version("GtkLayerShell", "0.1"); gi.require_version("Vte", "2.91"); from gi.repository import Gtk, GtkLayerShell, Vte'
 check test -x "$ROOT_DIR/usr/bin/guitarix"
 check test -f "$ROOT_DIR/etc/artemis/guitarix-source-version"
 check_file_contains "$ROOT_DIR/etc/artemis/guitarix-source-version" "version=$GUITARIX_VERSION"
@@ -1367,6 +1367,9 @@ fi
 if [ "$SKIP_APP_INIT" = "1" ]; then
   warn "application init was skipped; UI dist and firmware venv checks were not required"
 else
+  check test -s "$ROOT_DIR/usr/share/artemis/launchpad.tar.gz"
+  check test -s "$ROOT_DIR/usr/share/fonts/opentype/artemis/CreatoDisplay-Black.otf"
+  check test -f "$ROOT_DIR$APP_ROOT/src/launchpad/recovery/panel.py"
   check test -f "$ROOT_DIR$APP_ROOT/src/launchpad/ui/dist/index.html"
   check python3 "$ROOT_DIR$APP_ROOT/src/launchpad/bin/validate_assets.py" \
     "$ROOT_DIR$APP_ROOT/src/launchpad/ui/dist" \

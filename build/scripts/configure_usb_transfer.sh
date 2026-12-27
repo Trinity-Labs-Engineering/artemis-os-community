@@ -79,6 +79,7 @@ $IMAGE_USER ALL=(root) NOPASSWD: /usr/local/sbin/artemis-usb-transfer flash-firm
 $IMAGE_USER ALL=(root) NOPASSWD: /usr/local/sbin/artemis-usb-transfer flash-firmware-elf *
 $IMAGE_USER ALL=(root) NOPASSWD: /usr/local/sbin/artemis-usb-transfer update-status
 $IMAGE_USER ALL=(root) NOPASSWD: /usr/local/sbin/artemis-usb-transfer rauc-slot-status
+$IMAGE_USER ALL=(root) NOPASSWD: /usr/local/sbin/artemis-usb-transfer rollback rootfs.0, /usr/local/sbin/artemis-usb-transfer rollback rootfs.1
 $IMAGE_USER ALL=(root) NOPASSWD: /usr/local/sbin/artemis-usb-transfer storage-status
 $IMAGE_USER ALL=(root) NOPASSWD: /usr/local/sbin/artemis-usb-transfer reboot
 EOF
