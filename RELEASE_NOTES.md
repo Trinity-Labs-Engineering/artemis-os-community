@@ -8,4 +8,4 @@ Launchpad 1.3
 - Houston can restore effects after a Guitarix overload. If overloads keep happening, tap Retry Audio when you’re ready.
 - Houston checks that both output levels return after switching presets. If a route stays protected, select the preset again to retry the switch.
 - In Mixer, a small red mark shows a previous clip. The meter still shows your current signal level.
-- Open Jam Help → Submit Bug Report → Save Support File to save diagnostics to the transfer drive. Turn on Include Houston Library to add your sounds. Share the ZIP privately with support.
+- In Jam Help → Submit Bug Report → Save Support File, save diagnostics to the transfer drive or choose Send to Support. Include Houston Library is optional. Add the report ID to your GitHub issue and keep the ZIP private.

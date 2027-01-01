@@ -116,6 +116,7 @@ PY
   fi
   grep -qxF 'LAUNCHPAD_WAYLAND_ROTATION=0' "$ROOT_DIR/etc/artemis/kiosk.env"
   grep -qxF 'HOUSTON_WAYLAND_ROTATION=0' "$ROOT_DIR/etc/artemis/kiosk.env"
+  grep -qxF 'HOUSTON_SUPPORT_SIGN_URL=https://artemis-support-upload.harry-688.workers.dev/sign' "$ROOT_DIR/etc/artemis/kiosk.env"
   autostart="$ROOT_DIR/home/dev/.config/labwc/autostart"
   rotation_line="$(grep -nF '/usr/local/bin/artemis_rotate_wayland || true' "$autostart" | cut -d: -f1)"
   splash_line="$(grep -nF '/usr/local/bin/artemis_wayland_splash &' "$autostart" | cut -d: -f1)"
