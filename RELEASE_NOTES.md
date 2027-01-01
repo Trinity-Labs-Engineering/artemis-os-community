@@ -1,10 +1,11 @@
 # Version Number
-Artemis-OS 1.1.4
+Artemis-OS 1.1.5
 Houston Armstrong 1.3
 Launchpad 1.3
 
 # Changes
 
-- Launchpad now repairs damaged browser extension files at startup while keeping your website sign-ins.
-- In Houston, open Updates to install over Wi-Fi or USB. Choose Recovery to repair Launchpad without leaving Houston.
-- In Launchpad’s System page or Houston’s Updates → Recovery, choose Roll Back Update to restart from the other verified system. Your shared files and firmware stay in place.
+- Houston can restore effects after a Guitarix overload. If overloads keep happening, tap Retry Audio when you’re ready.
+- Houston checks that both output levels return after switching presets. If a route stays protected, select the preset again to retry the switch.
+- In Mixer, a small red mark shows a previous clip. The meter still shows your current signal level.
+- Open Jam Help → Submit Bug Report → Save Support File to save diagnostics to the transfer drive. Turn on Include Houston Library to add your sounds. Share the ZIP privately with support.
